@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fungsi — Matematika Kelas XI SMA | Slide Interaktif</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#0f172a; --mut:#5b6b83; --line:#dbe3f0;
+  --bg1:#f1f5ff; --bg2:#e8eefc;
+  --card:#ffffff;
+  --pri:#4f46e5; --pri2:#7c3aed; --prisoft:#eef2ff;
+  --ok:#0e9f6e; --oksoft:#e7f8f1;
+  --bad:#e02424; --badsoft:#fdecec;
+  --warn:#b45309; --warnsoft:#fef3e2;
+  --rad:16px;
+  --shadow:0 10px 30px -14px rgba(30,41,90,.28);
+}
+html,body{height:100%}
+body{
+  margin:0; font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
+  color:var(--ink); background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,#e4e7f7);
+  display:flex; flex-direction:column; height:100dvh; overflow:hidden;
+}
+/* ===== Topbar ===== */
+#topbar{position:relative;z-index:30;display:flex;align-items:center;gap:12px;padding:10px clamp(10px,2vw,22px);
+  background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:clamp(.72rem,1.5vw,.92rem);color:var(--pri);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand .lg{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:9px;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+#slideTitle{flex:1;font-weight:600;font-size:clamp(.72rem,1.4vw,.88rem);color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#barWrap{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:#e2e8f0}
+#barFill{height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--pri2));transition:width .35s}
+/* ===== Deck & slides ===== */
+#deck{position:relative;flex:1;min-height:0}
+.slide{position:absolute;inset:0;display:none;overflow-y:auto;overflow-x:hidden;padding:clamp(14px,3vw,34px);-webkit-overflow-scrolling:touch}
+.slide.active{display:block;animation:slidein .45s ease}
+@keyframes slidein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wrap{max-width:1060px;margin:0 auto}
+/* ===== Dark slides (cover & penutup) ===== */
+.slide.dark{background:radial-gradient(1100px 560px at 82% -10%,rgba(255,255,255,.14),transparent),
+  linear-gradient(135deg,#1e1b4b,#4c1d95 55%,#312e81);color:#eef2ff}
+.slide.dark .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);box-shadow:none;backdrop-filter:blur(6px)}
+.slide.dark .lead{color:#c7d2fe}
+.gradtext{background:linear-gradient(90deg,#a5b4fc,#f0abfc,#fcd34d);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* ===== Typography ===== */
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--pri);background:var(--prisoft);border:1px solid #dfe4ff;padding:5px 12px;border-radius:999px}
+h1{font-size:clamp(2rem,7vw,3.7rem);line-height:1.06;margin:.15em 0}
+h2{font-size:clamp(1.3rem,3.4vw,1.95rem);margin:.3em 0 .2em;line-height:1.18}
+h3{font-size:clamp(.98rem,2.1vw,1.12rem);margin:0 0 .4em}
+p{line-height:1.6;margin:.45em 0}
+.lead{color:var(--mut);font-size:clamp(.9rem,1.7vw,1.03rem);max-width:75ch}
+.slide.dark .kicker{color:#c7d2fe;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+small,.small{font-size:.84rem;color:var(--mut)}
+.slide.dark small{color:#c7d2fe}
+b{color:inherit}
+/* ===== Grid & card ===== */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid23{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+@media(max-width:760px){.grid2,.grid3,.grid23{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:clamp(12px,2vw,18px);box-shadow:var(--shadow)}
+.card h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card.ok{border-color:#b7e8d4}
+.card.warn{border-color:#f6d8a8}
+.card.bad{border-color:#f6c8c8}
+.callout{border-left:4px solid var(--pri);background:var(--prisoft);border-radius:0 12px 12px 0;padding:10px 14px;margin:10px 0;line-height:1.55}
+.callout.ok{border-color:var(--ok);background:var(--oksoft)}
+.callout.bad{border-color:var(--bad);background:var(--badsoft)}
+.callout.warn{border-color:var(--warn);background:var(--warnsoft)}
+/* ===== Buttons ===== */
+.btn{appearance:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:700;
+  padding:10px 16px;border-radius:12px;cursor:pointer;transition:.18s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--pri);color:var(--pri);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:none;box-shadow:0 8px 20px -8px rgba(79,70,229,.55)}
+.btn.primary:hover{color:#fff;filter:brightness(1.07)}
+.btn.ghost{background:transparent}
+.btn.danger{background:var(--bad);color:#fff;border:none}
+.btn.danger:hover{color:#fff;filter:brightness(1.08)}
+.btn.ok{background:var(--ok);color:#fff;border:none}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.sm{padding:7px 12px;font-size:.85rem;border-radius:10px}
+.rowend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+/* ===== Chips & tabs ===== */
+.chiprow{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font:inherit;font-size:.88rem;transition:.15s}
+.chip:hover{border-color:var(--pri);color:var(--pri)}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+/* ===== Inputs ===== */
+input[type=number],input[type=text]{font:inherit;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;max-width:100%}
+input:focus{outline:2px solid #c7d2fe;border-color:var(--pri)}
+.slide.dark input{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+.slide.dark input::placeholder{color:#a5b4fc}
+.slrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.slrow label{font-weight:700;color:var(--mut);font-size:.85rem}
+input[type=range]{accent-color:var(--pri);flex:1;min-width:130px}
+.valchip{background:var(--prisoft);border-radius:8px;padding:4px 10px;font-weight:800;color:var(--pri);min-width:36px;text-align:center}
+/* ===== Cover ===== */
+.coverbox{min-height:calc(100dvh - 110px);display:flex;flex-direction:column;justify-content:center;max-width:760px;margin:0 auto}
+.step{display:inline-flex;align-items:center;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;overflow:hidden}
+.step button{background:transparent;color:#fff;border:none;font-size:1.15rem;font-weight:800;padding:7px 16px;cursor:pointer}
+.step button:hover{background:rgba(255,255,255,.18)}
+.step span{padding:7px 16px;font-weight:800;border-left:1.5px solid rgba(255,255,255,.4);border-right:1.5px solid rgba(255,255,255,.4)}
+#nameInputs{display:grid;gap:10px;max-width:430px;margin:12px 0}
+.namerow{display:flex;gap:10px;align-items:center}
+.namerow .idx{flex:0 0 34px;height:34px;border-radius:10px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+  display:flex;align-items:center;justify-content:center;font-weight:800}
+.namerow input{flex:1}
+#chipsPreview{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pchip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700}
+/* ===== Apersepsi flip cards ===== */
+.aper{cursor:pointer;transition:.2s;position:relative;min-height:170px}
+.aper.open.good{border-color:var(--ok);background:var(--oksoft)}
+.aper.open.badf{border-color:var(--bad);background:var(--badsoft)}
+.aper .apa{display:none}
+.aper.open .apq{display:none}
+.aper.open .apa{display:block;animation:slidein .3s ease}
+.aper.open .aperb{display:none}
+/* ===== Machine widget ===== */
+.machine{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.mboxv{border:2px dashed var(--pri);border-radius:14px;padding:10px 14px;min-width:80px;text-align:center;font-weight:800;background:#fff}
+.mboxv input{width:84px;text-align:center}
+.gear{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:14px;padding:12px 18px;font-weight:800;
+  box-shadow:0 8px 18px -8px rgba(79,70,229,.6);text-align:center}
+.arrowb{font-size:1.5rem;color:var(--pri);font-weight:800}
+#m1Out{transition:.2s}
+#m1Out.pop{transform:scale(1.12);background:var(--oksoft);border-color:var(--ok)}
+/* ===== SVG boxes ===== */
+.svgbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;max-width:100%;overflow-x:auto;margin:10px 0}
+.svgbox svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0;font-size:.85rem;font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+/* ===== Latihan ===== */
+.qcard{margin:14px 0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.qnum{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border-radius:999px;padding:4px 14px;font-weight:800;font-size:.8rem}
+.qtopic{font-size:.75rem;font-weight:700;color:var(--mut);background:#f1f5f9;border-radius:999px;padding:4px 10px}
+.qtext{font-size:clamp(.95rem,2vw,1.05rem);line-height:1.6}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;
+  border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;transition:.15s;margin:6px 0;line-height:1.5}
+.opt .ol{flex:0 0 26px;height:26px;border-radius:8px;background:var(--prisoft);color:var(--pri);font-weight:800;display:flex;align-items:center;justify-content:center}
+.opt:hover{border-color:var(--pri)}
+.opt.sel{border-color:var(--pri);background:var(--prisoft);box-shadow:0 0 0 2px #c7d2fe inset}
+.opt.correct{border-color:var(--ok);background:var(--oksoft)}
+.opt.correct .ol{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badsoft)}
+.opt.wrong .ol{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{border-radius:12px;padding:12px 14px;margin-top:10px;font-size:.93rem;line-height:1.6;display:none}
+.fb.show{display:block;animation:slidein .3s ease}
+.fb.good{background:var(--oksoft);border:1.5px solid #b7e8d4}
+.fb.badf{background:var(--badsoft);border:1.5px solid #f6c8c8}
+.fb .ttl{display:block;font-weight:800;margin-bottom:4px}
+.frac{display:inline-block;vertical-align:middle;text-align:center;line-height:1.15;margin:0 3px}
+.frac .top{display:block;border-bottom:1.6px solid currentColor;padding:0 5px}
+.frac .bot{display:block;padding:0 5px}
+/* ===== Quiz ===== */
+.qtext2{font-size:clamp(1.02rem,2.4vw,1.3rem);line-height:1.6;font-weight:600}
+.timerbox{display:inline-flex;align-items:center;gap:10px;background:#111827;color:#fbbf24;font-variant-numeric:tabular-nums;
+  font-weight:800;font-size:clamp(1.05rem,2.4vw,1.4rem);border-radius:14px;padding:8px 16px}
+.timerbox.low{color:#f87171;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.5}}
+.qdots{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}
+.qd{width:26px;height:26px;border-radius:8px;font-size:.7rem;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.qd.done{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}
+.qd.cur{background:var(--pri);border-color:var(--pri);color:#fff}
+.stucard{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.stucard.locked{border-color:#c7d2fe;background:var(--prisoft)}
+.stucard .nm{font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.stucard .stat{font-size:.78rem;color:var(--mut);font-weight:700;white-space:nowrap}
+.ansrow{display:flex;gap:6px}
+.ansb{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;font-weight:800;padding:9px 0;cursor:pointer;font:inherit;transition:.15s}
+.ansb:hover{border-color:var(--pri)}
+.ansb.sel{background:var(--pri);border-color:var(--pri);color:#fff}
+.ansb.okm{background:var(--ok);border-color:var(--ok);color:#fff}
+.ansb.badm{background:var(--bad);border-color:var(--bad);color:#fff}
+.ansb:disabled{cursor:default;opacity:.85}
+.scorebar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.schip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700}
+.schip.w{background:var(--oksoft);border-color:var(--ok)}
+/* ===== Tables ===== */
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0}
+table.tbl{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+.tbl th{background:var(--prisoft);color:var(--pri);text-align:left;padding:9px 12px;border-bottom:1.5px solid #dfe4ff;white-space:nowrap}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl .c{text-align:center}
+.mrk-ok{color:var(--ok);font-weight:800}
+.mrk-bad{color:var(--bad);font-weight:800}
+.mrk-none{color:#94a3b8;font-weight:800}
+/* ===== Refleksi ===== */
+.refscale{display:flex;gap:8px;flex-wrap:wrap}
+.refb{font-size:1.45rem;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:6px 10px;cursor:pointer;transition:.15s}
+.refb:hover{transform:scale(1.1)}
+.refb.on{background:var(--prisoft);border-color:var(--pri);transform:scale(1.1)}
+textarea{font:inherit;width:100%;min-height:74px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
+textarea:focus{outline:2px solid #c7d2fe;border-color:var(--pri)}
+/* ===== Footer nav ===== */
+#footnav{display:flex;align-items:center;gap:10px;padding:8px clamp(10px,2vw,22px);background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:30}
+#dots{display:flex;gap:5px;flex:1;justify-content:center;overflow:hidden;flex-wrap:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#cbd5e1;border:none;cursor:pointer;padding:0;flex:0 0 auto}
+.dot.on{background:var(--pri);transform:scale(1.3)}
+#counter{font-weight:800;font-size:.85rem;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:640px){#dots{display:none}}
+/* ===== Modal & toast ===== */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.open{display:flex}
+.mbox{background:#fff;border-radius:18px;max-width:540px;width:100%;max-height:80dvh;overflow:auto;padding:18px;box-shadow:var(--shadow)}
+.mitem{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:10px 14px;margin:6px 0;cursor:pointer;font:inherit;font-weight:600;transition:.15s}
+.mitem:hover{border-color:var(--pri);color:var(--pri)}
+.mitem.on{background:var(--prisoft);border-color:var(--pri);color:var(--pri)}
+.mitem .mn{flex:0 0 26px;height:26px;border-radius:8px;background:var(--prisoft);color:var(--pri);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.mitem.on .mn{background:var(--pri);color:#fff}
+#toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%) translateY(16px);background:#111827;color:#fff;
+  padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:92vw;text-align:center;font-size:.9rem}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ===== Confetti ===== */
+.confetti{position:fixed;top:-16px;width:10px;height:14px;z-index:70;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.6}}
+.center{text-align:center}
+.mt{margin-top:14px}.mb{margin-bottom:14px}
+.bigicon{font-size:2rem}
+ul.tick{list-style:none;padding:0;margin:8px 0}
+ul.tick li{padding:6px 0 6px 30px;position:relative;line-height:1.55}
+ul.tick li::before{content:"✅";position:absolute;left:0;top:6px;font-size:.9rem}
+ul.cross li::before{content:"❌"}
+ul.dotl li{padding-left:20px;list-style:none;position:relative}
+ul.dotl li::before{content:"•";position:absolute;left:6px;color:var(--pri);font-weight:900}
+</style>
+</head>
+<body>
+<header id="topbar">
+  <div class="brand"><span class="lg">ƒ</span><span>Matematika XI · Fungsi</span></div>
+  <div id="slideTitle">Cover</div>
+  <button class="btn sm ghost" id="menuBtn">☰ Daftar Slide</button>
+  <div id="barWrap"><div id="barFill"></div></div>
+</header>
+
+<main id="deck">
+
+<!-- ============ SLIDE 0 : COVER ============ -->
+<section class="slide dark" id="s0">
+  <div class="coverbox">
+    <span class="kicker">📘 Matematika · Kelas XI SMA · Kurikulum Merdeka</span>
+    <h1>Mengenal <span class="gradtext">FUNGSI</span><br>dan Dunianya</h1>
+    <p class="lead">Relasi &amp; Fungsi · Syarat Fungsi · Domain, Kodomain &amp; Range · Aturan Domain · Menentukan Kodomain &amp; Range — lengkap dengan latihan interaktif dan kuis 20 soal.</p>
+    <div class="card mt">
+      <h3>🧑‍🤝‍🧑 Daftarkan dirimu! (1–5 siswa)</h3>
+      <div class="slrow">
+        <small>Jumlah siswa:</small>
+        <div class="step">
+          <button id="minusName" aria-label="kurangi">−</button>
+          <span id="nameCount">1</span>
+          <button id="plusName" aria-label="tambah">＋</button>
+        </div>
+        <small>Tulis nama di kolom, kosongkan bila tidak dipakai.</small>
+      </div>
+      <div id="nameInputs"></div>
+      <div id="chipsPreview"></div>
+      <div class="mt"><button class="btn primary" data-go="1">🚀 Mulai Belajar</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 1 : APERSEPSI ============ -->
+<section class="slide" id="s1">
+  <div class="wrap">
+    <span class="kicker">🔥 Apersepsi</span>
+    <h2>Pernahkah Kamu Membayar Bakso?</h2>
+    <p class="lead">Ketika kamu memesan bakso, porsi yang kamu pilih <b>selalu</b> menentukan satu harga yang pasti: porsi kecil Rp10.000, porsi besar Rp15.000, porsi jumbo Rp20.000. Tidak pernah terjadi satu porsi punya dua harga sekaligus, kan? Hubungan "porsi → harga" adalah contoh nyata dari yang namanya <b>fungsi</b>. Begitu juga nomor peserta ujian online yang hanya dimiliki satu orang, atau NISN yang jadi identitas unik setiap siswa.</p>
+    <div class="callout warn">🤔 <b>Pertanyaan pemanasan:</b> Apakah <i>setiap</i> siswa pasti punya satu NISN? Bisakah satu NISN dimiliki dua siswa sekaligus? Dan... apakah <i>semua</i> hubungan antar-dua hal punya sifat seperti itu? Yuk buktikan!</div>
+    <p><b>Klik kartu di bawah untuk membuka jawabannya:</b></p>
+    <div class="grid3">
+      <div class="card aper" data-verdict="good">
+        <div class="apq"><span class="bigicon">🪪</span><h3>NISN → Nama siswa</h3><p>Setiap siswa terdaftar dengan satu Nomor Induk Siswa Nasional.</p></div>
+        <div class="apa"><span class="bigicon">✅</span><h3>Fungsi!</h3><p>Satu NISN hanya milik <b>satu</b> siswa. Satu input menghasilkan tepat satu output yang pasti.</p></div>
+        <button class="btn sm aperb">🎯 Tebak &amp; Buka</button>
+      </div>
+      <div class="card aper" data-verdict="badf">
+        <div class="apq"><span class="bigicon">🎨</span><h3>Siswa → Daftar hobi</h3><p>Kamu diminta mencocokkan setiap siswa dengan semua hobinya.</p></div>
+        <div class="apa"><span class="bigicon">❌</span><h3>Bukan fungsi!</h3><p>Satu siswa bisa punya <b>banyak</b> hobi: membaca, futsal, menggambar... Satu input → banyak output. Ini melanggar aturan fungsi!</p></div>
+        <button class="btn sm aperb">🎯 Tebak &amp; Buka</button>
+      </div>
+      <div class="card aper" data-verdict="good">
+        <div class="apq"><span class="bigicon">🍜</span><h3>Porsi bakso → Harga</h3><p>Porsi kecil, besar, dan jumbo di warung bakso.</p></div>
+        <div class="apa"><span class="bigicon">✅</span><h3>Fungsi!</h3><p>Setiap porsi punya <b>satu harga pasti</b>. Input sama selalu memberi output sama — itulah konsistensi ciri fungsi.</p></div>
+        <button class="btn sm aperb">🎯 Tebak &amp; Buka</button>
+      </div>
+    </div>
+    <div class="callout mt">💡 Dari tiga contoh di atas, kita melihat pola penting: yang membedakan "sekadar hubungan" dengan "fungsi" adalah <b>kepastian dan keunikan output</b> untuk setiap input. Di slide berikutnya kita akan merumuskannya secara matematika.</div>
+    <div class="rowend"><button class="btn primary" data-go="2">Lanjut ke Tujuan Pembelajaran →</button></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2 : TUJUAN PEMBELAJARAN ============ -->
+<section class="slide" id="s2">
+  <div class="wrap">
+    <span class="kicker">🎯 Tujuan Pembelajaran</span>
+    <h2>Setelah Pelajaran Ini, Kamu Mampu...</h2>
+    <p class="lead">Berikut target yang akan kita capai bersama hari ini. Bacalah dengan saksama, karena setiap aktivitas dan latihan di slide ini dirancang untuk mencapai target tersebut satu per satu.</p>
+    <div class="grid2 mt">
+      <div class="card"><h3>1️⃣ Pengertian</h3><p>Menjelaskan pengertian <b>relasi</b> dan <b>fungsi</b> serta membedakan keduanya melalui diagram panah, himpunan pasangan berurutan, dan contoh sehari-hari.</p></div>
+      <div class="card"><h3>2️⃣ Syarat Fungsi</h3><p>Menguji apakah suatu relasi merupakan fungsi dengan <b>dua aturan emas</b> dan <b>uji garis vertikal</b> pada grafik.</p></div>
+      <div class="card"><h3>3️⃣ Domain, Kodomain, Range</h3><p>Mengidentifikasi <b>domain, kodomain, dan range</b> dari diagram panah, himpunan pasangan berurutan, dan grafik, serta memahami hubungan range ⊆ kodomain.</p></div>
+      <div class="card"><h3>4️⃣ Aturan Domain</h3><p>Menentukan domain berbagai jenis fungsi: <b>polinomial, pecahan (rasional), bentuk akar, dan logaritma</b> beserta alasannya.</p></div>
+    </div>
+    <div class="card ok mt"><h3>5️⃣ Kodomain &amp; Range</h3><p>Menentukan <b>kodomain dan range</b> suatu fungsi melalui substitusi, analisis ujung interval, dan pembacaan grafik.</p></div>
+    <div class="card mt"><h3>🗺️ Alur Belajar Kita</h3>
+      <p>Apersepsi → Materi 1: Relasi &amp; Fungsi → Materi 2: Syarat Fungsi → Materi 3: Domain, Kodomain &amp; Range → Materi 4: Aturan Domain → Materi 5: Menentukan Kodomain &amp; Range → <b>5×5 Latihan</b> → <b>Kuis 20 Soal</b> → Kesimpulan &amp; Refleksi.</p>
+      <p class="small">Setiap materi ditutup dengan 5 latihan soal berpembahasan. Di akhir sesi ada kuis 20 soal pilihan ganda yang dikerjakan bersama — jadi pastikan namamu sudah terdaftar di slide pertama! 😉</p>
+    </div>
+    <div class="rowend"><button class="btn primary" data-go="3">Mulai Materi 1 →</button></div>
+  </div>
+</section>
+<!-- ============ SLIDE 3 : MATERI 1 ============ -->
+<section class="slide" id="s3">
+  <div class="wrap">
+    <span class="kicker">📗 Materi 1</span>
+    <h2>Pengenalan Relasi dan Fungsi</h2>
+    <p class="lead">Di matematika, hubungan antara dua himpunan disebut <b>relasi</b>. Misalnya hubungan himpunan siswa dengan himpunan nomor absen, atau himpunan kota dengan himpunan kode pos. Fungsi adalah <b>relasi khusus</b> yang punya aturan lebih ketat. Mari kita gali pelan-pelan.</p>
+    <div class="grid2 mt">
+      <div class="card">
+        <h3>🔗 Apa itu Relasi?</h3>
+        <p><b>Relasi (R)</b> adalah hubungan yang memasangkan anggota-anggota himpunan A (asal) dengan anggota himpunan B (tujuan). Relasi dapat dinyatakan dengan: <b>diagram panah</b>, <b>himpunan pasangan berurutan</b>, <b>diagram Kartesius</b>, atau kalimat seperti "lebih dari", "setengah dari", "tiga kurangnya dari".</p>
+        <p>Contoh: relasi "dua kali dari" dari A = {1, 2, 3} ke B = {2, 4, 6, 8} menghasilkan pasangan (1,2), (2,4), (3,6). Ditulis sebagai himpunan pasangan berurutan: <b>R = {(1,2), (2,4), (3,6)}</b>.</p>
+      </div>
+      <div class="card ok">
+        <h3>⚙️ Apa itu Fungsi?</h3>
+        <p><b>Fungsi</b> (disebut juga <b>pemetaan</b>) adalah relasi yang memasangkan <b>setiap</b> anggota A dengan <b>tepat satu</b> anggota B. Notasinya <b>f : A → B</b> (dibaca "f memetakan A ke B") atau <b>y = f(x)</b>.</p>
+        <p>Kata kuncinya dua: <b>"setiap"</b> (tidak ada anggota A yang tidak dipasangkan) dan <b>"tepat satu"</b> (tidak boleh ada anggota A bercabang ke dua anggota B sekaligus).</p>
+        <p class="small">x disebut <b>variabel bebas</b> (input/domain), y disebut <b>variabel terikat</b> (output/range) karena nilainya "terikat" oleh aturan f(x).</p>
+      </div>
+    </div>
+    <div class="card warn mt"><h3>🧃 Analogi: Fungsi itu Mesin Jus</h3>
+      <p>Bayangkan mesin jus: kamu memasukkan buah (input), mesin mengolahnya, lalu keluar jus (output). Input yang sama akan <b>selalu</b> menghasilkan output yang sama — jeruk masuk, keluar jus jeruk, hari ini dan besok. Tidak mungkin jeruk yang sama tadi keluar jus mangga! Kesetiaan mesin ini pada satu input-satu output itulah inti fungsi.</p>
+      <div class="machine">
+        <div class="mboxv"><input type="number" id="m1In" placeholder="x" value="3"></div>
+        <span class="arrowb">→</span>
+        <div class="gear">⚙️ f(x) = 2x + 1</div>
+        <span class="arrowb">→</span>
+        <div class="mboxv" id="m1Out">?</div>
+        <button class="btn primary sm" id="m1Run">Jalankan Mesin ▶</button>
+      </div>
+      <p class="small center">Coba masukkan angka lain, misalnya 0 atau −2. Perhatikan: <b>2x + 1</b> artinya kalikan input dengan 2, lalu tambahkan 1. Mesin ini adalah fungsi karena setiap input punya satu output pasti.</p>
+    </div>
+    <div class="card mt"><h3>🎯 Laboratorium Diagram Panah: Fungsi atau Bukan?</h3>
+      <p class="small">Klik salah satu skenario, lalu amati diagram panahnya dan bacalah penjelasannya.</p>
+      <div class="chiprow">
+        <button class="chip on m1-btn" data-sc="ok">A. Fungsi ✓</button>
+        <button class="chip m1-btn" data-sc="dbl">B. Satu input → 2 output</button>
+        <button class="chip m1-btn" data-sc="miss">C. Ada input tanpa pasangan</button>
+        <button class="chip m1-btn" data-sc="same">D. Dua input → output sama</button>
+      </div>
+      <div class="svgbox" id="m1Svg"></div>
+      <div class="callout" id="m1Note"></div>
+    </div>
+    <div class="grid2 mt">
+      <div class="card"><h3>✍️ Cara Membaca Notasi</h3>
+        <ul class="dotl">
+          <li><b>f : A → B</b> — fungsi f memetakan himpunan A ke himpunan B.</li>
+          <li><b>f(x) = 2x + 1</b> — aturan f: setiap x dikalikan 2 lalu ditambah 1.</li>
+          <li><b>f(3)</b> — artinya substitusi x = 3 ke aturan: f(3) = 2(3) + 1 = <b>7</b>.</li>
+          <li><b>f(a) = 10</b> — artinya "cari nilai a agar outputnya 10" (persamaan).</li>
+        </ul>
+      </div>
+      <div class="card"><h3>🧠 Cek Pemahaman Kilat</h3>
+        <p>Jika f(x) = 2x + 1, maka:</p>
+        <ul class="dotl">
+          <li>f(0) = 2(0) + 1 = <b>1</b></li>
+          <li>f(−2) = 2(−2) + 1 = <b>−3</b></li>
+          <li>f(10) = 2(10) + 1 = <b>21</b></li>
+        </ul>
+        <p class="small">Perhatikan: input boleh negatif atau nol — fungsi tetap bekerja dengan satu output pasti. Inilah alasan fungsi begitu berguna: ia <i>teratur dan dapat diprediksi</i>.</p>
+      </div>
+    </div>
+    <div class="rowend"><button class="btn primary" data-go="4">Lanjut ke Latihan 1 →</button></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 4 : LATIHAN 1 ============ -->
+<section class="slide" id="s4">
+  <div class="wrap">
+    <span class="kicker">📝 Latihan 1 · Pengenalan Relasi &amp; Fungsi</span>
+    <h2>5 Latihan: Fungsi atau Bukan?</h2>
+    <p class="lead">Pilih salah satu opsi, lalu tekan <b>Cek Jawaban</b>. Pembahasan lengkap akan muncul. Boleh dikerjakan bergiliran atau berpasangan!</p>
+    <div id="l1"></div>
+    <div class="rowend"><button class="btn primary" data-go="5">Lanjut ke Materi 2 →</button></div>
+  </div>
+</section>
+<!-- ============ SLIDE 5 : MATERI 2 ============ -->
+<section class="slide" id="s5">
+  <div class="wrap">
+    <span class="kicker">📗 Materi 2</span>
+    <h2>Syarat Suatu Relasi Menjadi Fungsi</h2>
+    <p class="lead">Tidak semua relasi adalah fungsi. Ada <b>dua aturan emas</b> yang harus dipenuhi sekaligus. Jika salah satu dilang, relasi itu "gugur" dari status fungsi. Mari kita pahami aturannya, lalu uji langsung dengan uji garis vertikal.</p>
+    <div class="grid2 mt">
+      <div class="card ok"><h3>🥇 Aturan Emas 1</h3>
+        <p><b>Setiap anggota domain (A) wajib punya pasangan.</b> Tidak boleh ada anggota A yang "menganggur" tanpa panah menuju B. Kalau ada satu saja anggota A tanpa pasangan, relasi itu bukan fungsi.</p>
+        <p class="small">Ingat: yang wajib dipasangkan adalah <i>anggota A</i>, bukan anggota B. Anggota B boleh saja tidak tercapai.</p>
+      </div>
+      <div class="card bad"><h3>🥈 Aturan Emas 2</h3>
+        <p><b>Tidak boleh ada anggota domain yang bercabang.</b> Satu anggota A hanya boleh punya <b>satu</b> panah. Jika satu input memetakan ke dua output berbeda, kepastian hilang — bukan fungsi!</p>
+        <p class="small">Perhatikan: yang dicek adalah cabang dari <i>input yang sama</i>. Dua input berbeda menuju output yang sama tetap diperbolehkan.</p>
+      </div>
+    </div>
+    <div class="card mt"><h3>⚖️ Tabel Boleh &amp; Tidak Boleh</h3>
+      <div class="tscroll"><table class="tbl">
+        <tr><th>Situasi</th><th>Status</th><th>Penjelasan</th></tr>
+        <tr><td>Setiap anggota A punya tepat satu pasangan</td><td class="c mrk-ok">FUNGSI ✓</td><td>Kedua aturan emas terpenuhi.</td></tr>
+        <tr><td>Dua anggota A dipasangkan ke anggota B yang sama (mis. 1→a, 2→a)</td><td class="c mrk-ok">FUNGSI ✓</td><td>Output sama boleh; tiap input tetap satu output. Contoh nyata: f(x) = x², karena 2² = (−2)² = 4.</td></tr>
+        <tr><td>Ada anggota B yang tidak dipasangkan</td><td class="c mrk-ok">FUNGSI ✓</td><td>Kodomain tidak wajib tercapai semua. Anggota tak tercapai itu tidak masuk range.</td></tr>
+        <tr><td>Satu anggota A mempunyai dua pasangan (mis. 1→a dan 1→b)</td><td class="c mrk-bad">BUKAN ✗</td><td>Melanggar aturan emas 2: input bercabang.</td></tr>
+        <tr><td>Ada anggota A tanpa pasangan</td><td class="c mrk-bad">BUKAN ✗</td><td>Melanggar aturan emas 1: ada input menganggur.</td></tr>
+      </table></div>
+    </div>
+    <div class="card mt"><h3>📏 Uji Garis Vertikal (Vertical Line Test)</h3>
+      <p class="small">Untuk relasi yang digambarkan pada bidang Kartesius, gunakan trik ini: <b>geser garis vertikal</b> (garis sejajar sumbu-Y) menyusuri grafik. Jika di <b>mana pun</b> garis itu memotong grafik <b>paling banyak satu titik</b>, grafiknya adalah fungsi. Sebab satu nilai x hanya boleh punya satu nilai y. Jika garis menembus dua titik sekaligus, artinya ada satu input dengan dua output — bukan fungsi.</p>
+      <div class="chiprow">
+        <button class="chip on vt-btn" data-vt="ling">⭕ Lingkaran</button>
+        <button class="chip vt-btn" data-vt="par">📈 Parabola</button>
+      </div>
+      <div class="svgbox" id="vtSvg"></div>
+      <div class="slrow"><label>Geser garis vertikal: x =</label>
+        <input type="range" id="vtSlider" min="-3" max="3" step="0.05" value="1">
+        <span class="valchip" id="vtVal">1.00</span>
+      </div>
+      <div class="callout" id="vtStatus"></div>
+    </div>
+    <div class="callout warn mt">📌 <b>Wawasan tambahan:</b> garis <i>horizontal</i> yang memotong grafik di dua titik <b>tidak</b> masalah — grafik itu tetap fungsi (hanya saja bukan fungsi satu-satu). Contoh: f(x) = x², karena x = 2 dan x = −2 memberi output sama. Jadi, yang menjadi "hakim" kefungsi-an adalah garis <b>vertikal</b>, bukan horizontal!</div>
+    <div class="rowend"><button class="btn primary" data-go="6">Lanjut ke Latihan 2 →</button></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 6 : LATIHAN 2 ============ -->
+<section class="slide" id="s6">
+  <div class="wrap">
+    <span class="kicker">📝 Latihan 2 · Syarat Fungsi</span>
+    <h2>5 Latihan: Uji Kelayakan Fungsi</h2>
+    <p class="lead">Gunakan dua aturan emas dan uji garis vertikal untuk menjawab. Pilih opsi → <b>Cek Jawaban</b> → pelajari pembahasannya.</p>
+    <div id="l2"></div>
+    <div class="rowend"><button class="btn primary" data-go="7">Lanjut ke Materi 3 →</button></div>
+  </div>
+</section>
+<!-- ============ SLIDE 7 : MATERI 3 ============ -->
+<section class="slide" id="s7">
+  <div class="wrap">
+    <span class="kicker">📗 Materi 3</span>
+    <h2>Domain, Kodomain, dan Range</h2>
+    <p class="lead">Dalam fungsi f : A → B, ketiga himpunan ini punya nama dan peran khusus. Banyak kesalahan hitung soal fungsi berawal dari salah membedakan ketiganya — padahal setelah tahu analoginya, mudah diingat!</p>
+    <div class="grid3 mt">
+      <div class="card"><h3><span style="color:#2563eb">🔵</span> Domain (D<sub>f</sub>)</h3>
+        <p><b>Himpunan asal</b> — seluruh anggota A, semua nilai x yang boleh dimasukkan ke fungsi. Domain adalah "input yang tersedia".</p>
+        <p class="small">Pada diagram panah: himpunan di sebelah kiri. Pada grafik: dibaca dari <b>sumbu-X</b>.</p>
+      </div>
+      <div class="card"><h3><span style="color:#7c3aed">🟣</span> Kodomain (K<sub>f</sub>)</h3>
+        <p><b>Himpunan tujuan</b> — seluruh anggota B, "sasaran" yang disiapkan. Kodomain diberikan langsung pada soal; kita tidak menghitungnya, hanya mencatatnya.</p>
+        <p class="small">Pada grafik: tidak selalu terbaca penuh karena kodomain adalah data awal soal, bukan hasil.</p>
+      </div>
+      <div class="card"><h3><span style="color:#0e9f6e">🟢</span> Range (R<sub>f</sub>)</h3>
+        <p><b>Himpunan hasil</b> — hanya anggota B yang <b>benar-benar tercapai</b> oleh panah. Range = kumpulan semua nilai f(x) yang dihasilkan.</p>
+        <p class="small">Pada grafik: dibaca dari <b>sumbu-Y</b>, yaitu tinggi-tinggi yang dicapai grafik.</p>
+      </div>
+    </div>
+    <div class="card warn mt"><h3>💍 Analogi Undangan Pernikahan</h3>
+      <p>Kamu membuat undangan untuk pesta: <b>Domain</b> = daftar tamu yang kamu undang (siapa saja yang boleh datang). <b>Kodomain</b> = seluruh kursi yang disiapkan di aula. <b>Range</b> = kursi yang benar-benar terisi saat acara berlangsung. Tidak semua kursi pasti terisi — bisa ada kursi kosong! Itulah mengapa range sering "lebih kecil" daripada kodomain.</p>
+      <div class="callout ok"><b>Hubungan penting:</b> Range ⊆ Kodomain (range adalah bagian dari kodomain). Jika range = kodomain (semua kursi terisi), fungsi disebut <b>fungsi onto (surjektif)</b>. Jika range ≠ kodomain, berarti ada anggota kodomain yang tidak tercapai.</div>
+    </div>
+    <div class="card mt"><h3>🔬 Laboratorium D-K-R</h3>
+      <p class="small">Perhatikan fungsi f(x) = 2x + 2 dari A = {1, 2, 3, 4} ke B = {4, 6, 8, 10, 12}. Klik tombol untuk menyorot masing-masing himpunan!</p>
+      <div class="chiprow">
+        <button class="chip on dkr-btn" data-t="all">🎨 Semua</button>
+        <button class="chip dkr-btn" data-t="domain">🔵 Domain</button>
+        <button class="chip dkr-btn" data-t="kodomain">🟣 Kodomain</button>
+        <button class="chip dkr-btn" data-t="range">🟢 Range</button>
+      </div>
+      <div class="svgbox" id="dkrSvg"></div>
+      <div class="legend"><span><i style="background:#2563eb"></i>Domain</span><span><i style="background:#7c3aed"></i>Kodomain</span><span><i style="background:#0e9f6e"></i>Range (tercapai)</span><span><i style="background:#94a3b8"></i>Tak tercapai</span></div>
+      <div class="callout" id="dkrNote"></div>
+    </div>
+    <div class="card mt"><h3>📊 Membaca Domain &amp; Range dari Grafik</h3>
+      <div class="grid23">
+        <p>Grafik y = x<sup>2</sup> di bawah hanya digambar untuk −2 ≤ x ≤ 2. Perhatikan dua garis bantu: <b>biru</b> di bawah menunjukkan proyeksi grafik ke <b>sumbu-X</b> — inilah <b>domain</b> [−2, 2]. <b>Hijau</b> di kiri menunjukkan proyeksi ke <b>sumbu-Y</b> — inilah <b>range</b> [0, 4]. Domain dibaca dari titik terkiri ke terkanan yang dilalui grafik; range dari titik terbawah ke teratas yang dicapai grafik.</p>
+        <div class="svgbox" id="projSvg"></div>
+      </div>
+      <div class="callout">💡 Untuk grafik yang tak berhingga (seperti garis lurus y = 2x yang terus memanjang ke kiri-kanan), domain dan rangenya juga tak berhingga: <b>D = ℝ, R = ℝ</b> (ℝ = himpunan semua bilangan real).</div>
+    </div>
+    <div class="rowend"><button class="btn primary" data-go="8">Lanjut ke Latihan 3 →</button></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 8 : LATIHAN 3 ============ -->
+<section class="slide" id="s8">
+  <div class="wrap">
+    <span class="kicker">📝 Latihan 3 · Domain, Kodomain &amp; Range</span>
+    <h2>5 Latihan: Identifikasi D, K, dan R</h2>
+    <p class="lead">Bedakan tiga himpunan ini dengan cermat. Pilih opsi → <b>Cek Jawaban</b> → pelajari pembahasannya.</p>
+    <div id="l3"></div>
+    <div class="rowend"><button class="btn primary" data-go="9">Lanjut ke Materi 4 →</button></div>
+  </div>
+</section>
+<!-- ============ SLIDE 9 : MATERI 4 ============ -->
+<section class="slide" id="s9">
+  <div class="wrap">
+    <span class="kicker">📗 Materi 4</span>
+    <h2>Aturan Domain Fungsi</h2>
+    <p class="lead">Jika fungsi ditulis sebagai rumus tanpa daftar domain, kita harus tahu nilai x mana yang <b>boleh</b> dimasukkan. Setiap jenis fungsi punya "aturan main" sendiri. Ingat prinsip utamanya: <b>domain adalah nilai x yang membuat fungsi terdefinisi (bisa dihitung)</b>.</p>
+    <div class="grid2 mt">
+      <div class="card"><h3>🧮 1. Fungsi Polinomial</h3>
+        <p>Contoh: f(x) = 2x + 5, f(x) = x<sup>2</sup> − 3x + 1, f(x) = x<sup>4</sup>.</p>
+        <p>Operasinya hanya <b>penjumlahan, pengurangan, dan perkalian</b> (pangkat bilangan bulat). Tidak ada pembagian atau akar yang bisa "meledak". Maka <b>setiap bilangan real boleh masuk</b>.</p>
+        <div class="callout ok"><b>Domain: D<sub>f</sub> = ℝ</b> (semua bilangan real, x ∈ ℝ atau −∞ &lt; x &lt; ∞).</div>
+      </div>
+      <div class="card"><h3>🍕 2. Fungsi Pecahan (Rasional)</h3>
+        <p>Contoh: f(x) = 1/(x − 2).</p>
+        <p>Aturan emas aritmetika: <b>pembagian dengan nol tidak terdefinisi</b>. Jadi penyebut tidak boleh bernilai 0. Carilah nilai x yang membuat penyebut nol, lalu <b>kecualikan</b> nilai itu.</p>
+        <div class="callout ok"><b>Domain: semua x real dengan x ≠ 2.</b> Nilai lain (termasuk x = −5, x = 0, x = 100) semuanya sah.</div>
+      </div>
+      <div class="card"><h3>🌱 3. Fungsi Akar (Indeks Genap)</h3>
+        <p>Contoh: f(x) = √(2x − 6).</p>
+        <p><b>Akar kuadrat dari bilangan negatif bukan bilangan real</b> (√(−4) tidak ada di ℝ). Syaratnya: isi akar (radicand) harus <b>≥ 0</b>. Perlu cermat: √0 = 0 itu sah, jadi batasnya pakai "≥", bukan "&gt;".</p>
+        <div class="callout ok"><b>Domain: 2x − 6 ≥ 0 → x ≥ 3.</b> Khusus akar indeks ganjil seperti ∛x, isinya boleh negatif → D = ℝ.</div>
+      </div>
+      <div class="card"><h3>📜 4. Fungsi Logaritma</h3>
+        <p>Contoh: f(x) = log(x + 3).</p>
+        <p>Logaritma hanya terdefinisi untuk bilangan <b>positif</b> (kita tidak bisa menanyakan "10 dipangkatkan berapa hasilnya 0 atau negatif?"). Syaratnya: <b>argumen &gt; 0</b> — tegas lebih dari nol.</p>
+        <div class="callout ok"><b>Domain: x + 3 &gt; 0 → x &gt; −3.</b> Bandingkan dengan akar: log memakai "&gt;" karena 0 pun tidak boleh.</div>
+      </div>
+    </div>
+    <div class="card mt"><h3>📄 Rangkuman Aturan Domain</h3>
+      <div class="tscroll"><table class="tbl">
+        <tr><th>Jenis Fungsi</th><th>Syarat</th><th>Contoh</th><th>Domain Hasil</th></tr>
+        <tr><td>Polinomial (linear, kuadrat, …)</td><td>Tanpa syarat</td><td>f(x) = 5x − 2</td><td>x ∈ ℝ</td></tr>
+        <tr><td>Pecahan / rasional</td><td>Penyebut ≠ 0</td><td>f(x) = (x+1)/(x−2)</td><td>x ≠ 2</td></tr>
+        <tr><td>Akar indeks genap</td><td>Isi akar ≥ 0</td><td>f(x) = √(2x − 6)</td><td>x ≥ 3</td></tr>
+        <tr><td>Akar indeks ganjil</td><td>Tanpa syarat</td><td>f(x) = ∛(x)</td><td>x ∈ ℝ</td></tr>
+        <tr><td>Akar di penyebut</td><td>Isi akar &gt; 0</td><td>f(x) = 1/√(x − 1)</td><td>x &gt; 1</td></tr>
+        <tr><td>Logaritma</td><td>Argumen &gt; 0</td><td>f(x) = log(x + 3)</td><td>x &gt; −3</td></tr>
+      </table></div>
+      <p class="small">💡 Untuk fungsi gabungan, gabungkan semua syarat lalu ambil <b>irisan</b>-nya. Contoh: f(x) = √(x)/(x−1) → syarat x ≥ 0 <b>dan</b> x ≠ 1.</p>
+    </div>
+    <div class="card mt"><h3>🔬 Pemeriksa Domain Interaktif</h3>
+      <p class="small">Pilih fungsi, masukkan nilai x, lalu tekan <b>Periksa</b>. Sistem menguji syaratnya langsung di depan matamu!</p>
+      <div class="chiprow" id="dmChips"></div>
+      <div class="grid23 mt">
+        <div>
+          <div class="callout" id="dmCond"></div>
+          <div class="machine">
+            <div class="mboxv"><input type="number" id="dmIn" placeholder="x" step="0.5"></div>
+            <button class="btn primary sm" id="dmCheck">🔍 Periksa</button>
+          </div>
+          <div class="callout" id="dmRes" style="display:none"></div>
+        </div>
+        <div class="card"><h3>🧠 Coba eksperimen ini</h3>
+          <p class="small" id="dmExp"></p>
+        </div>
+      </div>
+    </div>
+    <div class="rowend"><button class="btn primary" data-go="10">Lanjut ke Latihan 4 →</button></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 10 : LATIHAN 4 ============ -->
+<section class="slide" id="s10">
+  <div class="wrap">
+    <span class="kicker">📝 Latihan 4 · Aturan Domain</span>
+    <h2>5 Latihan: Menentukan Domain</h2>
+    <p class="lead">Tentukan domain setiap fungsi. Ingat tabel rangkuman: penyebut ≠ 0, isi akar ≥ 0, argumen log &gt; 0, dan polinomial bebas!</p>
+    <div id="l4"></div>
+    <div class="rowend"><button class="btn primary" data-go="11">Lanjut ke Materi 5 →</button></div>
+  </div>
+</section>
+<!-- ============ SLIDE 11 : MATERI 5 ============ -->
+<section class="slide" id="s11">
+  <div class="wrap">
+    <span class="kicker">📗 Materi 5</span>
+    <h2>Cara Menentukan Kodomain dan Range</h2>
+    <p class="lead">Kodomain dan range sering dikira sama — padahal beda. <b>Kodomain</b> adalah himpunan tujuan yang <b>diberikan langsung di soal</b> (kita hanya mencatatnya), sedangkan <b>range</b> harus <b>kita tentukan sendiri</b> dengan bekerja: memasukkan domain ke rumus dan mengumpulkan semua output.</p>
+    <div class="grid2 mt">
+      <div class="card"><h3>🟣 Kodomain: Cukup Dibaca!</h3>
+        <p>Ketika soal menulis <b>f : A → B</b>, maka kodomain = <b>seluruh B</b>, selesai. Tidak perlu perhitungan apa pun. Contoh: f : {1,2,3} → {5,6,7,8,9} berarti kodomainnya {5,6,7,8,9} — walau nanti hanya 5, 6, dan 7 yang tercapai.</p>
+        <p class="small">Perangkap klasik: menjawab kodomain dengan himpunan hasil. Jangan tertukar — itu range!</p>
+      </div>
+      <div class="card ok"><h3>🟢 Range: Harus Dikerjakan</h3>
+        <p>Ada tiga cara andal menentukan range, pilih sesuai bentuk soal:</p>
+        <ul class="dotl">
+          <li><b>Metode substitusi</b> — untuk domain berupa daftar (mis. {−2, −1, 0, 1, 2}): masukkan satu per satu, tuliskan hasilnya, kumpulkan nilai yang unik.</li>
+          <li><b>Metode ujung interval</b> — untuk domain kontinu (mis. −1 ≤ x ≤ 3): periksa nilai di ujung-ujung, dan untuk fungsi kuadrat cek juga <b>titik puncaknya</b>.</li>
+          <li><b>Metode grafik</b> — baca tinggi tertinggi dan terendah yang dicapai grafik (proyeksi ke sumbu-Y).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card warn mt"><h3>⚠️ Hati-Hati: Fungsi Kuadrat punya "Puncak"</h3>
+      <p>Untuk f(x) = x² pada −2 ≤ x ≤ 1, tidak cukup menghitung ujungnya! Ujung memberi f(−2) = 4 dan f(1) = 1, tetapi di tengah ada <b>puncak/lembah</b> di x = 0 dengan f(0) = 0 — nilai <b>terkecil</b> sebenarnya. Jadi range-nya <b>0 ≤ y ≤ 4</b>, bukan 1 ≤ y ≤ 4.</p>
+      <div class="callout bad"><b>Kesalahan umum:</b> hanya mengecek ujung interval untuk fungsi kuadrat. Selalu tanyakan: "apakah titik puncak berada di dalam domain?" Jika ya, sertakan nilainya sebagai kandidat minimum/maximum.</div>
+    </div>
+    <div class="card mt"><h3>🔬 Penjelajah Range Interaktif</h3>
+      <p class="small">Pilih fungsi, geser ujung domain [a, b], dan amati bagaimana range berubah. Kurvanya digambar langsung dari perhitungan!</p>
+      <div class="chiprow" id="rgFn">
+        <button class="chip on rg-btn" data-fn="lin">f(x) = 2x − 1</button>
+        <button class="chip rg-btn" data-fn="kuad">f(x) = x²</button>
+      </div>
+      <div class="grid23 mt">
+        <div class="svgbox" id="rgSvg"></div>
+        <div>
+          <div class="slrow"><label>a =</label><span class="valchip" id="rgAv">−2</span>
+            <input type="range" id="rgA" min="-4" max="4" value="-2"></div>
+          <div class="slrow"><label>b =</label><span class="valchip" id="rgBv">2</span>
+            <input type="range" id="rgB" min="-4" max="4" value="2"></div>
+          <div class="callout" id="rgInfo"></div>
+        </div>
+      </div>
+      <div class="legend"><span><i style="background:#2563eb"></i>Domain [a, b] (sumbu-X)</span><span><i style="background:#0e9f6e"></i>Range [min, max] (sumbu-Y)</span><span><i style="background:#7c3aed"></i>Kurvanya</span></div>
+    </div>
+    <div class="card mt"><h3>🪜 Alur Pikir Lengkap (Contoh Terpecahkan)</h3>
+      <p>Soal: <b>f(x) = 2x − 1 dengan domain {0, 1, 2, 3}, kodomain {0, 1, 2, 3, 4, 5}</b>. Tentukan kodomain, range, dan apakah fungsi ini onto!</p>
+      <ul class="dotl">
+        <li><b>Langkah 1 — catat kodomain:</b> langsung dari soal, K<sub>f</sub> = {0, 1, 2, 3, 4, 5}.</li>
+        <li><b>Langkah 2 — substitusi:</b> f(0) = 2(0) − 1 = <b>−1</b>, f(1) = <b>1</b>, f(2) = <b>3</b>, f(3) = <b>5</b>. (Buktikan sendiri dengan mesin di Materi 1!)</li>
+        <li><b>Langkah 3 — kumpulkan hasil unik:</b> R<sub>f</sub> = {−1, 1, 3, 5}. Perhatikan −1 tidak ada di kodomain {0,1,2,3,4,5} — justru itu bukti pentingnya memilih kodomain dengan tepat!</li>
+        <li><b>Langkah 4 — bandingkan dengan kodomain:</b> anggota 0, 2, 4 tidak tercapai → range ≠ kodomain → <b>bukan fungsi onto</b>. Range ⊆ kodomain tetap menjadi patokan.</li>
+      </ul>
+    </div>
+    <div class="rowend"><button class="btn primary" data-go="12">Lanjut ke Latihan 5 →</button></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 12 : LATIHAN 5 ============ -->
+<section class="slide" id="s12">
+  <div class="wrap">
+    <span class="kicker">📝 Latihan 5 · Kodomain &amp; Range</span>
+    <h2>5 Latihan: Menentukan Kodomain &amp; Range</h2>
+    <p class="lead">Terapkan tiga metode: substitusi, ujung interval (plus puncak untuk kuadrat), dan pembacaan grafik. Pilih opsi → <b>Cek Jawaban</b> → pelajari pembahasannya.</p>
+    <div id="l5"></div>
+    <div class="rowend"><button class="btn primary" data-go="13">Lanjut ke KUIS 20 Soal →</button></div>
+  </div>
+</section>
+<!-- ============ SLIDE 13 : KUIS 20 SOAL ============ -->
+<section class="slide" id="s13">
+  <div class="wrap">
+    <span class="kicker">🏆 Kuis Kelas · 20 Soal Pilihan Ganda</span>
+    <h2>Kuis Kompetensi: Fungsi</h2>
+    <p class="lead">Kuis bergaya games: setiap siswa menjawab dengan tombolnya sendiri, tutor mengatur waktunya, dan pembahasan muncul saat semua sudah menjawab atau waktu habis.</p>
+
+    <!-- Panel setup -->
+    <div class="card mt" id="quizSetup">
+      <h3>🛠️ Persiapan Kuis (diisi tutor)</h3>
+      <div class="grid2 mt">
+        <div>
+          <h3 style="font-size:1rem">👥 Peserta</h3>
+          <p class="small">Ceklis siswa yang ikut kuis. Nama diambil dari slide cover — ubah di sana bila perlu.</p>
+          <div id="qsStudents"></div>
+        </div>
+        <div>
+          <h3 style="font-size:1rem">⏱️ Waktu per soal</h3>
+          <div class="slrow">
+            <input type="number" id="qsMin" min="0" max="59" value="1" style="width:74px"> <label>menit</label>
+            <input type="number" id="qsSec" min="0" max="59" value="0" style="width:74px"> <label>detik</label>
+          </div>
+          <div class="chiprow mt">
+            <button class="chip qsPreset" data-sec="30">30 dtk</button>
+            <button class="chip qsPreset" data-sec="45">45 dtk</button>
+            <button class="chip qsPreset" data-sec="60">1 mnt</button>
+            <button class="chip qsPreset" data-sec="90">1,5 mnt</button>
+            <button class="chip qsPreset" data-sec="120">2 mnt</button>
+          </div>
+          <p class="small mt">📌 Timer akan <b>direset otomatis untuk setiap soal</b>. Tombol <b>＋15 detik</b> tersedia saat kuis berlangsung. Jika semua siswa sudah menekan Simpan (atau waktu habis), jawaban dan pembahasan langsung dikonfirmasi di layar.</p>
+        </div>
+      </div>
+      <div class="rowend"><button class="btn primary" id="qsStart">🚦 Mulai Kuis!</button></div>
+    </div>
+
+    <!-- Panel berjalan -->
+    <div class="card mt" id="quizRun" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h3 id="qTitle" style="margin:0">Soal 1 / 20</h3>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <div class="timerbox" id="qTimer">01:00</div>
+          <button class="btn sm" id="qAdd15">＋15 detik</button>
+          <button class="btn sm ghost" id="qForce">📢 Tampilkan Pembahasan</button>
+        </div>
+      </div>
+      <div class="qdots" id="qDots"></div>
+      <div class="callout qtext2" id="qQtext"></div>
+      <div id="qOpts"></div>
+      <h3 style="margin-top:14px">🖊️ Papan Jawaban Siswa</h3>
+      <p class="small">Setiap siswa: pilih huruf → tekan <b>Simpan Jawaban</b>. Jawaban terkunci sampai pembahasan muncul.</p>
+      <div class="grid3" id="qStuArea"></div>
+      <div id="qReveal"></div>
+      <div class="rowend" style="justify-content:space-between">
+        <button class="btn sm" id="qPrevQ">◀ Soal sebelumnya</button>
+        <button class="btn sm danger" id="qEnd">🏁 Akhiri Kuis</button>
+        <button class="btn sm primary" id="qNextQ">Soal berikutnya ▶</button>
+      </div>
+    </div>
+
+    <!-- Panel hasil -->
+    <div class="card mt" id="quizResult" style="display:none">
+      <h3>📊 Hasil Pengerjaan Kuis</h3>
+      <div id="resStats"></div>
+      <div id="resTable"></div>
+      <h3 class="mt">🧾 Rincian per Soal</h3>
+      <p class="small">✓ benar · ✗ salah · − tidak menjawab</p>
+      <div id="resMatrix"></div>
+      <div class="rowend">
+        <button class="btn sm" id="qrAgain">↺ Ulangi Kuis</button>
+        <button class="btn sm primary" id="qrDone">Lanjut ke Kesimpulan →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 14 : KESIMPULAN ============ -->
+<section class="slide" id="s14">
+  <div class="wrap">
+    <span class="kicker">🧠 Kesimpulan</span>
+    <h2>Apa yang Sudah Kita Kuasai Hari Ini?</h2>
+    <p class="lead">Materi fungsi adalah pintu masuk ke hampir semua bab matematika lanjutan — turunan, integral, sampai pemodelan. Berikut empat pilar yang harus melekat.</p>
+    <div class="grid2 mt">
+      <div class="card"><h3>1️⃣ Relasi vs Fungsi</h3>
+        <p><b>Relasi</b> = hubungan anggota dua himpunan. <b>Fungsi</b> = relasi khusus yang memetakan <b>setiap</b> input ke <b>tepat satu</b> output, dinotasikan f : A → B atau y = f(x). Analogi mesin jus: input sama → output selalu sama.</p>
+      </div>
+      <div class="card"><h3>2️⃣ Dua Aturan Emas + Uji Garis Vertikal</h3>
+        <p>(1) Setiap anggota domain wajib punya pasangan. (2) Tidak boleh ada input bercabang ke dua output. Dua input menuju output yang sama <b>boleh</b>; output yang tak tercapai <b>boleh</b>. Pada grafik: garis vertikal memotong <b>paling banyak satu titik</b>.</p>
+      </div>
+      <div class="card"><h3>3️⃣ Domain, Kodomain, Range</h3>
+        <p><b>Domain</b> = himpunan input (sumbu-X). <b>Kodomain</b> = seluruh himpunan tujuan dari soal. <b>Range</b> = output yang benar-benar tercapai (sumbu-Y). Selalu berlaku: <b>Range ⊆ Kodomain</b>; jika sama, fungsi disebut onto.</p>
+      </div>
+      <div class="card"><h3>4️⃣ Range Ditentukan dengan Bekerja</h3>
+        <p>Kodomain cukup dibaca, range dihitung: <b>substitusi</b> (domain daftar), <b>ujung interval + titik puncak</b> (domain kontinu, wajib untuk kuadrat!), atau <b>grafik</b>.</p>
+      </div>
+    </div>
+    <div class="card mt"><h3>📄 Kartu Sakti Aturan Domain (simpan baik-baik!)</h3>
+      <div class="tscroll"><table class="tbl">
+        <tr><th>Jenis Fungsi</th><th>Syarat Domain</th><th>Contoh</th><th>Domain</th></tr>
+        <tr><td>Polinomial</td><td>Tanpa syarat</td><td>f(x) = 3x² + 2x − 1</td><td>x ∈ ℝ</td></tr>
+        <tr><td>Pecahan (rasional)</td><td>Penyebut ≠ 0</td><td>f(x) = (x+1)/(x−2)</td><td>x ≠ 2</td></tr>
+        <tr><td>Akar indeks genap</td><td>Isi akar ≥ 0</td><td>f(x) = √(2x − 6)</td><td>x ≥ 3</td></tr>
+        <tr><td>Akar indeks ganjil</td><td>Tanpa syarat</td><td>f(x) = ∛x</td><td>x ∈ ℝ</td></tr>
+        <tr><td>Akar di penyebut</td><td>Isi akar &gt; 0</td><td>f(x) = 1/√(x − 1)</td><td>x &gt; 1</td></tr>
+        <tr><td>Logaritma</td><td>Argumen &gt; 0</td><td>f(x) = log(x + 3)</td><td>x &gt; −3</td></tr>
+        <tr><td>Trigonometri (sin, cos)</td><td>Tanpa syarat</td><td>f(x) = sin x</td><td>x ∈ ℝ</td></tr>
+      </table></div>
+      <p class="small">Untuk fungsi gabungan: kumpulkan semua syarat, ambil <b>irisan</b>-nya.</p>
+    </div>
+    <div class="callout ok mt"><b>🪜 Checklist Alur Pikir Menentukan Range:</b> ① Tulis domainnya dulu (apakah daftar atau interval?) → ② Substitusi / periksa ujung interval → ③ Untuk kuadrat: cek titik puncak di dalam domain → ④ Kumpulkan nilai output unik → ⑤ Tulis range sebagai himpunan {…} atau pertidaksamaan min ≤ y ≤ max.</div>
+    <div class="rowend"><button class="btn primary" data-go="15">Lanjut ke Refleksi →</button></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 15 : REFLEKSI ============ -->
+<section class="slide" id="s15">
+  <div class="wrap">
+    <span class="kicker">🪞 Refleksi</span>
+    <h2>Bagaimana Perasaanmu Hari Ini?</h2>
+    <p class="lead">Refleksi membuat belajar bermakna. Jawablah dengan jujur — tidak ada jawaban yang salah. Klik emoji yang mewakili perasaanmu, lalu tuliskan gagasanmu di kolom bawah.</p>
+    <div class="grid3 mt">
+      <div class="card"><h3>📖 Pemahaman materi</h3><p class="small">Seberapa paham kamu tentang relasi, fungsi, domain &amp; range?</p><div class="refscale" data-ref="1"></div></div>
+      <div class="card"><h3>🔥 Keterlibatan</h3><p class="small">Seberapa aktif kamu berlatih dan berdiskusi hari ini?</p><div class="refscale" data-ref="2"></div></div>
+      <div class="card"><h3>💪 Percaya diri</h3><p class="small">Seberapa yakin kamu mengerjakan soal fungsi tanpa bantuan?</p><div class="refscale" data-ref="3"></div></div>
+    </div>
+    <div class="grid2 mt">
+      <div class="card"><h3>✨ Hal paling menarik / berguna hari ini</h3>
+        <textarea id="refA" placeholder="Contoh: Uji garis vertikal membuatku paham kenapa lingkaran bukan fungsi..."></textarea>
+      </div>
+      <div class="card"><h3>🤯 Hal yang masih membingungkan</h3>
+        <textarea id="refB" placeholder="Contoh: Masih bingung membedakan kodomain dan range pada fungsi pecahan..."></textarea>
+      </div>
+    </div>
+    <div class="callout warn"><b>🎯 Tantangan lanjutan:</b> bagian yang membingungkanmu hari ini = bahan pertanyaan hebat untuk pertemuan berikutnya. Jangan dibuang — tuliskan di buku catatanmu!</div>
+    <div class="rowend center"><button class="btn primary" id="refDone">🌟 Kirim Refleksi</button></div>
+    <div class="rowend"><button class="btn primary" data-go="16">Lanjut ke Penutup →</button></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 16 : PENUTUP ============ -->
+<section class="slide dark" id="s16">
+  <div class="wrap coverbox center">
+    <span class="kicker">👋 Penutup</span>
+    <h1 class="gradtext">Thank You<br>for Today! 🙌</h1>
+    <p class="lead" style="margin:10px auto">Kamu telah menuntaskan materi <b>Fungsi</b>: relasi &amp; fungsi, syarat kefungsi-an, domain–kodomain–range, aturan domain, sampai menentukan kodomain &amp; range. Hebat!</p>
+    <div class="card" style="text-align:left">
+      <h3>📅 Rekap Sesi</h3>
+      <p>✔️ 5 materi dengan visual interaktif · ✔️ 25 latihan (5 materi × 5 soal) berpembahasan · ✔️ Kuis 20 soal bergaya games dengan timer · ✔️ Refleksi diri</p>
+      <h3 class="mt">🧑‍🤝‍🧑 Hari ini belajar bersama</h3>
+      <div id="thanksNames" class="scorebar"></div>
+      <div class="callout mt" style="border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.08)">
+        💬 <i>"Matematika bukan tentang angka, melainkan tentang memahami pola, membangun penalaran, dan berani mencoba."</i> — pertahankan rasa ingin tahumu!
+      </div>
+      <p class="mt"><b>🔭 Pertemuan berikutnya:</b> Fungsi Komposisi &amp; Fungsi Invers — dunia di mana fungsi bisa "disambung" dan "dibalik". Sampai jumpa! 🚀</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="footnav">
+  <button class="btn sm" id="prevBtn">◀ Sebelumnya</button>
+  <div id="dots"></div>
+  <div id="counter">1 / 17</div>
+  <button class="btn sm primary" id="nextBtn">Berikutnya ▶</button>
+</footer>
+
+<div class="modal" id="menuModal">
+  <div class="mbox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h3 style="margin:0">📑 Daftar Slide</h3>
+      <button class="btn sm ghost" id="menuClose">✕ Tutup</button>
+    </div>
+    <div id="menuList"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script>
+/* =================== Helpers =================== */
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=(t,b)=>`<span class="frac"><span class="top">${t}</span><span class="bot">${b}</span></span>`;
+function svgEl(tag,attrs,parent){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2400);}
+function confetti(){const colors=['#f59e0b','#10b981','#6366f1','#ef4444','#ec4899'];for(let i=0;i<60;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=colors[i%colors.length];d.style.animationDuration=(2+Math.random()*2)+'s';d.style.animationDelay=(Math.random()*0.8)+'s';d.style.width=(6+Math.random()*9)+'px';d.style.height=(8+Math.random()*10)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),5200);}}
+
+/* =================== Navigasi Slide =================== */
+const TITLES=['Cover','Apersepsi','Tujuan Pembelajaran','Materi 1 · Relasi & Fungsi','Latihan 1','Materi 2 · Syarat Fungsi','Latihan 2','Materi 3 · Domain, Kodomain & Range','Latihan 3','Materi 4 · Aturan Domain','Latihan 4','Materi 5 · Kodomain & Range','Latihan 5','Kuis 20 Soal','Kesimpulan','Refleksi','Penutup'];
+const NSLIDE=TITLES.length;
+let CUR=0;
+function go(i){
+  i=Math.max(0,Math.min(NSLIDE-1,i));
+  const old=$('.slide.active'); if(old)old.classList.remove('active');
+  const s=$('#s'+i); s.classList.add('active'); s.scrollTop=0;
+  CUR=i; updateChrome();
+  if(i===13&&QZ.phase==='setup')buildQuizSetup();
+  if(i===16)renderThanks();
+}
+function next(){go(CUR+1);} function prev(){go(CUR-1);}
+function updateChrome(){
+  $('#slideTitle').textContent=(CUR+1)+'. '+TITLES[CUR];
+  $('#counter').textContent=(CUR+1)+' / '+NSLIDE;
+  $('#barFill').style.width=((CUR+1)/NSLIDE*100)+'%';
+  $$('#dots .dot').forEach((d,j)=>d.classList.toggle('on',j===CUR));
+  $('#prevBtn').disabled=CUR===0; $('#nextBtn').disabled=CUR===NSLIDE-1;
+  $$('#menuList .mitem').forEach((m,j)=>m.classList.toggle('on',j===CUR));
+}
+function buildDots(){
+  const d=$('#dots');
+  TITLES.forEach((t,j)=>{const b=document.createElement('button');b.className='dot';b.title=(j+1)+'. '+t;b.addEventListener('click',()=>go(j));d.appendChild(b);});
+}
+function buildMenu(){
+  const m=$('#menuList');
+  TITLES.forEach((t,j)=>{const b=document.createElement('button');b.className='mitem';b.innerHTML=`<span class="mn">${j+1}</span><span>${t}</span>`;b.addEventListener('click',()=>{go(j);closeMenu();});m.appendChild(b);});
+}
+function openMenu(){$('#menuModal').classList.add('open');}
+function closeMenu(){$('#menuModal').classList.remove('open');}
+
+/* =================== Cover: Nama Siswa =================== */
+let NC=1;
+function renderNameInputs(){
+  const box=$('#nameInputs');
+  if(!box.dataset.built){
+    box.dataset.built='1';
+    for(let i=1;i<=5;i++){
+      const row=document.createElement('div');row.className='namerow';row.dataset.i=i;
+      row.innerHTML=`<span class="idx">${i}</span><input type="text" maxlength="24" placeholder="Nama siswa ${i}" data-name="${i}">`;
+      box.appendChild(row);
+    }
+    box.addEventListener('input',updateChips);
+  }
+  $$('#nameInputs .namerow').forEach(r=>r.style.display=+r.dataset.i<=NC?'flex':'none');
+  $('#nameCount').textContent=NC;
+  $('#plusName').disabled=NC>=5; $('#minusName').disabled=NC<=1;
+  updateChips();
+}
+function getStudents(){
+  const out=[];
+  $$('#nameInputs .namerow').forEach(r=>{if(+r.dataset.i<=NC)out.push(r.querySelector('input').value.trim()||('Siswa '+r.dataset.i));});
+  return out;
+}
+function updateChips(){
+  const names=getStudents();
+  $('#chipsPreview').innerHTML=names.map(n=>`<span class="pchip">👤 ${esc(n)}</span>`).join('');
+}
+function renderThanks(){
+  const names=getStudents();
+  $('#thanksNames').innerHTML=names.map(n=>`<span class="pchip">🎉 ${esc(n)}</span>`).join('')||'<span class="pchip">Belum ada nama terdaftar</span>';
+}
+
+/* =================== Apersepsi: kartu tebak =================== */
+function initAper(){
+  $$('.aper .aperb').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();b.closest('.aper').classList.add('open');}));
+  $$('.aper').forEach(c=>c.addEventListener('click',()=>{if(c.classList.contains('open'))c.classList.remove('open');}));
+}
+
+/* =================== Klik data-go global =================== */
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g&&g.offsetParent!==null){go(+g.dataset.go);}
+});
+/* =================== Tombol utama =================== */
+$('#prevBtn').addEventListener('click',prev);
+$('#nextBtn').addEventListener('click',next);
+$('#menuBtn').addEventListener('click',openMenu);
+$('#menuClose').addEventListener('click',closeMenu);
+$('#menuModal').addEventListener('click',e=>{if(e.target.id==='menuModal')closeMenu();});
+$('#plusName').addEventListener('click',()=>{if(NC<5){NC++;renderNameInputs();}});
+$('#minusName').addEventListener('click',()=>{if(NC>1){NC--;renderNameInputs();}});
+document.addEventListener('keydown',e=>{
+  const tag=(e.target.tagName||'').toLowerCase();
+  if(tag==='input'||tag==='textarea'||tag==='select')return;
+  if($('#menuModal').classList.contains('open')){if(e.key==='Escape')closeMenu();return;}
+  if(e.key==='ArrowRight'||e.key==='PageDown')next();
+  if(e.key==='ArrowLeft'||e.key==='PageUp')prev();
+});
+/* swipe */
+let swX=null,swY=null;
+$('#deck').addEventListener('touchstart',e=>{
+  if(e.target.closest('input,button,a,select,textarea,.svgbox')){swX=null;return;}
+  swX=e.touches[0].clientX;swY=e.touches[0].clientY;
+},{passive:true});
+$('#deck').addEventListener('touchend',e=>{
+  if(swX===null)return;
+  const dx=e.changedTouches[0].clientX-swX, dy=e.changedTouches[0].clientY-swY;
+  if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0)next();else prev();}
+  swX=null;
+},{passive:true});
+/* =================== Diagram Panah Generik =================== */
+function buildArrow(id,o){
+  // o:{A,B,pairs,prob:[],focus,colors}
+  const host=$('#'+id); host.innerHTML='';
+  const svg=svgEl('svg',{viewBox:'0 0 560 300',width:'560',role:'img'},null);
+  const defs=svgEl('defs',{},svg);
+  [['mb','#6366f1'],['mr','#e02424'],['mg','#0e9f6e'],['mp','#7c3aed']].forEach(([id2,c])=>{
+    const mk=svgEl('marker',{id:id2,viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto-start-reverse'},defs);
+    svgEl('path',{d:'M0 0 L10 5 L0 10 z',fill:c},mk);
+  });
+  svgEl('rect',{x:30,y:22,width:170,height:256,rx:16,fill:'#eff6ff',stroke:'#2563eb','stroke-width':2},svg);
+  svgEl('rect',{x:360,y:22,width:170,height:256,rx:16,fill:'#f5f3ff',stroke:'#7c3aed','stroke-width':2},svg);
+  svgEl('text',{x:115,y:42,'text-anchor':'middle','font-size':15,'font-weight':800,fill:'#2563eb'},svg).textContent=o.Atitle||'A';
+  svgEl('text',{x:445,y:42,'text-anchor':'middle','font-size':15,'font-weight':800,fill:'#7c3aed'},svg).textContent=o.Btitle||'B';
+  const gA=svgEl('g',{},svg),gB=svgEl('g',{},svg),gArr=svgEl('g',{},svg);
+  const ay=i=>70+i*56, by=i=>58+i*50;
+  const Breach=[];
+  o.pairs.forEach(([a,b])=>Breach[b]=true);
+  o.A.forEach((t,i)=>{
+    const prob=(o.prob||[]).includes(i);
+    const g=svgEl('g',{},gA);
+    svgEl('circle',{cx:115,cy:ay(i),r:17,fill:prob?'#fdecec':'#fff',stroke:prob?'#e02424':'#2563eb','stroke-width':prob?3:2},g);
+    svgEl('text',{x:115,y:ay(i)+5,'text-anchor':'middle','font-size':14,'font-weight':800,fill:prob?'#e02424':'#0f172a'},g).textContent=t;
+  });
+  o.B.forEach((t,i)=>{
+    const reached=!!Breach[i];
+    const g=svgEl('g',{},gB);
+    svgEl('circle',{cx:445,cy:by(i),r:17,fill:o.focus==='range'?(reached?'#d1fae5':'#f1f5f9'):(reached?'#ecfdf5':'#fff'),
+      stroke:o.focus==='range'?(reached?'#0e9f6e':'#94a3b8'):'#7c3aed','stroke-width':o.focus==='range'?(reached?3:1.5):2,
+      'stroke-dasharray':(o.focus==='range'&&!reached)?'4 3':'none'},g);
+    svgEl('text',{x:445,y:by(i)+5,'text-anchor':'middle','font-size':14,'font-weight':800,fill:'#0f172a'},g).textContent=t;
+  });
+  o.pairs.forEach(([a,b])=>{
+    const prob=(o.prob||[]).includes(a);
+    const x1=115+22,y1=ay(a),x2=445-24,y2=by(b);
+    const cxy=(x1+x2)/2, cy=Math.min(y1,y2)-34;
+    svgEl('path',{d:`M ${x1} ${y1} Q ${cxy} ${cy} ${x2} ${y2}`,fill:'none',
+      stroke:prob?'#e02424':(o.focus==='range'?'#0e9f6e':'#6366f1'),'stroke-width':2.4,'marker-end':prob?'url(#mr)':'url(#mb)'},gArr);
+  });
+  // fokus sorotan
+  const opA=o.focus==='kodomain'?0.25:1, opB=(o.focus==='domain')?0.25:1, opArr=(o.focus==='domain'||o.focus==='kodomain')?0.3:1;
+  gA.setAttribute('opacity',opA); gB.setAttribute('opacity',opB); gArr.setAttribute('opacity',opArr);
+  host.appendChild(svg);
+}
+
+/* =================== Materi 1: skenario + mesin =================== */
+const M1SC={
+ ok:{pairs:[[0,0],[1,1],[2,2],[3,3]],prob:[],note:'✅ <b>FUNGSI.</b> Setiap anggota A (1, 2, 3, 4) mempunyai tepat satu pasangan di B. Perhatikan: huruf <b>e</b> tidak tercapai — itu <b>TIDAK</b> masalah, karena kodomain tidak wajib tercapai semua. Range-nya {a, b, c, d}.'},
+ dbl:{pairs:[[0,0],[0,1],[1,2],[2,3],[3,4]],prob:[0],note:'❌ <b>BUKAN FUNGSI.</b> Anggota <b>1</b> bercabang: mempunyai dua pasangan sekaligus (a dan b). Satu input tidak boleh menghasilkan dua output — ini melanggar aturan emas 2. Panah merah menunjukkan pelanggarannya.'},
+ miss:{pairs:[[0,0],[2,2],[3,3]],prob:[1],note:'❌ <b>BUKAN FUNGSI.</b> Anggota <b>2</b> tidak mempunyai pasangan sama sekali (menganggur). Aturan emas 1 menyatakan <b>setiap</b> anggota domain wajib dipasangkan — satu saja yang bolong, gugur!'},
+ same:{pairs:[[0,0],[1,0],[2,2],[3,3]],prob:[],note:'✅ <b>TETAP FUNGSI.</b> Anggota 1 dan 2 menuju output yang sama (a) — itu <b>diperbolehkan</b>! Yang dilarang adalah satu input menuju dua output, bukan sebaliknya. Range-nya {a, c, d}.'}
+};
+function renderM1(sc){
+  const s=M1SC[sc];
+  $$('.m1-btn').forEach(b=>b.classList.toggle('on',b.dataset.sc===sc));
+  buildArrow('m1Svg',{A:['1','2','3','4'],B:['a','b','c','d','e'],pairs:s.pairs,prob:s.prob,focus:'all',Atitle:'A (domain)',Btitle:'B (kodomain)'});
+  $('#m1Note').innerHTML=s.note;
+}
+function initM1(){
+  $$('.m1-btn').forEach(b=>b.addEventListener('click',()=>renderM1(b.dataset.sc)));
+  renderM1('ok');
+  $('#m1Run').addEventListener('click',()=>{
+    const v=parseFloat($('#m1In').value);
+    if(isNaN(v)){toast('Masukkan angka dulu, ya! 😊');return;}
+    const out=2*v+1; const el=$('#m1Out');
+    el.textContent=(Number.isInteger(out)?out:+out.toFixed(2));
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  });
+}
+
+/* =================== Materi 2: uji garis vertikal =================== */
+const VT={type:'ling',x:1};
+function renderVT(){
+  $$('.vt-btn').forEach(b=>b.classList.toggle('on',b.dataset.vt===VT.type));
+  const host=$('#vtSvg'); host.innerHTML='';
+  const svg=svgEl('svg',{viewBox:'0 0 340 250',width:'340',role:'img'},null);
+  const X=x=>20+(x+3)/6*300, Y=y=>230-(y+2.5)/6*210;
+  svgEl('line',{x1:20,y1:Y(0),x2:320,y2:Y(0),stroke:'#334155','stroke-width':1.5},svg);
+  svgEl('line',{x1:X(0),y1:15,x2:X(0),y2:240,stroke:'#334155','stroke-width':1.5},svg);
+  for(let i=-3;i<=3;i++)svgEl('text',{x:X(i),y:Y(0)+13,'text-anchor':'middle','font-size':9,fill:'#64748b'},svg).textContent=i;
+  [[1,'y'],[2,'y'],[3,'y'],[-1,'y'],[-2,'y']].forEach(([v])=>svgEl('text',{x:X(0)-8,y:Y(v)+3,'text-anchor':'end','font-size':9,fill:'#64748b'},svg).textContent=v);
+  if(VT.type==='ling'){
+    svgEl('ellipse',{cx:X(1),cy:Y(1),rx:1.2*50,ry:1.2*35,fill:'rgba(124,58,237,.12)',stroke:'#7c3aed','stroke-width':2.5},svg);
+    svgEl('text',{x:X(1),y:Y(1)+4,'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#7c3aed'},svg).textContent='(x−1)²+(y−1)²=1,44';
+  }else{
+    let d='';
+    for(let t=-2.4;t<=2.4001;t+=0.06){d+=(d?' L ':'M ')+X(t).toFixed(1)+' '+Y(t*t).toFixed(1);}
+    svgEl('path',{d,fill:'none',stroke:'#7c3aed','stroke-width':2.5},svg);
+    svgEl('text',{x:X(1.6),y:Y(2.56)-8,'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#7c3aed'},svg).textContent='y = x²';
+  }
+  const vx=VT.x;
+  svgEl('line',{x1:X(vx),y1:15,x2:X(vx),y2:240,stroke:'#e02424','stroke-width':2.2},svg);
+  svgEl('text',{x:X(vx)+4,y:24,'font-size':10,'font-weight':800,fill:'#e02424'},svg).textContent='x='+vx.toFixed(2);
+  let n=0;
+  if(VT.type==='ling'){
+    const dx=vx-1,d=1.2;
+    if(Math.abs(dx)<d-1e-6){
+      const sq=Math.sqrt(d*d-dx*dx); n=2;
+      [[1+sq],[1-sq]].forEach(([yy])=>svgEl('circle',{cx:X(vx),cy:Y(yy),r:5,fill:'#e02424',stroke:'#fff','stroke-width':1.5},svg));
+    }else if(Math.abs(Math.abs(dx)-d)<0.05){n=1;svgEl('circle',{cx:X(vx),cy:Y(1),r:5,fill:'#e02424',stroke:'#fff','stroke-width':1.5},svg);}
+  }else{
+    if(Math.abs(vx)<=2.4){n=1;svgEl('circle',{cx:X(vx),cy:Y(vx*vx),r:5,fill:'#e02424',stroke:'#fff','stroke-width':1.5},svg);}
+  }
+  host.appendChild(svg);
+  $('#vtVal').textContent=vx.toFixed(2);
+  const st=$('#vtStatus');
+  if(VT.type==='ling'){
+    const dx=vx-1;
+    if(Math.abs(dx)<1.2-1e-6) st.innerHTML='❌ <b>BUKAN FUNGSI.</b> Garis vertikal menembus lingkaran di <b>2 titik</b> (dua titik merah). Artinya untuk x yang sama ada dua nilai y — aturan emas 2 dilanggar. Itulah kenapa lingkaran <b>bukan grafik fungsi</b>.';
+    else if(Math.abs(Math.abs(dx)-1.2)<0.05) st.innerHTML='⚠️ Garis baru menyentuh tepi lingkaran (1 titik). Geser sedikit ke tengah (x ≈ 1) dan lihat bagaimana garis menembus <b>2 titik</b> sekaligus!';
+    else st.innerHTML='⚠️ Garis berada di luar lingkaran (0 titik) — di x ini memang tidak ada output. Tetapi lingkaran <b>tetap bukan fungsi</b>: cukup ada SATU x yang bercabang dua, aturan sudah dilanggar. Geser ke tengah untuk membuktikannya!';
+  }else{
+    st.innerHTML='✅ <b>FUNGSI.</b> Ke mana pun garis digeser (coba x = −3 sampai 3), garis selalu memotong parabola <b>tepat 1 titik</b>. Satu input, satu output — inilah wajah grafik fungsi. Sekarang coba pindah ke tab Lingkaran dan bandingkan!';
+  }
+}
+function initVT(){
+  $$('.vt-btn').forEach(b=>b.addEventListener('click',()=>{VT.type=b.dataset.vt;renderVT();}));
+  $('#vtSlider').addEventListener('input',e=>{VT.x=parseFloat(e.target.value);renderVT();});
+  renderVT();
+}
+
+/* =================== Materi 3: D-K-R + proyeksi grafik =================== */
+const DKR={focus:'all'};
+function renderDKR(){
+  $$('.dkr-btn').forEach(b=>b.classList.toggle('on',b.dataset.t===DKR.focus));
+  buildArrow('dkrSvg',{A:['1','2','3','4'],B:['4','6','8','10','12'],pairs:[[0,0],[1,1],[2,2],[3,3]],prob:[],focus:DKR.focus,Atitle:'A (domain)',Btitle:'B (kodomain)'});
+  const notes={
+   all:'Perhatikan warna: 🔵 <b>Domain</b> = {1, 2, 3, 4} (seluruh A). 🟣 <b>Kodomain</b> = {4, 6, 8, 10, 12} (seluruh B). 🟢 <b>Range</b> = {4, 6, 8, 10} — hanya yang tercapai panah. Anggota <b>12</b> (abu-abu) ada di kodomain tetapi TIDAK di range. Kesimpulan: <b>Range ⊆ Kodomain</b>, dan karena tidak semua kodomain tercapai, fungsi ini <b>bukan fungsi onto</b>.',
+   domain:'🔵 <b>DOMAIN = {1, 2, 3, 4}</b> — himpunan ASAL, seluruh anggota A. Semua nilai ini boleh dijadikan input f(x) = 2x + 2. Pada grafik, domain dibaca dari proyeksi <b>sumbu-X</b>. Ingat: kalau domain berupa daftar seperti ini, cukup catat seluruhnya.',
+   kodomain:'🟣 <b>KODOMAIN = {4, 6, 8, 10, 12}</b> — himpunan TUJUAN, seluruh anggota B. Kodomain <b>diberikan langsung di soal</b> (f : A → B), tidak perlu dihitung. Perhatikan: 12 ikut disiapkan sebagai target, walaupun sebentar lagi kita lihat ia tak pernah tercapai.',
+   range:'🟢 <b>RANGE = {4, 6, 8, 10}</b> — hanya anggota B yang <b>benar-benar tercapai</b> panah: f(1)=4, f(2)=6, f(3)=8, f(4)=10. Angka 12 (garis putus-putus) <b>tidak termasuk</b> range! Range juga ditulis R<sub>f</sub> = {f(x) | x ∈ domain}.'
+  };
+  $('#dkrNote').innerHTML=notes[DKR.focus];
+}
+function initDKR(){
+  $$('.dkr-btn').forEach(b=>b.addEventListener('click',()=>{DKR.focus=b.dataset.t;renderDKR();}));
+  renderDKR();
+}
+function renderProj(){
+  const host=$('#projSvg'); host.innerHTML='';
+  const svg=svgEl('svg',{viewBox:'0 0 340 240',width:'340',role:'img'},null);
+  const X=x=>40+(x+3)/6.4*280, Y=y=>215-(y+0.6)/5.6*195;
+  svgEl('line',{x1:20,y1:Y(0),x2:330,y2:Y(0),stroke:'#334155','stroke-width':1.4},svg);
+  svgEl('line',{x1:X(0),y1:12,x2:X(0),y2:225,stroke:'#334155','stroke-width':1.4},svg);
+  let d='';
+  for(let t=-2;t<=2.0001;t+=0.05){d+=(d?' L ':'M ')+X(t).toFixed(1)+' '+Y(t*t).toFixed(1);}
+  svgEl('path',{d,fill:'none',stroke:'#7c3aed','stroke-width':2.5},svg);
+  svgEl('line',{x1:X(-2),y1:Y(-0.45),x2:X(2),y2:Y(-0.45),stroke:'#2563eb','stroke-width':5,'stroke-linecap':'round'},svg);
+  svgEl('text',{x:X(0),y:Y(-0.45)+16,'text-anchor':'middle','font-size':11,'font-weight':800,fill:'#2563eb'},svg).textContent='Domain: −2 ≤ x ≤ 2';
+  svgEl('line',{x1:26,y1:Y(0),x2:26,y2:Y(4),stroke:'#0e9f6e','stroke-width':5,'stroke-linecap':'round'},svg);
+  svgEl('text',{x:34,y:Y(2),'font-size':11,'font-weight':800,fill:'#0e9f6e'},svg).textContent='Range: 0 ≤ y ≤ 4';
+  [[-2,4],[2,4],[0,0]].forEach(([x,y])=>svgEl('circle',{cx:X(x),cy:Y(y),r:4,fill:'#7c3aed'},svg));
+  svgEl('text',{x:X(-2),y:Y(4)-7,'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#7c3aed'},svg).textContent='(−2,4)';
+  svgEl('text',{x:X(2),y:Y(4)-7,'text-anchor':'middle','font-size':10,'font-weight':700,fill:'#7c3aed'},svg).textContent='(2,4)';
+  svgEl('text',{x:X(0)+6,y:Y(0)-7,'font-size':10,'font-weight':700,fill:'#7c3aed'},svg).textContent='(0,0) puncak';
+  host.appendChild(svg);
+}
+
+/* =================== Materi 4: pemeriksa domain =================== */
+const DMFNS=[
+ {id:'pol',label:'f(x) = 3x² + 2x − 1',type:'Polinomial',rule:'Semua bilangan real → x ∈ ℝ',why:'Operasinya hanya kali-tambah (tanpa pembagian atau akar), jadi tidak ada nilai x yang membuatnya gagal dihitung.',check:x=>({ok:true,val:3*x*x+2*x-1}),exp:'Coba x = 2 → f(2) = 3(4) + 4 − 1 = 15. Coba juga bilangan negatif atau sangat besar — semuanya sah. Domain: ℝ.'},
+ {id:'pec',label:F('1','x − 2')+'  (pecahan)',type:'Pecahan (rasional)',rule:'Penyebut ≠ 0 → x ≠ 2',why:'Jika x = 2, penyebut bernilai 0. Pembagian dengan nol tidak terdefinisi — satu-satunya nilai yang dilarang.',check:x=>x===2?{ok:false,why:'Penyebut (x − 2) = 0 → pembagian dengan nol tidak terdefinisi.'}:{ok:true,val:1/(x-2)},exp:'Coba x = 2 → GAGAL (penyebut 0). Coba x = 3 → f(3) = 1. Coba x = 0 → f(0) = −0,5. Hanya x = 2 yang dilarang!'},
+ {id:'akar',label:'f(x) = √(x + 3)',type:'Akar indeks genap',rule:'Isi akar ≥ 0 → x ≥ −3',why:'Akar kuadrat dari bilangan negatif bukan bilangan real. √0 = 0 sah, jadi batasnya memakai "≥".',check:x=>x+3>=0?{ok:true,val:+Math.sqrt(x+3).toFixed(4)}:{ok:false,why:'Isi akar (x + 3) = '+(x+3)+' (negatif) → hasilnya bukan bilangan real.'},exp:'Coba x = −4 → GAGAL (isi akar −1). Coba x = −3 → hasilnya 0 (sah!). Batas −3 boleh dipakai karena tercakup "≥".'},
+ {id:'akarP',label:F('1','√(x − 1)')+'  (akar di penyebut)',type:'Akar di penyebut',rule:'Isi akar > 0 → x > 1',why:'Dua syarat digabung: isi akar ≥ 0 (agar real) DAN penyebut ≠ 0 (agar tak dibagi nol) → isi akar harus > 0 (tegas).',check:x=>x-1>0?{ok:true,val:+(1/Math.sqrt(x-1)).toFixed(4)}:{ok:false,why:x-1===0?'Penyebut = 0 (akar nol) → tidak terdefinisi.':'Isi akar (x − 1) = '+(x-1)+' (negatif) → bukan bilangan real.'},exp:'Coba x = 1 → GAGAL (penyebut 0!). Coba x = 2 → f(2) = 1. Bedakan dengan √ biasa: di sini x = 1 TIDAK sah.'},
+ {id:'log',label:'f(x) = log(x + 1)',type:'Logaritma',rule:'Argumen > 0 → x > −1',why:'Logaritma hanya terdefinisi untuk bilangan positif. Nilai 0 dan negatif dilarang keras.',check:x=>x+1>0?{ok:true,val:+Math.log10(x+1).toFixed(4)}:{ok:false,why:'Argumen (x + 1) = '+(x+1)+' (≤ 0) → logaritma tidak terdefinisi.'},exp:'Coba x = −1 → GAGAL (argumen 0). Coba x = 0 → log 1 = 0. Coba x = 3 → log 4 ≈ 0,6021.'},
+ {id:'trig',label:'f(x) = sin x',type:'Trigonometri',rule:'Semua bilangan real → x ∈ ℝ',why:'sin dan cos terdefinisi untuk nilai sudut/angle apa pun — tidak ada pembagian atau akar yang membahayakan.',check:x=>({ok:true,val:+Math.sin(x).toFixed(4)}),exp:'Coba x = 1,57 (≈ π/2) → hasil ≈ 1. Semua nilai sah — domain ℝ.'}
+];
+let DMIDX=0;
+function renderDM(){
+  $('#dmChips').innerHTML=DMFNS.map((f,i)=>`<button class="chip ${i===DMIDX?'on':''}" data-dm="${i}">${f.label}</button>`).join('');
+  const f=DMFNS[DMIDX];
+  $('#dmCond').innerHTML=`<b>${f.type}</b><br>Syarat domain: <b>${f.rule}</b><br><small>${f.why}</small>`;
+  $('#dmExp').innerHTML=f.exp;
+  $('#dmRes').style.display='none';
+}
+function initDM(){
+  $('#dmChips').addEventListener('click',e=>{const b=e.target.closest('[data-dm]');if(!b)return;DMIDX=+b.dataset.dm;renderDM();});
+  $('#dmCheck').addEventListener('click',()=>{
+    const v=parseFloat($('#dmIn').value);
+    if(isNaN(v)){toast('Masukkan nilai x dulu, ya! 😊');return;}
+    const f=DMFNS[DMIDX], r=f.check(v), el=$('#dmRes');
+    el.style.display='block';
+    if(r.ok)el.className='callout ok',el.innerHTML=`✅ <b>TERDEFINISI.</b> f(${v}) = <b>${r.val}</b>. Nilai x = ${v} boleh dipakai — sesuai syarat: ${f.rule}.`;
+    else el.className='callout bad',el.innerHTML=`❌ <b>TIDAK TERDEFINISI.</b> f(${v}) gagal dihitung: ${r.why} Jadi x = ${v} <b>dikecualikan</b> dari domain.`;
+  });
+  renderDM();
+}
+
+/* =================== Materi 5: penjelajah range =================== */
+const RGFNS={
+ lin:{f:x=>2*x-1,ymin:-10,ymax:8},
+ kuad:{f:x=>x*x,ymin:-2,ymax:18}
+};
+const RG={fn:'lin',a:-2,b:2};
+function renderRG(){
+  $$('.rg-btn').forEach(b=>b.classList.toggle('on',b.dataset.fn===RG.fn));
+  if(RG.a>=RG.b){RG.b=Math.min(4,RG.a+1);$('#rgB').value=RG.b;}
+  const g=RGFNS[RG.fn];
+  $('#rgAv').textContent=RG.a; $('#rgBv').textContent=RG.b;
+  const host=$('#rgSvg'); host.innerHTML='';
+  const svg=svgEl('svg',{viewBox:'0 0 360 260',width:'360',role:'img'},null);
+  const X=x=>30+(x+5)/10*300, Y=y=>235-(y-g.ymin)/(g.ymax-g.ymin)*210;
+  svgEl('line',{x1:20,y1:Y(0),x2:340,y2:Y(0),stroke:'#334155','stroke-width':1.4},svg);
+  svgEl('line',{x1:X(0),y1:15,x2:X(0),y2:248,stroke:'#334155','stroke-width':1.4},svg);
+  const fa=g.f(RG.a),fb=g.f(RG.b);
+  const cands=[fa,fb]; if(RG.fn==='kuad'&&RG.a<=0&&RG.b>=0)cands.push(0);
+  const mn=Math.min(...cands),mx=Math.max(...cands);
+  // kurva pada domain
+  let d='';
+  for(let t=RG.a;t<=RG.b+1e-9;t+=(RG.b-RG.a)/90){d+=(d?' L ':'M ')+X(t).toFixed(1)+' '+Y(g.f(t)).toFixed(1);}
+  svgEl('path',{d,fill:'none',stroke:'#7c3aed','stroke-width':3,'stroke-linecap':'round'},svg);
+  [[RG.a,fa],[RG.b,fb]].forEach(([x,y])=>svgEl('circle',{cx:X(x),cy:Y(y),r:5,fill:'#7c3aed',stroke:'#fff','stroke-width':1.5},svg));
+  if(RG.fn==='kuad'&&RG.a<=0&&RG.b>=0)svgEl('circle',{cx:X(0),cy:Y(0),r:5,fill:'#f59e0b',stroke:'#fff','stroke-width':1.5},svg);
+  // bracket domain (biru) di bawah sumbu-x
+  const yb=Y(Math.max(g.ymin+0.3,-0.5));
+  svgEl('line',{x1:X(RG.a),y1:yb,x2:X(RG.b),y2:yb,stroke:'#2563eb','stroke-width':5,'stroke-linecap':'round'},svg);
+  svgEl('text',{x:(X(RG.a)+X(RG.b))/2,y:yb+15,'text-anchor':'middle','font-size':11,'font-weight':800,fill:'#2563eb'},svg).textContent=`Domain [${RG.a}, ${RG.b}]`;
+  // bracket range (hijau) di kanan
+  svgEl('line',{x1:346,y1:Y(mn),x2:346,y2:Y(mx),stroke:'#0e9f6e','stroke-width':5,'stroke-linecap':'round'},svg);
+  svgEl('text',{x:342,y:Y(mx)-6,'text-anchor':'end','font-size':11,'font-weight':800,fill:'#0e9f6e'},svg).textContent=`Range [${mn}, ${mx}]`;
+  host.appendChild(svg);
+  let info=`<b>Domain:</b> ${RG.a} ≤ x ≤ ${RG.b}<br><b>Nilai ujung:</b> f(${RG.a}) = ${fa}, f(${RG.b}) = ${fb}`;
+  if(RG.fn==='kuad'){
+    if(RG.a<=0&&RG.b>=0)info+=`<br><b>🟠 Titik puncak x = 0 ada di dalam domain:</b> f(0) = 0 (nilai terkecil!)`;
+    else info+=`<br><small>Titik puncak x = 0 di luar domain, jadi cukup nilai ujung.</small>`;
+  }
+  info+=`<br>➡️ <b>Range: ${mn} ≤ y ≤ ${mx}</b>  (${RG.fn==='kuad'?'fungsi kuadrat: cek ujung + puncak':'fungsi linear naik: min di x = '+RG.a+', max di x = '+RG.b})`;
+  $('#rgInfo').innerHTML=info;
+}
+function initRG(){
+  $$('.rg-btn').forEach(b=>b.addEventListener('click',()=>{RG.fn=b.dataset.fn;renderRG();}));
+  $('#rgA').addEventListener('input',e=>{RG.a=+e.target.value;renderRG();});
+  $('#rgB').addEventListener('input',e=>{RG.b=+e.target.value;renderRG();});
+  renderRG();
+}
+/* =================== Data Latihan (5 × 5) =================== */
+const LDATA={
+l1:[
+ {tag:'Diagram panah',q:'Relasi dari A = {1, 2, 3} ke B = {a, b, c, d} memasangkan: 1→a, 2→b, 3→c. Pernyataan yang <b>paling tepat</b> adalah...',
+  opts:['Bukan fungsi, karena anggota d pada B tidak dipasangkan','Fungsi, karena setiap anggota A mempunyai tepat satu pasangan di B','Bukan fungsi, karena banyak anggota A tidak sama dengan banyak anggota B','Bukan fungsi, karena ada anggota A yang dipasangkan dengan dua anggota B'],key:1,
+  pemb:'Syarat fungsi hanya satu: <b>setiap anggota domain (A) punya tepat satu pasangan</b>. Anggota kodomain yang tidak tercapai (d) tidak masalah, dan banyaknya anggota A tidak harus sama dengan B. Tidak ada anggota A yang bercabang → <b>fungsi</b>.'},
+ {tag:'Himpunan pasangan berurutan',q:'Himpunan pasangan berurutan berikut yang merupakan <b>fungsi</b> adalah...',
+  opts:['{(1, a), (1, b), (2, c)}','{(2, a), (3, b), (2, c)}','{(1, a), (2, b), (3, c)}','{(1, a), (2, b), (1, c)}'],key:2,
+  pemb:'Periksa <b>anggota pertama</b> (input): tidak boleh ada yang berulang dengan pasangan berbeda. Opsi A: 1 muncul dua kali (a dan b). Opsi B: 2 muncul dua kali. Opsi D: 1 muncul dua kali. Hanya opsi C yang setiap inputnya unik → <b>fungsi</b>.'},
+ {tag:'Relasi sehari-hari',q:'Dari relasi sehari-hari berikut, manakah yang <b>PASTI</b> merupakan fungsi?',
+  opts:['Setiap siswa → semua hobinya','Setiap siswa → nomor absennya','Setiap buku → penulisnya','Setiap siswa → semua nilai ulangannya'],key:1,
+  pemb:'<b>Nomor absen</b> unik: setiap siswa punya tepat satu nomor. Sementara satu siswa bisa punya banyak hobi, satu buku bisa ditulis beberapa penulis, dan satu siswa punya banyak nilai ulangan → keduanya "satu input, banyak output" → bukan fungsi.'},
+ {tag:'Substitusi',q:'Jika f(x) = 3x − 1, maka nilai f(4) adalah...',
+  opts:['8','11','12','13'],key:1,
+  pemb:'f(4) = 3(4) − 1 = 12 − 1 = <b>11</b>. Ingat: f(4) artinya "ganti setiap x dengan 4" di rumus, lalu hitung sesuai urutan operasi (kali dulu, baru kurang).'},
+ {tag:'Mesin fungsi',q:'Sebuah mesin fungsi bekerja dengan aturan g(x) = x² + 2. Jika inputnya −3, outputnya adalah...',
+  opts:['−7','7','11','−11'],key:2,
+  pemb:'g(−3) = (−3)² + 2 = <b>9 + 2 = 11</b>. Hati-hati dengan tanda: (−3)² = (−3) × (−3) = 9 (positif!), bukan −9. Kesalahan tanda adalah musuh klasik di bab fungsi.'}
+],
+l2:[
+ {tag:'Dua aturan emas',q:'Syarat yang <b>WAJIB</b> dipenuhi agar relasi dari A ke B merupakan fungsi adalah...',
+  opts:['Setiap anggota A mempunyai tepat satu pasangan di B','Setiap anggota B harus dipasangkan dengan anggota A','Banyak anggota A harus sama dengan banyak anggota B','Setiap anggota A hanya boleh dipasangkan dengan anggota B yang berbeda'],key:0,
+  pemb:'Aturan fungsi: <b>setiap anggota A (domain) punya tepat satu pasangan</b>. Anggota B boleh tak terpasang, banyaknya anggota tidak harus sama, dan dua anggota A boleh menuju output yang sama (ingat f(x) = x², di mana f(2) = f(−2) = 4).'},
+ {tag:'Mencari pelanggaran',q:'Relasi dari P = {1, 2, 3} ke Q = {a, b, c} dengan panah: 1→a, 2→b, 2→c, 3→a. Relasi ini <b>bukan fungsi</b> karena...',
+  opts:['anggota 1 mempunyai dua pasangan','anggota 2 mempunyai dua pasangan','anggota 3 tidak mempunyai pasangan','ada dua panah menuju a'],key:1,
+  pemb:'Yang melanggar adalah <b>anggota 2</b>: ia bercabang ke b dan c (dua pasangan untuk satu input). Dua panah menuju output yang sama (1→a dan 3→a) <b>tidak</b> melanggar — itu sah. Semua anggota P sudah punya pasangan, jadi aturan 1 aman.'},
+ {tag:'Uji garis vertikal',q:'Suatu grafik pada bidang Kartesius <b>pasti bukan</b> grafik fungsi apabila...',
+  opts:['ada garis horizontal yang memotong grafik di dua titik','ada garis vertikal yang memotong grafik di lebih dari satu titik','grafik memotong sumbu-X di dua titik','grafik naik terus-menerus'],key:1,
+  pemb:'Uji garis <b>vertikal</b>: satu nilai x tidak boleh punya dua nilai y. Garis vertikal yang memotong ≥ 2 titik = ada input bercabang = bukan fungsi. Garis horizontal memotong dua titik itu <b>boleh</b> (contoh: parabola), dan memotong sumbu-X dua kali juga boleh (contoh: y = x² − 1).'},
+ {tag:'Melengkapi fungsi',q:'Relasi f : A → B dengan A = {a, b, c} dan pasangan {(a, 1), (b, 2)}. Agar menjadi fungsi, yang harus dilakukan adalah...',
+  opts:['menghapus pasangan (a, 1)','menambahkan pasangan untuk c','menambahkan anggota baru ke B','mengubah (a, 1) menjadi (a, 2)'],key:1,
+  pemb:'Anggota <b>c</b> tidak punya pasangan (menganggur) → melanggar aturan emas 1. Solusinya: beri pasangan untuk c, misalnya (c, 3). Menghapus pasangan justru menambah anggota yang menganggur, dan menambah anggota B tidak menolong c.'},
+ {tag:'Dua input, satu output',q:'Relasi g dari A = {1, 2, 3} ke B = {4, 5} dengan pasangan: 1→4, 2→5, 3→4. Pernyataan yang benar adalah...',
+  opts:['Bukan fungsi, karena output 4 muncul dua kali','Bukan fungsi, karena banyak anggota A lebih dari banyak anggota B','Fungsi, karena setiap anggota A mempunyai tepat satu pasangan','Bukan fungsi, karena tidak semua anggota B dipasangkan'],key:2,
+  pemb:'Cek kedua aturan emas: (1) semua anggota A terpasang ✓, (2) tidak ada input bercabang ✓. Output yang muncul dua kali <b>tidak dilarang</b>, |A| &gt; |B| juga tidak dilarang, dan B yang tak tercapai semua juga tidak dilarang. → <b>Fungsi!</b>'}
+],
+l3:[
+ {tag:'Definisi',q:'Range (daftar hasil) dari suatu fungsi f : A → B adalah...',
+  opts:['seluruh anggota A','seluruh anggota B','anggota B yang mempunyai kawan, yaitu semua nilai f(x) yang benar-benar dihasilkan','himpunan pasangan berurutan'],key:2,
+  pemb:'<b>Range</b> = himpunan hasil = anggota kodomain yang <b>benar-benar tercapai</b> oleh panah. Seluruh A adalah domain; seluruh B adalah kodomain; dan range BUKAN himpunan pasangan berurutan (itu cara lain menuliskan relasinya).'},
+ {tag:'Diagram panah',q:'Diagram panah: A = {1, 2, 3} ke B = {5, 6, 7, 8, 9} dengan pasangan 1→5, 2→6, 3→7. Domain, kodomain, dan range berturut-turut adalah...',
+  opts:['{1,2,3}; {5,6,7,8,9}; {5,6,7}','{1,2,3}; {5,6,7}; {5,6,7,8,9}','{5,6,7}; {1,2,3}; {5,6,7,8,9}','{1,2,3}; {5,6,7}; {5,6,7}'],key:0,
+  pemb:'<b>Domain</b> = seluruh A = {1, 2, 3}. <b>Kodomain</b> = seluruh B = {5, 6, 7, 8, 9} (semua target yang disiapkan). <b>Range</b> = yang tercapai saja = {5, 6, 7}. Anggota 8 dan 9 ada di kodomain tetapi tidak di range.'},
+ {tag:'Substitusi',q:'Diketahui f(x) = x + 3 dengan domain {1, 2, 3, 4}. Range fungsinya adalah...',
+  opts:['{3, 4, 5, 6}','{4, 5, 6, 7}','{1, 2, 3, 4}','{2, 4, 6, 8}'],key:1,
+  pemb:'Substitusi satu per satu: f(1) = 4, f(2) = 5, f(3) = 6, f(4) = 7. Kumpulkan hasilnya → range = <b>{4, 5, 6, 7}</b>. Range selalu berisi <b>output</b>, bukan input (A) — jadi opsi {1,2,3,4} salah.'},
+ {tag:'Hubungan R ⊆ K',q:'Manakah pernyataan yang <b>BENAR</b>?',
+  opts:['Range selalu sama dengan kodomain','Range adalah himpunan bagian dari kodomain (range ⊆ kodomain)','Kodomain adalah himpunan bagian dari range','Domain selalu sama dengan range'],key:1,
+  pemb:'Kodomain adalah semua "kursi yang disiapkan", range adalah "kursi yang terisi" → <b>range ⊆ kodomain</b>. Range = kodomain hanya terjadi pada fungsi onto. Domain dan range mengurus hal berbeda (input vs output), jadi tidak selalu sama.'},
+ {tag:'Membaca grafik',q:'Pada grafik fungsi y = f(x), cara membaca domain dan range adalah...',
+  opts:['domain dari sumbu-Y, range dari sumbu-X','domain = proyeksi grafik pada sumbu-X, range = proyeksi grafik pada sumbu-Y','domain dan range sama-sama dibaca dari sumbu-X','domain dibaca dari titik potong sumbu-Y saja'],key:1,
+  pemb:'Domain = nilai <b>x</b> yang dilalui grafik (proyeksi ke sumbu-X); range = nilai <b>y</b> yang dicapai grafik (proyeksi ke sumbu-Y). Lihat kembali visual "Membaca Domain &amp; Range dari Grafik" di Materi 3: kurung biru = domain, kurung hijau = range.'}
+],
+l4:[
+ {tag:'Polinomial',q:'Domain dari f(x) = 5x − 2 adalah...',
+  opts:['x ≥ 0','semua bilangan real (x ∈ ℝ)','x ≠ 2','x > 5'],key:1,
+  pemb:'f(x) = 5x − 2 adalah fungsi <b>linear (polinomial)</b> — operasinya hanya kali dan kurang. Tidak ada pembagian atau akar, jadi semua bilangan real boleh masuk: <b>D = ℝ</b>.'},
+ {tag:'Pecahan',q:'Domain dari f(x) = (x + 1)/(x − 2) adalah...',
+  opts:['x > 2','x ≠ 2 dan x ≠ −1','x ≠ 2','x ≥ 2'],key:2,
+  pemb:'Hanya <b>penyebut</b> yang tidak boleh nol: x − 2 ≠ 0 → <b>x ≠ 2</b>. Pembilang bebas — x = −1 sah (malah menghasilkan f(−1) = 0). Hati-hati jangan ikut mengecualikan pembilang; yang dilarang hanya pembagian dengan nol.'},
+ {tag:'Akar kuadrat',q:'Domain dari f(x) = √(2x − 6) adalah...',
+  opts:['x ≥ 3','x > 3','x ≤ 3','semua bilangan real'],key:0,
+  pemb:'Syarat akar indeks genap: isi akar ≥ 0 → 2x − 6 ≥ 0 → 2x ≥ 6 → <b>x ≥ 3</b>. Perhatikan batasnya inklusif: x = 3 sah karena √0 = 0. Kalau soalnya 1/√(2x − 6) barulah menjadi x &gt; 3 (penyebut tak boleh 0).'},
+ {tag:'Akar + kuadrat',q:'Domain dari f(x) = √(x² − 16) adalah...',
+  opts:['x > 4','−4 < x < 4','x ≤ −4 atau x ≥ 4','hanya x ≥ 4'],key:2,
+  pemb:'Syarat: x² − 16 ≥ 0 → (x − 4)(x + 4) ≥ 0. Nilai nol di x = 4 dan x = −4; di antara keduanya hasilnya negatif (uji x = 0 → −16). Jadi <b>x ≤ −4 atau x ≥ 4</b>. Jangan lupa cabang negatif — ini kesalahan paling sering di soal tipe ini!'},
+ {tag:'Logaritma',q:'Domain dari f(x) = log(x + 3) adalah...',
+  opts:['x > −3','x ≥ −3','x < 3','x ≠ −3'],key:0,
+  pemb:'Syarat logaritma: argumen harus <b>tegas lebih dari nol</b> → x + 3 > 0 → <b>x &gt; −3</b>. Bandingkan dengan akar: log memakai "&gt;" karena argumen 0 pun tidak terdefinisi (log 0 tidak ada).'}
+],
+l5:[
+ {tag:'Substitusi',q:'f(x) = 2x − 1 dengan domain {1, 2, 3, 4}. Range fungsinya adalah...',
+  opts:['{1, 2, 3, 4}','{2, 4, 6, 8}','{1, 3, 5, 7}','{0, 1, 2, 3}'],key:2,
+  pemb:'Substitusi: f(1) = 1, f(2) = 3, f(3) = 5, f(4) = 7 → range = <b>{1, 3, 5, 7}</b>. Opsi {2,4,6,8} adalah jebakan "langsung 2×domain" tanpa dikurangi 1; opsi {1,2,3,4} adalah domain, bukan range.'},
+ {tag:'Fungsi kuadrat (daftar)',q:'f(x) = x² dengan domain {−2, −1, 0, 1, 2}. Range fungsinya adalah...',
+  opts:['{−4, −1, 0, 1, 4}','{0, 1, 4}','{0, 1, 2, 4}','{4, 1, 0, 1, 4}'],key:1,
+  pemb:'f(−2) = 4, f(−1) = 1, f(0) = 0, f(1) = 1, f(2) = 4 → kumpulkan nilai <b>unik</b>: {0, 1, 4}. Nilai ganda ditulis sekali saja (range adalah himpunan), dan tidak ada output negatif karena kuadrat selalu ≥ 0.'},
+ {tag:'Kodomain vs Range',q:'f : A → B dengan A = {2, 3, 4}, B = {1, 4, 9, 16, 25}, dan aturan f(x) = x². Kodomain dan range berturut-turut adalah...',
+  opts:['{4, 9, 16}; {1, 4, 9, 16, 25}','{1, 4, 9, 16, 25}; {4, 9, 16}','{1, 4, 9, 16, 25}; {1, 9, 25}','{2, 3, 4}; {4, 9, 16}'],key:1,
+  pemb:'<b>Kodomain</b> = seluruh B = {1, 4, 9, 16, 25} (diberikan langsung, tidak dihitung!). <b>Range</b> = hasil substitusi hanya untuk x di domain: f(2) = 4, f(3) = 9, f(4) = 16 → {4, 9, 16}. Anggota 1 dan 25 ada di kodomain tetapi tidak tercapai, jadi tidak masuk range.'},
+ {tag:'Interval + linear',q:'f(x) = x + 4 dengan domain −1 ≤ x ≤ 3 (x bilangan real). Range fungsinya adalah...',
+  opts:['3 ≤ y ≤ 7','−1 ≤ y ≤ 3','4 ≤ y ≤ 7','0 ≤ y ≤ 7'],key:0,
+  pemb:'Fungsi linear dengan gradien positif <b>naik terus</b> → nilai terkecil di ujung kiri: f(−1) = 3; terbesar di ujung kanan: f(3) = 7. Maka range = <b>3 ≤ y ≤ 7</b>. Karena domainnya kontinu (bukan daftar), range juga ditulis sebagai interval.'},
+ {tag:'Interval + kuadrat',q:'f(x) = x² dengan domain −2 ≤ x ≤ 1. Range fungsinya adalah...',
+  opts:['−4 ≤ y ≤ 1','0 ≤ y ≤ 4','1 ≤ y ≤ 4','0 ≤ y ≤ 1'],key:1,
+  pemb:'Ujung: f(−2) = 4, f(1) = 1. Tapi jangan lupa <b>puncak</b>: x = 0 ada di dalam domain dengan f(0) = 0 — nilai <b>terkecil</b> sebenarnya! Bandingkan semua kandidat {4, 1, 0} → min 0, max 4 → range = <b>0 ≤ y ≤ 4</b>. Nilai negatif tidak mungkin (kuadrat selalu ≥ 0).'}
+]
+};
+/* =================== Mesin Latihan =================== */
+function qcardHTML(it,i){
+  return `<div class="card qcard" data-q="${i}">
+    <div class="qhead"><span class="qnum">Soal ${i+1}</span>${it.tag?`<span class="qtopic">${it.tag}</span>`:''}</div>
+    <div class="qtext">${it.q}</div>
+    <div class="opts">${it.opts.map((o,j)=>`<button class="opt" data-i="${j}"><span class="ol">${'ABCD'[j]}</span><span class="ot">${o}</span></button>`).join('')}</div>
+    <div class="rowend"><button class="btn primary sm cekb">✔ Cek Jawaban</button><button class="btn ghost sm retryb" style="display:none">↺ Coba Lagi</button></div>
+    <div class="fb"></div>
+  </div>`;
+}
+function buildLatihan(id,data){
+  const wrap=$('#'+id);
+  wrap.innerHTML=data.map((it,i)=>qcardHTML(it,i)).join('');
+  wrap.addEventListener('click',e=>{
+    const card=e.target.closest('.qcard'); if(!card)return;
+    const q=data[+card.dataset.q];
+    const opt=e.target.closest('.opt');
+    if(opt&&!card.classList.contains('done')){
+      qa(card,'.opt').forEach(o=>o.classList.remove('sel'));
+      opt.classList.add('sel'); card.dataset.sel=opt.dataset.i; return;
+    }
+    if(e.target.closest('.cekb')){
+      if(!card.dataset.sel){toast('Pilih salah satu jawaban dulu, ya! 👆');return;}
+      const sel=+card.dataset.sel, key=q.key;
+      card.classList.add('done');
+      qa(card,'.opt').forEach(o=>{o.disabled=true;const oi=+o.dataset.i;
+        if(oi===key)o.classList.add('correct');
+        else if(oi===sel&&sel!==key)o.classList.add('wrong');
+      });
+      const fb=card.querySelector('.fb');
+      if(sel===key){fb.className='fb good show';fb.innerHTML='<b class="ttl">🎉 Benar! Hebat!</b>'+q.pemb;}
+      else{fb.className='fb badf show';fb.innerHTML=`<b class="ttl">❌ Belum tepat. Jawaban yang benar: ${'ABCD'[key]}.</b>`+q.pemb;}
+      card.querySelector('.retryb').style.display='inline-flex';
+    }
+    if(e.target.closest('.retryb')){
+      card.classList.remove('done'); delete card.dataset.sel;
+      qa(card,'.opt').forEach(o=>{o.disabled=false;o.classList.remove('sel','correct','wrong');});
+      card.querySelector('.fb').className='fb'; card.querySelector('.fb').innerHTML='';
+      card.querySelector('.retryb').style.display='none';
+    }
+  });
+}
+function qa(root,sel){return Array.from(root.querySelectorAll(sel));}
+/* =================== Data Kuis (20 soal) =================== */
+const QUIZ=[
+ {q:'Relasi dari P ke Q disebut <b>fungsi</b> apabila...',
+  opts:['setiap anggota Q mempunyai pasangan di P','setiap anggota P mempunyai tepat satu pasangan di Q','setiap anggota P boleh mempunyai lebih dari satu pasangan','banyak anggota P harus sama dengan banyak anggota Q'],key:1,
+  pemb:'Definisi fungsi: <b>setiap anggota domain (P) punya tepat satu pasangan</b> di Q. Anggota Q yang tak tercapai boleh, dan banyaknya anggota tidak harus sama.'},
+ {q:'Himpunan pasangan berurutan yang <b>BUKAN</b> fungsi adalah...',
+  opts:['{(1,2), (2,3), (3,4)}','{(0,1), (1,1), (2,1)}','{(1,2), (2,3), (1,4)}','{(−1,0), (0,0), (1,0)}'],key:2,
+  pemb:'Opsi C: anggota <b>1</b> punya dua pasangan (2 dan 4) → input bercabang → bukan fungsi. Opsi B dan D punya output ganda, tetapi itu <b>sah</b> — yang dicek adalah inputnya.'},
+ {q:'Diketahui f(x) = 4x − 3. Nilai f(5) adalah...',
+  opts:['12','17','20','23'],key:1,
+  pemb:'f(5) = 4(5) − 3 = 20 − 3 = <b>17</b>.'},
+ {q:'Jika g(x) = x² − 2x, maka g(−2) adalah...',
+  opts:['−8','0','4','8'],key:3,
+  pemb:'g(−2) = (−2)² − 2(−2) = 4 + 4 = <b>8</b>. Hati-hati dua jebakan tanda sekaligus: kuadrat negatif jadi positif, dan minus kali minus jadi plus!'},
+ {q:'Diagram panah: A = {1, 2, 3} ke B = {a, b, c, d} dengan pasangan 1→a, 2→b, 3→c. <b>Range</b> relasi tersebut adalah...',
+  opts:['{a, b, c, d}','{d}','{a, b, c}','{1, 2, 3}'],key:2,
+  pemb:'Range = anggota kodomain yang <b>tercapai</b> = {a, b, c}. Anggota d tidak dipasangkan → bukan range. {1, 2, 3} itu domain, bukan range.'},
+ {q:'Domain dari f(x) = (x + 2)/(x² − 9) adalah...',
+  opts:['x ≠ 3','x ≠ 9','x ≠ 2','x ≠ 3 dan x ≠ −3'],key:3,
+  pemb:'Penyebut ≠ 0: x² − 9 = 0 → x² = 9 → x = 3 <b>atau</b> x = −3. Kedua-duanya dikecualikan! Jebakan umum: hanya menjawab x ≠ 3 dan lupa akar negatif.'},
+ {q:'Domain dari f(x) = √(3 − x) adalah...',
+  opts:['x ≥ 3','x < 3','x ≤ 3','semua bilangan real'],key:2,
+  pemb:'Isi akar ≥ 0: 3 − x ≥ 0 → −x ≥ −3 → <b>x ≤ 3</b> (tanda berbalik karena dibagi bilangan negatif!). x = 3 sah karena √0 = 0.'},
+ {q:'Domain dari f(x) = 1/√(x − 5) adalah...',
+  opts:['x ≥ 5','x > 5','x ≠ 5','x < 5'],key:1,
+  pemb:'Dua syarat digabung: isi akar ≥ 0 <b>dan</b> penyebut ≠ 0 → isi akar harus <b>tegas &gt; 0</b> → x − 5 > 0 → <b>x &gt; 5</b>. Di x = 5 penyebutnya √0 = 0 → dilarang.'},
+ {q:'Domain dari f(x) = log(2x − 4) adalah...',
+  opts:['x ≥ 2','x > 2','x > 4','x ≠ 2'],key:1,
+  pemb:'Argumen log harus tegas &gt; 0: 2x − 4 > 0 → 2x > 4 → <b>x &gt; 2</b>. Cek: di x = 2 argumennya 0, log 0 tidak terdefinisi.'},
+ {q:'Range dari f(x) = 2x + 1 dengan domain {0, 1, 2, 3} adalah...',
+  opts:['{0, 2, 4, 6}','{1, 3, 5, 7}','{3, 5, 7, 9}','{1, 2, 3, 4}'],key:1,
+  pemb:'f(0) = 1, f(1) = 3, f(2) = 5, f(3) = 7 → range = <b>{1, 3, 5, 7}</b>. Opsi {0,2,4,6} adalah jebakan "2×domain" tanpa +1.'},
+ {q:'Range dari f(x) = x² + 1 dengan domain {−1, 0, 1, 2} adalah...',
+  opts:['{0, 1, 4}','{1, 2, 5}','{1, 2, 3, 5}','{2, 5}'],key:1,
+  pemb:'f(−1) = 2, f(0) = 1, f(1) = 2, f(2) = 5 → kumpulkan nilai unik: <b>{1, 2, 5}</b>. Output ganda (2) cukup ditulis sekali; semua output bertambah 1, jadi tidak ada 0.'},
+ {q:'f(x) = x + 3 dengan domain 1 ≤ x ≤ 5 (bilangan real). Range fungsinya adalah...',
+  opts:['1 ≤ y ≤ 5','3 ≤ y ≤ 5','4 ≤ y ≤ 8','4 < y < 8'],key:2,
+  pemb:'Fungsi naik → ujung menentukan: f(1) = 4, f(5) = 8 → range = <b>4 ≤ y ≤ 8</b> (inklusif, karena domainnya tertutup).'},
+ {q:'Menurut <b>uji garis vertikal</b>, grafik merupakan grafik fungsi apabila...',
+  opts:['setiap garis horizontal memotong grafik tepat satu titik','setiap garis vertikal memotong grafik paling banyak satu titik','grafik memotong kedua sumbu koordinat','grafik tidak boleh pernah turun'],key:1,
+  pemb:'Hakim kefungsi-an adalah garis <b>vertikal</b>: satu input (x) hanya boleh punya satu output (y). Garis horizontal, titik potong sumbu, dan naik-turun grafik tidak menentukan kefungsi-an.'},
+ {q:'f(x) = x² dengan domain −3 ≤ x ≤ 2. Range fungsinya adalah...',
+  opts:['−9 ≤ y ≤ 4','0 ≤ y ≤ 4','4 ≤ y ≤ 9','0 ≤ y ≤ 9'],key:3,
+  pemb:'Kandidat: ujung f(−3) = 9, f(2) = 4, dan puncak f(0) = 0 (di dalam domain). Min = 0, max = 9 → range = <b>0 ≤ y ≤ 9</b>. Nilai kuadrat tidak pernah negatif → opsi −9 ≤ y ≤ 4 pasti salah.'},
+ {q:'Relasi "dua kali input ditambah 1" dari A = {1, 2, 3} ke B = {3, 4, 5, 6, 7} menghasilkan pasangan 1→3, 2→5, 3→7. Range relasi tersebut adalah...',
+  opts:['{3, 4, 5, 6, 7}','{4, 6}','{1, 2, 3}','{3, 5, 7}'],key:3,
+  pemb:'Aturan: f(x) = 2x + 1 → f(1) = 3, f(2) = 5, f(3) = 7. Yang tercapai hanya <b>{3, 5, 7}</b>; anggota 4 dan 6 ada di kodomain tetapi tidak di range.'},
+ {q:'Diketahui f(x) = 3x − 2 dan f(a) = 10. Nilai a adalah...',
+  opts:['2','3','4','5'],key:2,
+  pemb:'3a − 2 = 10 → 3a = 12 → <b>a = 4</b>. Cek: f(4) = 3(4) − 2 = 10 ✓. Soal "mencari input dari output" = menyelesaikan persamaan.'},
+ {q:'Manakah himpunan pasangan berurutan yang merupakan <b>fungsi</b>?',
+  opts:['{(1,3), (1,4), (2,5)}','{(2,1), (3,1), (2,2)}','{(1,3), (2,3), (3,3)}','{(1,2), (2,3), (2,4)}'],key:2,
+  pemb:'Opsi C sah: input 1, 2, 3 masing-masing punya satu pasangan — walaupun outputnya semua 3 (output sama <b>boleh</b>). Opsi A, B, D punya input yang bercabang (1, 2, dan 2 muncul dua kali).'},
+ {q:'Banyak fungsi yang dapat dibuat dari A = {1, 2} ke B = {a, b, c} adalah...',
+  opts:['6','8','9','12'],key:2,
+  pemb:'Setiap anggota A memilih salah satu dari 3 anggota B secara bebas: 3 × 3 = 3² = <b>9</b>. Rumus umum: banyak fungsi dari A (m anggota) ke B (n anggota) = n<sup>m</sup>.'},
+ {q:'f(x) = ax + b dengan f(1) = 3 dan f(2) = 5. Nilai a dan b berturut-turut adalah...',
+  opts:['a = 1, b = 2','a = 2, b = 1','a = 2, b = 2','a = 3, b = 1'],key:1,
+  pemb:'Substitusi: a + b = 3 dan 2a + b = 5. Kurangkan → a = 2, lalu b = 3 − 2 = <b>1</b>. Cek: f(1) = 2(1) + 1 = 3 ✓, f(2) = 2(2) + 1 = 5 ✓.'},
+ {q:'Domain dari f(x) = (x² − 1)/(x − 1) adalah...',
+  opts:['semua bilangan real','x ≠ 1 dan x ≠ −1','x > 1','x ≠ 1'],key:3,
+  pemb:'Jebakan menarik! Memang (x² − 1)/(x − 1) bisa disederhanakan menjadi x + 1, <b>tetapi</b> domain mengikuti bentuk <b>asli</b>: penyebut x − 1 ≠ 0 → <b>x ≠ 1</b>. Di x = 1 fungsi asli memuat 0/0 → tidak terdefinisi, walaupun bentuk sederhananya terlihat rapi.'}
+];
+/* =================== Mesin Kuis =================== */
+const QZ={phase:'setup',students:[],cur:0,m:1,s:0,left:60,tInt:null,answers:{},saved:{},revealed:{},scores:{}};
+const stopTimer=()=>{if(QZ.tInt){clearInterval(QZ.tInt);QZ.tInt=null;}};
+function buildQuizSetup(){
+  const names=getStudents(), box=$('#qsStudents');
+  if(!names.length){box.innerHTML='<div class="callout bad">Belum ada nama siswa! Kembali ke <b>Cover</b>, atur jumlah siswa (1–5) dan isi kolom nama.</div>';return;}
+  box.innerHTML=names.map(n=>`<label class="mitem"><input type="checkbox" checked data-stu="${esc(n)}" style="width:18px;height:18px;accent-color:#4f46e5"><span>👤 ${esc(n)}</span></label>`).join('');
+}
+function startTimer(){
+  stopTimer();
+  QZ.left=QZ.m*60+QZ.s;
+  updateTimer();
+  QZ.tInt=setInterval(()=>{
+    QZ.left--;
+    updateTimer();
+    if(QZ.left<=0){stopTimer();reveal('⏰ Waktu habis! Inilah jawaban dan pembahasannya.');}
+  },1000);
+}
+function updateTimer(){
+  const m=Math.floor(Math.max(0,QZ.left)/60),s=Math.max(0,QZ.left)%60;
+  $('#qTimer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  $('#qTimer').classList.toggle('low',QZ.left<=10&&QZ.tInt!==null);
+}
+function renderQDots(){
+  $('#qDots').innerHTML=QUIZ.map((_,j)=>`<button class="qd ${j===QZ.cur?'cur':''} ${QZ.revealed[j]?'done':''}" data-qd="${j}">${j+1}</button>`).join('');
+}
+function stuCardHTML(n){
+  const q=QUIZ[QZ.cur], rev=!!QZ.revealed[QZ.cur];
+  const sel=QZ.answers[n][QZ.cur], saved=QZ.saved[n][QZ.cur];
+  let stat,cls='';
+  if(rev){if(sel==null){stat='– kosong';cls='mrk-none';}else if(sel===q.key){stat='✓ benar';cls='mrk-ok';}else{stat='✗ salah';cls='mrk-bad';}}
+  else stat=saved?'✔ tersimpan':'… belum';
+  const btns='ABCD'.split('').map((L,j)=>{
+    let c='ansb';
+    if(!rev&&saved&&sel===j)c+=' sel';
+    if(rev){if(j===q.key)c+=' okm';else if(sel===j)c+=' badm';}
+    return `<button class="${c}" data-s="${esc(n)}" data-j="${j}" ${rev||saved?'disabled':''}>${L}</button>`;
+  }).join('');
+  return `<div class="stucard ${saved&&!rev?'locked':''}">
+    <div class="nm"><span>👤 ${esc(n)}</span><span class="stat ${cls}">${stat}</span></div>
+    <div class="ansrow">${btns}</div>
+    <button class="btn sm saveb" data-s="${esc(n)}" ${rev||saved?'disabled':''}>💾 Simpan Jawaban</button>
+  </div>`;
+}
+function renderQuestion(){
+  const q=QUIZ[QZ.cur], rev=!!QZ.revealed[QZ.cur];
+  $('#qTitle').textContent=`Soal ${QZ.cur+1} / ${QUIZ.length}`;
+  $('#qQtext').innerHTML=q.q;
+  $('#qOpts').innerHTML=q.opts.map((o,j)=>`<div class="opt ${rev&&j===q.key?'correct':''}" style="cursor:default"><span class="ol">${'ABCD'[j]}</span><span class="ot">${o}</span></div>`).join('');
+  $('#qStuArea').innerHTML=QZ.students.map(stuCardHTML).join('');
+  const rEl=$('#qReveal');
+  if(rev){
+    const reason=QZ.revealed[QZ.cur];
+    const chips=QZ.students.map(n=>{
+      const sel=QZ.answers[n][QZ.cur];
+      const ok=sel===q.key;
+      return `<span class="schip ${ok?'w':''}">${esc(n)}: ${sel==null?'− kosong':(ok?'✓ benar':'✗ salah')} · skor ${QZ.scores[n]}</span>`;
+    }).join('');
+    rEl.innerHTML=`<div class="callout ok mt"><b>🔔 ${reason} — Jawaban benar: ${'ABCD'[q.key]}.</b></div>
+      <div class="callout"><b>📖 Pembahasan:</b> ${q.pemb}</div>
+      <div class="scorebar">${chips}</div>`;
+  }else{
+    const done=QZ.students.filter(n=>QZ.saved[n][QZ.cur]).length;
+    rEl.innerHTML=`<div class="callout mt">⏳ Terjawab: <b>${done} / ${QZ.students.length}</b> siswa tersimpan. Konfirmasi jawaban &amp; pembahasan muncul otomatis saat <b>semua sudah menjawab</b> atau <b>waktu habis</b>. Tutor juga bisa menekan "📢 Tampilkan Pembahasan".</div>`;
+  }
+  $('#qPrevQ').disabled=QZ.cur===0;
+  $('#qNextQ').disabled=QZ.cur===QUIZ.length-1;
+  renderQDots();
+  if(rev){stopTimer();$('#qTimer').textContent='00:00';$('#qTimer').classList.remove('low');}
+  else startTimer();
+}
+function reveal(reason){
+  if(QZ.revealed[QZ.cur])return;
+  stopTimer();
+  const q=QUIZ[QZ.cur];
+  QZ.revealed[QZ.cur]=reason;
+  QZ.students.forEach(n=>{const sel=QZ.answers[n][QZ.cur];if(sel===q.key)QZ.scores[n]++;});
+  renderQuestion();
+}
+function allSaved(){return QZ.students.every(n=>QZ.saved[n][QZ.cur]);}
+function buildResults(){
+  const n=QUIZ.length;
+  const rows=QZ.students.map(s=>{
+    let b=0,w=0,k=0;
+    for(let i=0;i<n;i++){const a=QZ.answers[s][i];if(a==null)k++;else if(a===QUIZ[i].key)b++;else w++;}
+    return {s,b,w,k,nilai:Math.round(b/n*1000)/10};
+  }).sort((x,y)=>y.nilai-x.nilai);
+  const avg=Math.round(rows.reduce((t,r)=>t+r.nilai,0)/rows.length*10)/10;
+  const top=rows[0];
+  $('#resStats').innerHTML=`<div class="scorebar">
+    <span class="schip">👥 Peserta: ${rows.length}</span>
+    <span class="schip">📈 Rata-rata kelas: ${avg}</span>
+    <span class="schip w">🏆 Tertinggi: ${esc(top.s)} (${top.nilai})</span></div>`;
+  $('#resTable').innerHTML=`<div class="tscroll"><table class="tbl">
+    <tr><th>No</th><th>Nama Siswa</th><th class="c">Benar</th><th class="c">Salah</th><th class="c">Kosong</th><th class="c">Nilai</th></tr>
+    ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>👤 ${esc(r.s)}</td><td class="c mrk-ok">${r.b}</td><td class="c mrk-bad">${r.w}</td><td class="c mrk-none">${r.k}</td><td class="c"><b>${r.nilai}</b></td></tr>`).join('')}
+  </table></div>`;
+  $('#resMatrix').innerHTML=`<div class="tscroll"><table class="tbl">
+    <tr><th>Siswa</th>${QUIZ.map((_,i)=>`<th class="c">${i+1}</th>`).join('')}</tr>
+    ${rows.map(r=>`<tr><td style="white-space:nowrap">${esc(r.s)}</td>${QUIZ.map((q,i)=>{
+      const a=QZ.answers[r.s][i];
+      const c=a==null?'<span class="mrk-none">−</span>':(a===q.key?'<span class="mrk-ok">✓</span>':'<span class="mrk-bad">✗</span>');
+      return `<td class="c">${c}</td>`;}).join('')}</tr>`).join('')}
+  </table></div>`;
+  if(top.nilai>=75)confetti();
+}
+function endQuiz(){
+  if(!confirm('Akhiri kuis sekarang dan tampilkan hasil pengerjaan siswa?'))return;
+  stopTimer(); QZ.phase='result';
+  $('#quizRun').style.display='none'; $('#quizResult').style.display='block';
+  buildResults();
+  toast('Kuis selesai! 🏁 Lihat hasilnya di bawah.');
+}
+function initQuiz(){
+  $('#qsStart').addEventListener('click',()=>{
+    const names=$$('#qsStudents input[data-stu]').filter(c=>c.checked).map(c=>c.dataset.stu);
+    if(!names.length){toast('Pilih minimal satu siswa peserta kuis!');return;}
+    const m=Math.max(0,parseInt($('#qsMin').value)||0), s=Math.max(0,parseInt($('#qsSec').value)||0);
+    if(m+s<=0){toast('Atur waktu per soal dulu (menit / detik)!');return;}
+    QZ.students=names; QZ.m=m; QZ.s=s;
+    QZ.answers={};QZ.saved={};QZ.revealed={};QZ.scores={};
+    names.forEach(n=>{QZ.answers[n]=Array(QUIZ.length).fill(null);QZ.saved[n]=Array(QUIZ.length).fill(false);QZ.scores[n]=0;});
+    QZ.cur=0; QZ.phase='run';
+    $('#quizSetup').style.display='none';
+    $('#quizRun').style.display='block';
+    $('#quizResult').style.display='none';
+    renderQuestion();
+    toast(`Kuis dimulai! ${names.length} peserta · ${m}m ${s}s per soal 🚦`);
+  });
+  $$('.qsPreset').forEach(b=>b.addEventListener('click',()=>{
+    const t=+b.dataset.sec;
+    $('#qsMin').value=Math.floor(t/60); $('#qsSec').value=t%60;
+    $$('.qsPreset').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  }));
+  $('#qAdd15').addEventListener('click',()=>{QZ.left+=15;updateTimer();toast('＋15 detik ditambahkan! ⏱️');});
+  $('#qForce').addEventListener('click',()=>reveal('📢 Tutor menampilkan pembahasan.'));
+  $('#qEnd').addEventListener('click',endQuiz);
+  $('#qPrevQ').addEventListener('click',()=>{if(QZ.cur>0){QZ.cur--;renderQuestion();}});
+  $('#qNextQ').addEventListener('click',()=>{if(QZ.cur<QUIZ.length-1){QZ.cur++;renderQuestion();}else toast('Ini soal terakhir — tekan 🏁 Akhiri Kuis!');});
+  $('#qDots').addEventListener('click',e=>{const b=e.target.closest('[data-qd]');if(!b)return;QZ.cur=+b.dataset.qd;renderQuestion();});
+  $('#qStuArea').addEventListener('click',e=>{
+    const ans=e.target.closest('.ansb'), sav=e.target.closest('.saveb');
+    if(ans&&!ans.disabled){
+      const n=ans.dataset.s;
+      if(QZ.saved[n][QZ.cur]||QZ.revealed[QZ.cur])return;
+      QZ.answers[n][QZ.cur]=+ans.dataset.j;
+      $('#qStuArea').innerHTML=QZ.students.map(stuCardHTML).join('');
+    }
+    if(sav&&!sav.disabled){
+      const n=sav.dataset.s;
+      if(QZ.answers[n][QZ.cur]==null){toast('Pilih huruf jawaban dulu sebelum menyimpan! 👆');return;}
+      QZ.saved[n][QZ.cur]=true;
+      $('#qStuArea').innerHTML=QZ.students.map(stuCardHTML).join('');
+      if(allSaved())setTimeout(()=>reveal('✅ Semua siswa sudah menjawab!'),500);
+    }
+  });
+  $('#qrAgain').addEventListener('click',()=>{
+    QZ.phase='setup';
+    $('#quizResult').style.display='none'; $('#quizRun').style.display='none'; $('#quizSetup').style.display='block';
+    buildQuizSetup(); toast('Kuis direset — atur ulang lalu mulai lagi! ↺');
+  });
+  $('#qrDone').addEventListener('click',()=>go(14));
+}
+
+/* =================== Refleksi =================== */
+const REFEMO=['😫','😕','🙂','😄','🤩'];
+function initRef(){
+  $$('.refscale').forEach(sc=>{
+    sc.innerHTML=REFEMO.map((e,i)=>`<button class="refb" data-r="${i}" title="${['Sangat bingung','Kurang paham','Cukup','Paham','Sangat paham!'][i]}">${e}</button>`).join('');
+    sc.addEventListener('click',ev=>{
+      const b=ev.target.closest('.refb'); if(!b)return;
+      qa(sc,'.refb').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+    });
+  });
+  $('#refDone').addEventListener('click',()=>{
+    const n=$$('.refscale .refb.on').length;
+    if(n<3){toast('Beri nilai emoji pada ketiga aspek dulu, ya! 🙂');return;}
+    confetti(); toast('🌟 Terima kasih! Refleksimu sudah dicatat.');
+  });
+}
+
+/* =================== Inisialisasi =================== */
+buildDots(); buildMenu(); renderNameInputs(); initAper();
+initM1(); initVT(); initDKR(); renderProj(); initDM(); initRG();
+Object.keys(LDATA).forEach(id=>buildLatihan(id,LDATA[id]));
+initQuiz(); initRef();
+go(0);
+</script>
+</body>
+</html>
