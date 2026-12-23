@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Latihan Interaktif — Menentukan Domain Fungsi (Matematika SMA)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1e293b;--mut:#64748b;--bg:#eef2f7;--ok:#15803d;--okbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--warn:#b45309;--warnbg:#fef3c7;--pri:#0f766e;--pri2:#115e59}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:16px clamp(10px,2.5vw,24px) 60px}
+/* ===== notasi matematika ===== */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.08;margin:0 3px;font-size:.84em;font-weight:600}
+.frac>span{display:block;padding:0 6px}
+.frac>span:first-child{border-bottom:2px solid currentColor}
+.mix{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:600}
+.sqrt{white-space:nowrap}
+/* ===== cover ===== */
+.hero{background:linear-gradient(135deg,#0f766e,#0e7490 55%,#4338ca);color:#fff;border-radius:20px;padding:clamp(24px,4.5vw,46px);text-align:center;box-shadow:0 12px 30px rgba(15,118,110,.28)}
+.hero .icon{font-size:clamp(2.2rem,6vw,3.4rem)}
+.hero h1{font-size:clamp(1.45rem,4.2vw,2.5rem);font-weight:800;margin:6px 0 8px}
+.hero p{font-size:clamp(.95rem,2.2vw,1.12rem);opacity:.94;max-width:760px;margin:0 auto}
+.hero .tag{display:inline-block;margin-top:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 16px;font-size:.9rem;font-weight:600}
+.panel{background:#fff;border-radius:16px;padding:clamp(16px,2.5vw,24px);box-shadow:0 4px 14px rgba(2,6,23,.07);margin-top:18px}
+.panel h2{font-size:clamp(1.05rem,2.6vw,1.25rem);color:var(--pri2);margin-bottom:4px}
+.panel .sub{color:var(--mut);font-size:.92rem;margin-bottom:12px}
+.chiprow{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:10px 20px;border-radius:999px;border:2px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:700;font-size:1rem;transition:.15s}
+.chip:hover{border-color:#64748b}
+.chip.on{border-color:var(--pri);background:#ccfbf1;color:var(--pri2)}
+.namerow{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.namerow label{font-weight:700;min-width:88px}
+.pbadge{color:#fff;border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:800;white-space:nowrap}
+.namerow input{flex:1;min-width:210px;padding:12px 14px;border:2px solid #cbd5e1;border-radius:12px;font-size:1.05rem}
+.namerow input:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px #99f6e455}
+.durrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.durrow input{width:120px;padding:12px 14px;border:2px solid #cbd5e1;border-radius:12px;font-size:1.15rem;font-weight:700;text-align:center}
+.durrow input:focus{outline:none;border-color:var(--pri)}
+.dchip{padding:8px 16px;border-radius:999px;border:2px solid #cbd5e1;background:#fff;cursor:pointer;font-weight:700}
+.dchip:hover{border-color:var(--pri)}
+.info{margin-top:12px;background:#f0fdfa;border:1.5px solid #99f6e4;border-radius:12px;padding:14px 16px;font-size:.94rem}
+.info b{color:var(--pri2)}
+.info ul{margin:6px 0 0 20px}
+.info li{margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 26px;border-radius:14px;border:none;cursor:pointer;font-weight:800;font-size:1.05rem;transition:.15s;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;box-shadow:0 6px 16px rgba(13,148,136,.35)}
+.btn.ghost{background:#fff;border:2px solid var(--pri);color:var(--pri2)}
+.btn.plus{background:#f59e0b;color:#fff;box-shadow:0 4px 12px rgba(245,158,11,.35)}
+.btn.end{background:#dc2626;color:#fff;box-shadow:0 4px 12px rgba(220,38,38,.3)}
+.btn.center{display:flex;margin:18px auto 0}
+/* ===== bar kuis ===== */
+.qbar{position:sticky;top:0;z-index:60;background:#fff;box-shadow:0 2px 12px rgba(2,6,23,.14);display:flex;align-items:center;gap:12px;padding:10px clamp(12px,2vw,20px);flex-wrap:wrap}
+.timer{font-variant-numeric:tabular-nums;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;color:var(--pri2);line-height:1}
+.timer.low{color:#dc2626;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.5}}
+.tlabel{font-size:.8rem;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.qbar .sp{flex:1}
+.timeup{display:none;width:100%;background:#fee2e2;color:#991b1b;border:2px solid #fca5a5;border-radius:12px;padding:10px 16px;font-weight:800;text-align:center;font-size:clamp(.95rem,2.4vw,1.05rem)}
+.timeup.show{display:block}
+/* ===== kolom siswa ===== */
+.qgrid{display:grid;gap:16px;margin-top:16px;align-items:start}
+.cols1{grid-template-columns:1fr}
+.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.cols3,.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.cols1,.cols2,.cols3,.cols4{grid-template-columns:1fr}}
+.colhead{position:sticky;top:72px;z-index:50;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 3px 12px rgba(2,6,23,.12);border-top:5px solid var(--ac,#0f766e)}
+.colhead .nm{font-weight:800;font-size:1.1rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.colhead .pk{color:#fff;background:var(--ac,#0f766e);border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:800}
+.colhead .pg{margin-left:auto;color:var(--mut);font-size:.85rem;font-weight:700}
+.navchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.navchips button{width:34px;height:30px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;font-weight:800;cursor:pointer;font-size:.85rem;color:var(--mut);font-family:inherit}
+.navchips button.done{background:var(--okbg);border-color:#4ade80;color:#166534}
+.navchips button.chg{background:var(--warnbg);border-color:#f59e0b;color:var(--warn)}
+.card{background:#fff;border-radius:14px;padding:14px 16px;margin-top:14px;box-shadow:0 2px 8px rgba(2,6,23,.06);border-left:5px solid #e2e8f0}
+.card.saved{border-left-color:var(--ok)}
+.card.changed{border-left-color:var(--warn)}
+.qnum{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:26px;border-radius:8px;background:var(--ac,#0f766e);color:#fff;font-weight:800;font-size:.85rem;padding:0 8px}
+.qtext{margin:9px 0 12px;font-size:1.03rem}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:2px solid #e2e8f0;border-radius:12px;background:#f8fafc;cursor:pointer;font-size:1rem;font-family:inherit;color:var(--ink)}
+.opt:hover{border-color:#94a3b8}
+.opt.sel{border-color:var(--ac,#0f766e);background:#f0fdfa;box-shadow:inset 0 0 0 1px var(--ac,#0f766e)}
+.letter{width:30px;height:30px;border-radius:9px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;font-size:.95rem}
+.opt.sel .letter{background:var(--ac,#0f766e);color:#fff}
+.savebtn{margin-top:10px;width:100%;padding:11px;border-radius:12px;border:none;background:var(--ac,#0f766e);color:#fff;font-weight:800;font-size:1rem;cursor:pointer;font-family:inherit}
+.savebtn:disabled{opacity:.4;cursor:not-allowed}
+.card.changed .savebtn{animation:pulse 1.2s infinite}
+.fstate{margin-top:9px;font-size:.88rem;font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.fstate.ok{color:var(--ok)}.fstate.warn{color:var(--warn)}.fstate.mut{color:var(--mut)}
+.locked .opt,.locked .savebtn{pointer-events:none;opacity:.55;filter:grayscale(.4)}
+/* ===== hasil ===== */
+.scoregrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));margin-top:16px}
+.scorecard{background:#fff;border-radius:16px;padding:22px 18px 16px;text-align:center;box-shadow:0 4px 14px rgba(2,6,23,.08);border-top:6px solid var(--ac,#0f766e);position:relative;margin-top:12px}
+.rnk{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#f59e0b;color:#fff;border-radius:999px;padding:4px 14px;font-weight:800;font-size:.85rem;white-space:nowrap;box-shadow:0 3px 8px rgba(245,158,11,.4)}
+.scorecard .snm{font-weight:800;font-size:1.12rem;word-break:break-word}
+.scorecard .spk{color:var(--mut);font-size:.85rem;font-weight:700;margin-top:2px}
+.nilai{font-size:clamp(2.3rem,6vw,3.1rem);font-weight:800;color:var(--pri2);line-height:1.1;margin:8px 0 2px}
+.nilai small{font-size:1rem;color:var(--mut);font-weight:700}
+.srow{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed #e2e8f0;padding:7px 2px;font-size:.95rem}
+.srow b.ok{color:var(--ok)}.srow b.bad{color:var(--bad)}.srow b.mut2{color:var(--mut)}
+.avgline{margin-top:14px;background:#fff;border-radius:12px;padding:12px 16px;text-align:center;font-weight:700;color:var(--mut);box-shadow:0 2px 8px rgba(2,6,23,.05)}
+.revhead{margin-top:38px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.revhead h2{font-size:clamp(1.15rem,3vw,1.5rem);color:var(--pri2)}
+.revhead .pbadge{font-size:.8rem}
+.hintrev{color:var(--mut);font-size:.9rem;margin-top:6px}
+.qbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.qbtn{min-width:48px;height:44px;border-radius:12px;border:2px solid transparent;font-weight:800;font-size:1rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-family:inherit}
+.qbtn.ok{background:var(--okbg);color:#166534;border-color:#4ade80}
+.qbtn.bad{background:var(--badbg);color:#991b1b;border-color:#f87171}
+.qbtn.none{background:#f1f5f9;color:#94a3b8;border-color:#e2e8f0}
+.qbtn.on{outline:3px solid rgba(15,118,110,.45)}
+.detail{background:#fff;border-radius:14px;padding:16px 18px;margin-top:12px;box-shadow:0 3px 10px rgba(2,6,23,.08);border-left:6px solid var(--ac,#0f766e);animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.dtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dtop .tt{font-weight:800;font-size:1.05rem}
+.dstate{color:#fff;border-radius:999px;padding:4px 14px;font-size:.82rem;font-weight:800}
+.dstate.ok{background:var(--ok)}.dstate.bad{background:var(--bad)}.dstate.none{background:#94a3b8}
+.tchip{background:#e0f2fe;color:#075985;border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:800}
+.dq{font-size:1.02rem;margin:6px 0 10px}
+.oopt{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border-radius:10px;border:1.5px solid #e2e8f0;margin-top:6px;background:#f8fafc;font-size:.98rem}
+.oopt.correct{border-color:#4ade80;background:#f0fdf4}
+.oopt.wrongpick{border-color:#f87171;background:#fef2f2}
+.oopt .mk{margin-left:auto;font-weight:800;font-size:.85rem;white-space:nowrap}
+.oopt .mk.c{color:var(--ok)}.oopt .mk.w{color:var(--bad)}
+.pem{margin-top:12px;background:#f8fafc;border-radius:10px;padding:12px 14px;border:1.5px dashed #cbd5e1}
+.pem .lbl{font-weight:800;color:var(--pri2);margin-bottom:4px}
+/* ===== kesimpulan ===== */
+.kesimpulan{margin-top:46px}
+.kesimpulan h2{font-size:clamp(1.3rem,3.4vw,1.7rem);color:var(--pri2)}
+.kesimpulan .lead{margin-top:8px;max-width:900px}
+.kgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));margin-top:16px}
+.kcard{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(2,6,23,.06);border-left:5px solid var(--kc,#0f766e)}
+.kcard h3{font-size:1.06rem;margin-bottom:6px}
+.kcard p{font-size:.95rem}
+.kex{margin-top:9px;background:#f8fafc;border-radius:8px;padding:9px 12px;font-size:.95rem;border:1px solid #e2e8f0}
+.kclose{margin-top:16px;background:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 2px 10px rgba(2,6,23,.06);border-left:5px solid #4338ca}
+/* ===== modal & toast ===== */
+.mask{position:fixed;inset:0;background:rgba(2,6,23,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.mask.show{display:flex}
+.mbox{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:24px;text-align:center;box-shadow:0 20px 50px rgba(2,6,23,.3)}
+.mbox h3{font-size:1.2rem;margin-bottom:8px}
+.mbox p{color:var(--mut);font-size:.97rem}
+.mrow{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:120;font-size:.95rem}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.scr{display:none}
+.scr.show{display:block}
+@media print{body{background:#fff}.noPrint{display:none!important}.qbar{position:static}}
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="scr show" id="scr-cover"><div class="wrap">
+  <div class="hero">
+    <div class="icon">📐🎯✏️</div>
+    <h1>Media Latihan Interaktif<br>Menentukan Domain Fungsi</h1>
+    <p>Latihan menentukan domain (daerah asal) alami fungsi — fungsi polinomial, rasional, bentuk akar, pecahan berakar, dan logaritma — untuk matematika SMA, dapat dikerjakan bersama dalam satu kelas/grup.</p>
+    <span class="tag">Matematika SMA · Pilihan Ganda A–E · 1–4 Siswa · 4 Paket Soal</span>
+  </div>
+
+  <div class="panel">
+    <h2>1. Jumlah Siswa</h2>
+    <div class="sub">Atur jumlah siswa yang ikut latihan (1–4 siswa). Setiap siswa mendapat paket soal yang berbeda.</div>
+    <div class="chiprow" id="nchip">
+      <button class="chip on" data-n="1" onclick="setN(1)">1 Siswa</button>
+      <button class="chip" data-n="2" onclick="setN(2)">2 Siswa</button>
+      <button class="chip" data-n="3" onclick="setN(3)">3 Siswa</button>
+      <button class="chip" data-n="4" onclick="setN(4)">4 Siswa</button>
+    </div>
+    <div id="namebox"></div>
+  </div>
+
+  <div class="panel">
+    <h2>2. Pengaturan Waktu (diisi Tutor)</h2>
+    <div class="sub">Tentukan durasi kuis dalam menit. Waktu berjalan untuk semua siswa secara bersamaan.</div>
+    <div class="durrow">
+      <label for="dur" style="font-weight:700">Durasi:</label>
+      <input type="number" id="dur" min="1" max="180" value="15"> <span style="font-weight:700">menit</span>
+      <button class="dchip" onclick="setDur(5)">5</button>
+      <button class="dchip" onclick="setDur(10)">10</button>
+      <button class="dchip" onclick="setDur(15)">15</button>
+      <button class="dchip" onclick="setDur(20)">20</button>
+      <button class="dchip" onclick="setDur(30)">30</button>
+      <button class="dchip" onclick="setDur(45)">45</button>
+    </div>
+    <div class="info">
+      <b>📌 Cara penggunaan:</b>
+      <ul>
+        <li>Siswa 1 → <b>Paket 1</b> (14 soal) &nbsp;·&nbsp; Siswa 2 → <b>Paket 2</b> (15 soal) &nbsp;·&nbsp; Siswa 3 → <b>Paket 3</b> (15 soal) &nbsp;·&nbsp; Siswa 4 → <b>Paket 4</b> (15 soal) — soal pilihan ganda A–E.</li>
+        <li>Klik tombol opsi jawaban (A/B/C/D/E), lalu tekan <b>💾 Simpan Jawaban</b> pada soal tersebut.</li>
+        <li>Jawaban <b>masih boleh diganti</b>: pilih opsi lain lalu tekan Simpan Jawaban lagi. Nilai diambil dari jawaban yang <b>terakhir disimpan</b>.</li>
+        <li>Waktu pengerjaan tiap soal dihitung <b>sejak klik opsi pertama sampai tombol Simpan ditekan</b>.</li>
+        <li>Saat kuis berjalan, tutor bisa menekan <b>＋1 Menit</b> untuk menambah waktu, atau <b>Akhiri Kuis</b> untuk menilai semua jawaban.</li>
+      </ul>
+    </div>
+    <button class="btn pri center" onclick="mulai()">▶ Mulai Latihan</button>
+  </div>
+</div></div>
+
+<!-- ================= KUIS ================= -->
+<div class="scr" id="scr-quiz">
+  <div class="qbar noPrint">
+    <div>
+      <div class="timer" id="tmin">15:00</div>
+      <div class="tlabel">sisa waktu</div>
+    </div>
+    <span class="sp"></span>
+    <button class="btn plus" onclick="plusOne()">＋1 Menit</button>
+    <button class="btn end" onclick="askEnd()">⏹ Akhiri Kuis</button>
+    <div class="timeup" id="timeup">⏰ WAKTU HABIS! Kuis terhenti sementara. Tutor: tekan <b>＋1 Menit</b> untuk melanjutkan, atau <b>Akhiri Kuis</b> untuk melihat hasil.</div>
+  </div>
+  <div class="wrap"><div class="qgrid" id="qgrid"></div></div>
+</div>
+
+<!-- ================= HASIL ================= -->
+<div class="scr" id="scr-hasil"><div class="wrap" id="hasilbox"></div></div>
+
+<div class="mask" id="mask"><div class="mbox">
+  <h3>⏹ Akhiri Kuis?</h3>
+  <p>Jawaban yang sudah <b>disimpan</b> akan dinilai. Jawaban yang belum disimpan dihitung <b>tidak dijawab</b>. Lanjutkan?</p>
+  <div class="mrow">
+    <button class="btn ghost" onclick="closeMask()">Batal</button>
+    <button class="btn end" onclick="selesai()">Ya, Akhiri &amp; Lihat Hasil</button>
+  </div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ===== DATA SOAL (sumber: 4 PDF "Latihan Soal Pilihan Ganda - Domain Fungsi" yang diunggah) ===== */
+/* Data soal Domain Fungsi — di-emit dari df_build.py (terverifikasi vs PDF) */
+const PAKET=[{"nama":"Paket 1","warna":"#0e7c66","soal":[{"q":"Daerah asal dari fungsi rasional f(x) = (2x + 1)/(x − 4) adalah ...","o":["{x | x ≠ −4, x ∈ ℝ}","{x | x ≠ 4, x ∈ ℝ}","{x | x > 4, x ∈ ℝ}","{x | x ≥ 4, x ∈ ℝ}","{x | x ≠ −1/2, x ∈ ℝ}"],"k":1,"p":"Syarat fungsi rasional adalah penyebut tidak boleh bernilai nol: x − 4 ≠ 0 ⇒ x ≠ 4. Pembilang (2x + 1) boleh bernilai apa saja, jadi tidak menambah syarat. Jadi daerah asalnya adalah {x | x ≠ 4, x ∈ ℝ}."},{"q":"Domain dari fungsi g(x) = √(x − 5) adalah ...","o":["{x | x > 5, x ∈ ℝ}","{x | x ≥ 5, x ∈ ℝ}","{x | x ≤ 5, x ∈ ℝ}","{x | x ≥ −5, x ∈ ℝ}","{x | x ≠ 5, x ∈ ℝ}"],"k":1,"p":"Syarat bilangan di dalam akar genap adalah tidak negatif: x − 5 ≥ 0 ⇒ x ≥ 5. Jadi domainnya adalah {x | x ≥ 5, x ∈ ℝ}."},{"q":"Tentukan domain dari fungsi h(x) = 1/√(2x + 6) :","o":["{x | x ≥ −3, x ∈ ℝ}","{x | x > −3, x ∈ ℝ}","{x | x > 3, x ∈ ℝ}","{x | x ≠ −3, x ∈ ℝ}","{x | x ≤ −3, x ∈ ℝ}"],"k":1,"p":"Karena akar berada di posisi penyebut, nilainya harus positif (tidak boleh nol): 2x + 6 > 0 ⇒ 2x > −6 ⇒ x > −3. Perhatikan bahwa x = −3 tidak termasuk karena membuat penyebut bernilai nol."},{"q":"Daerah asal dari fungsi f(x) = (x − 2)/(x² − 9) adalah ...","o":["{x | x ≠ 3, x ∈ ℝ}","{x | x ≠ −3, x ∈ ℝ}","{x | x ≠ −3 dan x ≠ 3, x ∈ ℝ}","{x | x ≠ 2, x ∈ ℝ}","{x | x ≠ 9, x ∈ ℝ}"],"k":2,"p":"Penyebut tidak boleh nol: x² − 9 ≠ 0 ⇒ (x − 3)(x + 3) ≠ 0 ⇒ x ≠ 3 dan x ≠ −3. Pembilang (x − 2) tidak menambah syarat apa pun."},{"q":"Domain dari fungsi f(x) = √(8 − 2x) adalah ...","o":["{x | x ≥ 4, x ∈ ℝ}","{x | x > 4, x ∈ ℝ}","{x | x ≤ 4, x ∈ ℝ}","{x | x < 4, x ∈ ℝ}","{x | x ≥ −4, x ∈ ℝ}"],"k":2,"p":"Syarat di dalam akar: 8 − 2x ≥ 0 ⇒ −2x ≥ −8. Bagi kedua ruas dengan −2 (tanda pertidaksamaan dibalik): x ≤ 4."},{"q":"Daerah asal dari fungsi g(x) = (x + 3)/(x² − 5x + 6) adalah ...","o":["{x | x ≠ −2 dan x ≠ −3, x ∈ ℝ}","{x | x ≠ 2 dan x ≠ 3, x ∈ ℝ}","{x | x ≠ −2 dan x ≠ 3, x ∈ ℝ}","{x | x ≠ 1 dan x ≠ 6, x ∈ ℝ}","{x | x ≠ 2, x ≠ 3, dan x ≠ −3, x ∈ ℝ}"],"k":1,"p":"Penyebut tidak boleh nol: x² − 5x + 6 ≠ 0 ⇒ (x − 2)(x − 3) ≠ 0 ⇒ x ≠ 2 dan x ≠ 3. Pembilang (x + 3) tidak menambah syarat apa pun."},{"q":"Domain dari fungsi f(x) = √(x² − 5x + 6) adalah ...","o":["{x | 2 ≤ x ≤ 3, x ∈ ℝ}","{x | 2 < x < 3, x ∈ ℝ}","{x | x ≤ 2 atau x ≥ 3, x ∈ ℝ}","{x | x < 2 atau x > 3, x ∈ ℝ}","{x | x ≤ −3 atau x ≥ −2, x ∈ ℝ}"],"k":2,"p":"Syarat di dalam akar: x² − 5x + 6 ≥ 0 ⇒ (x − 2)(x − 3) ≥ 0. Pembuat nol adalah x = 2 dan x = 3. Dengan uji titik pada garis bilangan (misalnya x = 0 menghasilkan 6 ≥ 0, benar), daerah yang bernilai positif/nol adalah x ≤ 2 atau x ≥ 3."},{"q":"Tentukan domain dari fungsi f(x) = √(−x² + 4x + 5) :","o":["{x | x ≤ −1 atau x ≥ 5, x ∈ ℝ}","{x | −1 ≤ x ≤ 5, x ∈ ℝ}","{x | −1 < x < 5, x ∈ ℝ}","{x | −5 ≤ x ≤ 1, x ∈ ℝ}","{x | x ≤ 5, x ∈ ℝ}"],"k":1,"p":"Syarat di dalam akar: −x² + 4x + 5 ≥ 0. Kalikan kedua ruas dengan −1 (tanda pertidaksamaan dibalik): x² − 4x − 5 ≤ 0 ⇒ (x − 5)(x + 1) ≤ 0. Pembuat nol adalah x = −1 dan x = 5. Uji titik x = 0 menghasilkan −5 ≤ 0 (benar), sehingga domainnya adalah −1 ≤ x ≤ 5."},{"q":"Daerah asal dari fungsi f(x) = (x² + 1)/(x² + 4) adalah ...","o":["{x | x ≠ −2 dan x ≠ 2, x ∈ ℝ}","{x | x ≠ −4, x ∈ ℝ}","{x | x ≥ 0, x ∈ ℝ}","{x | x > 0, x ∈ ℝ}","{x | x ∈ ℝ}"],"k":4,"p":"Penyebut adalah x² + 4. Karena x² ≥ 0 untuk semua bilangan real, maka x² + 4 ≥ 4 (tidak pernah bernilai nol). Jadi domainnya adalah {x | x ∈ ℝ}."},{"q":"Domain dari fungsi logaritma f(x) = log(2x − 8) adalah ...","o":["{x | x ≥ 4, x ∈ ℝ}","{x | x > 4, x ∈ ℝ}","{x | x < 4, x ∈ ℝ}","{x | x ≠ 4, x ∈ ℝ}","{x | x > −4, x ∈ ℝ}"],"k":1,"p":"Syarat numerus logaritma harus bernilai positif: 2x − 8 > 0 ⇒ 2x > 8 ⇒ x > 4."},{"q":"Tentukan domain dari fungsi f(x) = √(x − 1) + √(5 − x) :","o":["{x | 1 < x < 5, x ∈ ℝ}","{x | 1 ≤ x ≤ 5, x ∈ ℝ}","{x | x ≤ 1 atau x ≥ 5, x ∈ ℝ}","{x | x ≥ 1, x ∈ ℝ}","{x | x ≤ 5, x ∈ ℝ}"],"k":1,"p":"Terdapat dua syarat yang harus dipenuhi bersamaan: (1) x − 1 ≥ 0 ⇒ x ≥ 1; (2) 5 − x ≥ 0 ⇒ x ≤ 5. Irisan kedua syarat adalah 1 ≤ x ≤ 5."},{"q":"Daerah asal dari fungsi g(x) = √((x − 2)/(x + 3)) adalah ...","o":["{x | −3 ≤ x ≤ 2, x ∈ ℝ}","{x | −3 < x ≤ 2, x ∈ ℝ}","{x | x < −3 atau x ≥ 2, x ∈ ℝ}","{x | x ≤ −3 atau x ≥ 2, x ∈ ℝ}","{x | x > −3 atau x ≥ 2, x ∈ ℝ}"],"k":2,"p":"Syarat di dalam akar adalah (x − 2)/(x + 3) ≥ 0 dengan syarat penyebut x + 3 ≠ 0 ⇒ x ≠ −3. Pembuat nol pembilang adalah x = 2 (termasuk/bulat penuh) dan pembuat nol penyebut adalah x = −3 (tidak termasuk/bulat kosong). Uji titik pada garis bilangan menghasilkan daerah positif untuk x < −3 atau x ≥ 2."},{"q":"Domain dari fungsi f(x) = (√(x + 2))/(x − 3) adalah ...","o":["{x | x ≥ −2, x ∈ ℝ}","{x | x > −2 dan x ≠ 3, x ∈ ℝ}","{x | x ≥ −2 dan x ≠ 3, x ∈ ℝ}","{x | x ≠ −2 dan x ≠ 3, x ∈ ℝ}","{x | −2 ≤ x < 3, x ∈ ℝ}"],"k":2,"p":"Terdapat dua syarat yang harus dipenuhi: (1) Pembilang (dalam akar): x + 2 ≥ 0 ⇒ x ≥ −2; (2) Penyebut (tidak boleh nol): x − 3 ≠ 0 ⇒ x ≠ 3. Gabungan kedua syarat adalah {x | x ≥ −2 dan x ≠ 3, x ∈ ℝ}."},{"q":"Daerah asal dari fungsi f(x) = √(x² + 2x − 8) adalah ...","o":["{x | −4 ≤ x ≤ 2, x ∈ ℝ}","{x | −4 < x < 2, x ∈ ℝ}","{x | x ≤ −2 atau x ≥ 4, x ∈ ℝ}","{x | x ≤ −4 atau x ≥ 2, x ∈ ℝ}","{x | x < −4 atau x > 2, x ∈ ℝ}"],"k":3,"p":"Syarat di dalam akar: x² + 2x − 8 ≥ 0 ⇒ (x + 4)(x − 2) ≥ 0. Pembuat nol adalah x = −4 dan x = 2. Dengan uji titik pada garis bilangan (misalnya x = 0 menghasilkan −8 ≥ 0, salah), maka daerah yang bernilai positif/nol adalah x ≤ −4 atau x ≥ 2."}]},{"nama":"Paket 2","warna":"#1d6fb8","soal":[{"q":"Daerah asal alami dari fungsi polinomial f(x) = 3x³ − 2x² + 5x − 7 adalah ...","o":["{x | x ≥ 0, x ∈ ℝ}","{x | x > 0, x ∈ ℝ}","{x | x ≠ 0, x ∈ ℝ}","{x | x ∈ ℝ}","{x | x ≠ 7, x ∈ ℝ}"],"k":3,"p":"Fungsi polinomial (suku banyak) selalu terdefinisi untuk semua bilangan real tanpa syarat pembagi atau akar. Jadi domainnya adalah {x | x ∈ ℝ}."},{"q":"Daerah asal dari fungsi rasional f(x) = (3x − 2)/(x + 5) adalah ...","o":["{x | x ≠ 5, x ∈ ℝ}","{x | x ≠ −5, x ∈ ℝ}","{x | x > −5, x ∈ ℝ}","{x | x ≥ −5, x ∈ ℝ}","{x | x ≠ 2/3, x ∈ ℝ}"],"k":1,"p":"Syarat fungsi rasional adalah penyebut tidak boleh nol: x + 5 ≠ 0 ⇒ x ≠ −5."},{"q":"Domain dari fungsi g(x) = √(x + 3) adalah ...","o":["{x | x > −3, x ∈ ℝ}","{x | x ≥ −3, x ∈ ℝ}","{x | x ≤ −3, x ∈ ℝ}","{x | x ≥ 3, x ∈ ℝ}","{x | x ≠ −3, x ∈ ℝ}"],"k":1,"p":"Syarat bilangan di dalam akar genap adalah tidak negatif: x + 3 ≥ 0 ⇒ x ≥ −3."},{"q":"Tentukan domain dari fungsi h(x) = 2/√(3x − 12) :","o":["{x | x ≥ 4, x ∈ ℝ}","{x | x > 4, x ∈ ℝ}","{x | x > −4, x ∈ ℝ}","{x | x ≠ 4, x ∈ ℝ}","{x | x ≤ 4, x ∈ ℝ}"],"k":1,"p":"Karena akar berada di posisi penyebut, nilainya harus positif (tidak boleh nol): 3x − 12 > 0 ⇒ 3x > 12 ⇒ x > 4."},{"q":"Daerah asal dari fungsi f(x) = (x + 1)/(x² − 16) adalah ...","o":["{x | x ≠ 4, x ∈ ℝ}","{x | x ≠ −4, x ∈ ℝ}","{x | x ≠ −4 dan x ≠ 4, x ∈ ℝ}","{x | x ≠ −1, x ∈ ℝ}","{x | x ≠ 16, x ∈ ℝ}"],"k":2,"p":"Penyebut tidak boleh nol: x² − 16 ≠ 0 ⇒ (x − 4)(x + 4) ≠ 0 ⇒ x ≠ −4 dan x ≠ 4."},{"q":"Domain dari fungsi f(x) = √(12 − 3x) adalah ...","o":["{x | x ≥ 4, x ∈ ℝ}","{x | x > 4, x ∈ ℝ}","{x | x ≤ 4, x ∈ ℝ}","{x | x < 4, x ∈ ℝ}","{x | x ≥ −4, x ∈ ℝ}"],"k":2,"p":"Syarat di dalam akar: 12 − 3x ≥ 0 ⇒ −3x ≥ −12. Bagi kedua ruas dengan −3 (tanda pertidaksamaan dibalik): x ≤ 4."},{"q":"Daerah asal dari fungsi g(x) = (x − 4)/(x² − 7x + 12) adalah ...","o":["{x | x ≠ −3 dan x ≠ −4, x ∈ ℝ}","{x | x ≠ 3 dan x ≠ 4, x ∈ ℝ}","{x | x ≠ −3 dan x ≠ 4, x ∈ ℝ}","{x | x ≠ 2 dan x ≠ 6, x ∈ ℝ}","{x | x ≠ 3, x ∈ ℝ}"],"k":1,"p":"Penyebut tidak boleh nol: x² − 7x + 12 ≠ 0 ⇒ (x − 3)(x − 4) ≠ 0 ⇒ x ≠ 3 dan x ≠ 4."},{"q":"Domain dari fungsi f(x) = √(x² − 4x − 5) adalah ...","o":["{x | −1 ≤ x ≤ 5, x ∈ ℝ}","{x | −1 < x < 5, x ∈ ℝ}","{x | x ≤ −1 atau x ≥ 5, x ∈ ℝ}","{x | x < −1 atau x > 5, x ∈ ℝ}","{x | x ≤ −5 atau x ≥ 1, x ∈ ℝ}"],"k":2,"p":"Syarat di dalam akar: x² − 4x − 5 ≥ 0 ⇒ (x − 5)(x + 1) ≥ 0. Pembuat nol adalah x = −1 dan x = 5. Uji titik x = 0 menghasilkan −5 ≥ 0 (salah), sehingga daerah yang memenuhi adalah x ≤ −1 atau x ≥ 5."},{"q":"Tentukan domain dari fungsi f(x) = √(−x² + 6x − 8) :","o":["{x | x ≤ 2 atau x ≥ 4, x ∈ ℝ}","{x | 2 ≤ x ≤ 4, x ∈ ℝ}","{x | 2 < x < 4, x ∈ ℝ}","{x | −4 ≤ x ≤ −2, x ∈ ℝ}","{x | x ≤ 4, x ∈ ℝ}"],"k":1,"p":"Syarat di dalam akar: −x² + 6x − 8 ≥ 0. Kalikan kedua ruas dengan −1 (tanda dibalik): x² − 6x + 8 ≤ 0 ⇒ (x − 2)(x − 4) ≤ 0. Pembuat nol adalah x = 2 dan x = 4. Uji titik x = 0 menghasilkan 8 ≤ 0 (salah), sehingga domainnya adalah 2 ≤ x ≤ 4."},{"q":"Daerah asal dari fungsi f(x) = (x² − 3)/(x² + 9) adalah ...","o":["{x | x ≠ −3 dan x ≠ 3, x ∈ ℝ}","{x | x ≠ −9, x ∈ ℝ}","{x | x ≥ 0, x ∈ ℝ}","{x | x > 0, x ∈ ℝ}","{x | x ∈ ℝ}"],"k":4,"p":"Penyebut adalah x² + 9. Karena x² ≥ 0 untuk semua bilangan real, maka x² + 9 ≥ 9 (tidak pernah bernilai nol). Jadi domainnya adalah {x | x ∈ ℝ}."},{"q":"Domain dari fungsi logaritma f(x) = log(3x + 6) adalah ...","o":["{x | x ≥ −2, x ∈ ℝ}","{x | x > −2, x ∈ ℝ}","{x | x < −2, x ∈ ℝ}","{x | x ≠ −2, x ∈ ℝ}","{x | x > 2, x ∈ ℝ}"],"k":1,"p":"Syarat numerus logaritma harus bernilai positif: 3x + 6 > 0 ⇒ 3x > −6 ⇒ x > −2."},{"q":"Tentukan domain dari fungsi f(x) = √(x + 2) + √(6 − x) :","o":["{x | −2 < x < 6, x ∈ ℝ}","{x | −2 ≤ x ≤ 6, x ∈ ℝ}","{x | x ≤ −2 atau x ≥ 6, x ∈ ℝ}","{x | x ≥ −2, x ∈ ℝ}","{x | x ≤ 6, x ∈ ℝ}"],"k":1,"p":"Terdapat dua syarat yang harus dipenuhi bersamaan: (1) x + 2 ≥ 0 ⇒ x ≥ −2; (2) 6 − x ≥ 0 ⇒ x ≤ 6. Irisan kedua syarat adalah −2 ≤ x ≤ 6."},{"q":"Daerah asal dari fungsi g(x) = √((x + 4)/(x − 1)) adalah ...","o":["{x | −4 ≤ x ≤ 1, x ∈ ℝ}","{x | −4 ≤ x < 1, x ∈ ℝ}","{x | x ≤ −4 atau x > 1, x ∈ ℝ}","{x | x ≤ −4 atau x ≥ 1, x ∈ ℝ}","{x | x < −4 atau x > 1, x ∈ ℝ}"],"k":2,"p":"Syarat di dalam akar adalah (x + 4)/(x − 1) ≥ 0 dengan syarat penyebut x − 1 ≠ 0 ⇒ x ≠ 1. Pembuat nol pembilang adalah x = −4 (termasuk/bulat penuh) dan pembuat nol penyebut adalah x = 1 (tidak termasuk/bulat kosong). Uji titik x = 0 menghasilkan (0 + 4)/(0 − 1) = −4 < 0 (salah), sehingga daerah positif adalah x ≤ −4 atau x > 1."},{"q":"Domain dari fungsi f(x) = (√(x − 1))/(x − 5) adalah ...","o":["{x | x ≥ 1, x ∈ ℝ}","{x | x > 1 dan x ≠ 5, x ∈ ℝ}","{x | x ≥ 1 dan x ≠ 5, x ∈ ℝ}","{x | x ≠ 1 dan x ≠ 5, x ∈ ℝ}","{x | 1 ≤ x < 5, x ∈ ℝ}"],"k":2,"p":"Terdapat dua syarat yang harus dipenuhi: (1) Pembilang (dalam akar): x − 1 ≥ 0 ⇒ x ≥ 1; (2) Penyebut (tidak boleh nol): x − 5 ≠ 0 ⇒ x ≠ 5. Gabungan kedua syarat adalah {x | x ≥ 1 dan x ≠ 5, x ∈ ℝ}."},{"q":"Daerah asal dari fungsi f(x) = √(x² + 3x − 10) adalah ...","o":["{x | −5 ≤ x ≤ 2, x ∈ ℝ}","{x | −5 < x < 2, x ∈ ℝ}","{x | x ≤ −2 atau x ≥ 5, x ∈ ℝ}","{x | x ≤ −5 atau x ≥ 2, x ∈ ℝ}","{x | x < −5 atau x > 2, x ∈ ℝ}"],"k":3,"p":"Syarat di dalam akar: x² + 3x − 10 ≥ 0 ⇒ (x + 5)(x − 2) ≥ 0. Pembuat nol adalah x = −5 dan x = 2. Uji titik x = 0 menghasilkan −10 ≥ 0 (salah), maka daerah yang bernilai positif/nol adalah x ≤ −5 atau x ≥ 2."}]},{"nama":"Paket 3","warna":"#b45309","soal":[{"q":"Daerah asal alami dari fungsi polinomial f(x) = −2x⁴ + 5x² − x + 9 adalah ...","o":["{x | x ≥ 0, x ∈ ℝ}","{x | x > 0, x ∈ ℝ}","{x | x ≠ 0, x ∈ ℝ}","{x | x ∈ ℝ}","{x | x ≤ 9, x ∈ ℝ}"],"k":3,"p":"Fungsi polinomial (suku banyak) selalu terdefinisi untuk semua bilangan real tanpa syarat pembagi atau akar. Jadi domainnya adalah {x | x ∈ ℝ}."},{"q":"Daerah asal dari fungsi rasional f(x) = (4x − 9)/(x − 7) adalah ...","o":["{x | x ≠ −7, x ∈ ℝ}","{x | x ≠ 7, x ∈ ℝ}","{x | x > 7, x ∈ ℝ}","{x | x ≥ 7, x ∈ ℝ}","{x | x ≠ 9/4, x ∈ ℝ}"],"k":1,"p":"Syarat fungsi rasional adalah penyebut tidak boleh nol: x − 7 ≠ 0 ⇒ x ≠ 7."},{"q":"Domain dari fungsi g(x) = √(x − 8) adalah ...","o":["{x | x > 8, x ∈ ℝ}","{x | x ≥ 8, x ∈ ℝ}","{x | x ≤ 8, x ∈ ℝ}","{x | x ≥ −8, x ∈ ℝ}","{x | x ≠ 8, x ∈ ℝ}"],"k":1,"p":"Syarat bilangan di dalam akar genap adalah tidak negatif: x − 8 ≥ 0 ⇒ x ≥ 8."},{"q":"Tentukan domain dari fungsi h(x) = 5/√(4x + 8) :","o":["{x | x ≥ −2, x ∈ ℝ}","{x | x > −2, x ∈ ℝ}","{x | x > 2, x ∈ ℝ}","{x | x ≠ −2, x ∈ ℝ}","{x | x ≤ −2, x ∈ ℝ}"],"k":1,"p":"Karena akar berada di posisi penyebut, nilainya harus positif (tidak boleh nol): 4x + 8 > 0 ⇒ 4x > −8 ⇒ x > −2."},{"q":"Daerah asal dari fungsi f(x) = (x + 5)/(x² − 25) adalah ...","o":["{x | x ≠ 5, x ∈ ℝ}","{x | x ≠ −5, x ∈ ℝ}","{x | x ≠ −5 dan x ≠ 5, x ∈ ℝ}","{x | x ≠ 25, x ∈ ℝ}","{x | x ∈ ℝ}"],"k":2,"p":"Penyebut tidak boleh nol: x² − 25 ≠ 0 ⇒ (x − 5)(x + 5) ≠ 0 ⇒ x ≠ −5 dan x ≠ 5."},{"q":"Domain dari fungsi f(x) = √(15 − 5x) adalah ...","o":["{x | x ≥ 3, x ∈ ℝ}","{x | x > 3, x ∈ ℝ}","{x | x ≤ 3, x ∈ ℝ}","{x | x < 3, x ∈ ℝ}","{x | x ≥ −3, x ∈ ℝ}"],"k":2,"p":"Syarat di dalam akar: 15 − 5x ≥ 0 ⇒ −5x ≥ −15. Bagi kedua ruas dengan −5 (tanda pertidaksamaan dibalik): x ≤ 3."},{"q":"Daerah asal dari fungsi g(x) = (2x − 1)/(x² − 8x + 15) adalah ...","o":["{x | x ≠ −3 dan x ≠ −5, x ∈ ℝ}","{x | x ≠ 3 dan x ≠ 5, x ∈ ℝ}","{x | x ≠ −3 dan x ≠ 5, x ∈ ℝ}","{x | x ≠ 1 dan x ≠ 15, x ∈ ℝ}","{x | x ≠ 3, x ∈ ℝ}"],"k":1,"p":"Penyebut tidak boleh nol: x² − 8x + 15 ≠ 0 ⇒ (x − 3)(x − 5) ≠ 0 ⇒ x ≠ 3 dan x ≠ 5."},{"q":"Domain dari fungsi f(x) = √(x² − 6x + 8) adalah ...","o":["{x | 2 ≤ x ≤ 4, x ∈ ℝ}","{x | 2 < x < 4, x ∈ ℝ}","{x | x ≤ 2 atau x ≥ 4, x ∈ ℝ}","{x | x < 2 atau x > 4, x ∈ ℝ}","{x | x ≤ −4 atau x ≥ −2, x ∈ ℝ}"],"k":2,"p":"Syarat di dalam akar: x² − 6x + 8 ≥ 0 ⇒ (x − 2)(x − 4) ≥ 0. Pembuat nol adalah x = 2 dan x = 4. Uji titik x = 0 menghasilkan 8 ≥ 0 (benar), sehingga daerah yang memenuhi adalah x ≤ 2 atau x ≥ 4."},{"q":"Tentukan domain dari fungsi f(x) = √(−x² + 2x + 3) :","o":["{x | x ≤ −1 atau x ≥ 3, x ∈ ℝ}","{x | −1 ≤ x ≤ 3, x ∈ ℝ}","{x | −1 < x < 3, x ∈ ℝ}","{x | −3 ≤ x ≤ 1, x ∈ ℝ}","{x | x ≤ 3, x ∈ ℝ}"],"k":1,"p":"Syarat di dalam akar: −x² + 2x + 3 ≥ 0. Kalikan kedua ruas dengan −1 (tanda dibalik): x² − 2x − 3 ≤ 0 ⇒ (x − 3)(x + 1) ≤ 0. Pembuat nol adalah x = −1 dan x = 3. Uji titik x = 0 menghasilkan −3 ≤ 0 (benar), sehingga domainnya adalah −1 ≤ x ≤ 3."},{"q":"Daerah asal dari fungsi f(x) = (x² + 2)/(x² + 1) adalah ...","o":["{x | x ≠ −1 dan x ≠ 1, x ∈ ℝ}","{x | x ≠ −1, x ∈ ℝ}","{x | x ≥ 0, x ∈ ℝ}","{x | x > 0, x ∈ ℝ}","{x | x ∈ ℝ}"],"k":4,"p":"Penyebut adalah x² + 1. Karena x² ≥ 0 untuk semua bilangan real, maka x² + 1 ≥ 1 (tidak pernah bernilai nol). Jadi domainnya adalah {x | x ∈ ℝ}."},{"q":"Domain dari fungsi logaritma f(x) = log(4x − 12) adalah ...","o":["{x | x ≥ 3, x ∈ ℝ}","{x | x > 3, x ∈ ℝ}","{x | x < 3, x ∈ ℝ}","{x | x ≠ 3, x ∈ ℝ}","{x | x > −3, x ∈ ℝ}"],"k":1,"p":"Syarat numerus logaritma harus bernilai positif: 4x − 12 > 0 ⇒ 4x > 12 ⇒ x > 3."},{"q":"Tentukan domain dari fungsi f(x) = √(x − 3) + √(7 − x) :","o":["{x | 3 < x < 7, x ∈ ℝ}","{x | 3 ≤ x ≤ 7, x ∈ ℝ}","{x | x ≤ 3 atau x ≥ 7, x ∈ ℝ}","{x | x ≥ 3, x ∈ ℝ}","{x | x ≤ 7, x ∈ ℝ}"],"k":1,"p":"Terdapat dua syarat yang harus dipenuhi bersamaan: (1) x − 3 ≥ 0 ⇒ x ≥ 3; (2) 7 − x ≥ 0 ⇒ x ≤ 7. Irisan kedua syarat adalah 3 ≤ x ≤ 7."},{"q":"Daerah asal dari fungsi g(x) = √((x − 1)/(x + 2)) adalah ...","o":["{x | −2 ≤ x ≤ 1, x ∈ ℝ}","{x | −2 < x ≤ 1, x ∈ ℝ}","{x | x < −2 atau x ≥ 1, x ∈ ℝ}","{x | x ≤ −2 atau x ≥ 1, x ∈ ℝ}","{x | x < −2 atau x > 1, x ∈ ℝ}"],"k":2,"p":"Syarat di dalam akar adalah (x − 1)/(x + 2) ≥ 0 dengan syarat penyebut x + 2 ≠ 0 ⇒ x ≠ −2. Pembuat nol pembilang adalah x = 1 (termasuk/bulat penuh) dan pembuat nol penyebut adalah x = −2 (tidak termasuk/bulat kosong). Uji titik x = 0 menghasilkan (0 − 1)/(0 + 2) = −1/2 < 0 (salah), sehingga daerah positif adalah x < −2 atau x ≥ 1."},{"q":"Domain dari fungsi f(x) = (√(x + 4))/(x − 2) adalah ...","o":["{x | x ≥ −4, x ∈ ℝ}","{x | x > −4 dan x ≠ 2, x ∈ ℝ}","{x | x ≥ −4 dan x ≠ 2, x ∈ ℝ}","{x | x ≠ −4 dan x ≠ 2, x ∈ ℝ}","{x | −4 ≤ x < 2, x ∈ ℝ}"],"k":2,"p":"Terdapat dua syarat yang harus dipenuhi: (1) Pembilang (dalam akar): x + 4 ≥ 0 ⇒ x ≥ −4; (2) Penyebut (tidak boleh nol): x − 2 ≠ 0 ⇒ x ≠ 2. Gabungan kedua syarat adalah {x | x ≥ −4 dan x ≠ 2, x ∈ ℝ}."},{"q":"Daerah asal dari fungsi f(x) = √(x² + x − 12) adalah ...","o":["{x | −4 ≤ x ≤ 3, x ∈ ℝ}","{x | −4 < x < 3, x ∈ ℝ}","{x | x ≤ −3 atau x ≥ 4, x ∈ ℝ}","{x | x ≤ −4 atau x ≥ 3, x ∈ ℝ}","{x | x < −4 atau x > 3, x ∈ ℝ}"],"k":3,"p":"Syarat di dalam akar: x² + x − 12 ≥ 0 ⇒ (x + 4)(x − 3) ≥ 0. Pembuat nol adalah x = −4 dan x = 3. Uji titik x = 0 menghasilkan −12 ≥ 0 (salah), maka daerah yang bernilai positif/nol adalah x ≤ −4 atau x ≥ 3."}]},{"nama":"Paket 4","warna":"#6d28d9","soal":[{"q":"Daerah asal alami dari fungsi polinomial f(x) = 4x³ − 7x + 11 adalah ...","o":["{x | x ≥ 0, x ∈ ℝ}","{x | x > 0, x ∈ ℝ}","{x | x ≠ 0, x ∈ ℝ}","{x | x ∈ ℝ}","{x | x ≠ 11, x ∈ ℝ}"],"k":3,"p":"Fungsi polinomial (suku banyak) selalu terdefinisi untuk semua bilangan real tanpa syarat pembagi atau akar. Jadi domainnya adalah {x | x ∈ ℝ}."},{"q":"Daerah asal dari fungsi rasional f(x) = (5x + 2)/(x − 9) adalah ...","o":["{x | x ≠ −9, x ∈ ℝ}","{x | x ≠ 9, x ∈ ℝ}","{x | x > 9, x ∈ ℝ}","{x | x ≥ 9, x ∈ ℝ}","{x | x ≠ −2/5, x ∈ ℝ}"],"k":1,"p":"Syarat fungsi rasional adalah penyebut tidak boleh nol: x − 9 ≠ 0 ⇒ x ≠ 9."},{"q":"Domain dari fungsi g(x) = √(x + 6) adalah ...","o":["{x | x > −6, x ∈ ℝ}","{x | x ≥ −6, x ∈ ℝ}","{x | x ≤ −6, x ∈ ℝ}","{x | x ≥ 6, x ∈ ℝ}","{x | x ≠ −6, x ∈ ℝ}"],"k":1,"p":"Syarat bilangan di dalam akar genap adalah tidak negatif: x + 6 ≥ 0 ⇒ x ≥ −6."},{"q":"Tentukan domain dari fungsi h(x) = 3/√(5x − 15) :","o":["{x | x ≥ 3, x ∈ ℝ}","{x | x > 3, x ∈ ℝ}","{x | x > −3, x ∈ ℝ}","{x | x ≠ 3, x ∈ ℝ}","{x | x ≤ 3, x ∈ ℝ}"],"k":1,"p":"Karena akar berada di posisi penyebut, nilainya harus positif (tidak boleh nol): 5x − 15 > 0 ⇒ 5x > 15 ⇒ x > 3."},{"q":"Daerah asal dari fungsi f(x) = (x − 4)/(x² − 36) adalah ...","o":["{x | x ≠ 6, x ∈ ℝ}","{x | x ≠ −6, x ∈ ℝ}","{x | x ≠ −6 dan x ≠ 6, x ∈ ℝ}","{x | x ≠ 4, x ∈ ℝ}","{x | x ≠ 36, x ∈ ℝ}"],"k":2,"p":"Penyebut tidak boleh nol: x² − 36 ≠ 0 ⇒ (x − 6)(x + 6) ≠ 0 ⇒ x ≠ −6 dan x ≠ 6."},{"q":"Domain dari fungsi f(x) = √(18 − 3x) adalah ...","o":["{x | x ≥ 6, x ∈ ℝ}","{x | x > 6, x ∈ ℝ}","{x | x ≤ 6, x ∈ ℝ}","{x | x < 6, x ∈ ℝ}","{x | x ≥ −6, x ∈ ℝ}"],"k":2,"p":"Syarat di dalam akar: 18 − 3x ≥ 0 ⇒ −3x ≥ −18. Bagi kedua ruas dengan −3 (tanda pertidaksamaan dibalik): x ≤ 6."},{"q":"Daerah asal dari fungsi g(x) = (x + 2)/(x² − 9x + 20) adalah ...","o":["{x | x ≠ −4 dan x ≠ −5, x ∈ ℝ}","{x | x ≠ 4 dan x ≠ 5, x ∈ ℝ}","{x | x ≠ −4 dan x ≠ 5, x ∈ ℝ}","{x | x ≠ 2 dan x ≠ 10, x ∈ ℝ}","{x | x ≠ 4, x ∈ ℝ}"],"k":1,"p":"Penyebut tidak boleh nol: x² − 9x + 20 ≠ 0 ⇒ (x − 4)(x − 5) ≠ 0 ⇒ x ≠ 4 dan x ≠ 5."},{"q":"Domain dari fungsi f(x) = √(x² − 7x + 10) adalah ...","o":["{x | 2 ≤ x ≤ 5, x ∈ ℝ}","{x | 2 < x < 5, x ∈ ℝ}","{x | x ≤ 2 atau x ≥ 5, x ∈ ℝ}","{x | x < 2 atau x > 5, x ∈ ℝ}","{x | x ≤ −5 atau x ≥ −2, x ∈ ℝ}"],"k":2,"p":"Syarat di dalam akar: x² − 7x + 10 ≥ 0 ⇒ (x − 2)(x − 5) ≥ 0. Pembuat nol adalah x = 2 dan x = 5. Uji titik x = 0 menghasilkan 10 ≥ 0 (benar), sehingga daerah yang memenuhi adalah x ≤ 2 atau x ≥ 5."},{"q":"Tentukan domain dari fungsi f(x) = √(−x² + 5x − 4) :","o":["{x | x ≤ 1 atau x ≥ 4, x ∈ ℝ}","{x | 1 ≤ x ≤ 4, x ∈ ℝ}","{x | 1 < x < 4, x ∈ ℝ}","{x | −4 ≤ x ≤ −1, x ∈ ℝ}","{x | x ≤ 4, x ∈ ℝ}"],"k":1,"p":"Syarat di dalam akar: −x² + 5x − 4 ≥ 0. Kalikan kedua ruas dengan −1 (tanda dibalik): x² − 5x + 4 ≤ 0 ⇒ (x − 1)(x − 4) ≤ 0. Pembuat nol adalah x = 1 dan x = 4. Uji titik x = 0 menghasilkan 4 ≤ 0 (salah), sehingga domainnya adalah 1 ≤ x ≤ 4."},{"q":"Daerah asal dari fungsi f(x) = (x² − 5)/(x² + 16) adalah ...","o":["{x | x ≠ −4 dan x ≠ 4, x ∈ ℝ}","{x | x ≠ −16, x ∈ ℝ}","{x | x ≥ 0, x ∈ ℝ}","{x | x > 0, x ∈ ℝ}","{x | x ∈ ℝ}"],"k":4,"p":"Penyebut adalah x² + 16. Karena x² ≥ 0 untuk semua bilangan real, maka x² + 16 ≥ 16 (tidak pernah bernilai nol). Jadi domainnya adalah {x | x ∈ ℝ}."},{"q":"Domain dari fungsi logaritma f(x) = log(2x + 10) adalah ...","o":["{x | x ≥ −5, x ∈ ℝ}","{x | x > −5, x ∈ ℝ}","{x | x < −5, x ∈ ℝ}","{x | x ≠ −5, x ∈ ℝ}","{x | x > 5, x ∈ ℝ}"],"k":1,"p":"Syarat numerus logaritma harus bernilai positif: 2x + 10 > 0 ⇒ 2x > −10 ⇒ x > −5."},{"q":"Tentukan domain dari fungsi f(x) = √(x + 1) + √(8 − x) :","o":["{x | −1 < x < 8, x ∈ ℝ}","{x | −1 ≤ x ≤ 8, x ∈ ℝ}","{x | x ≤ −1 atau x ≥ 8, x ∈ ℝ}","{x | x ≥ −1, x ∈ ℝ}","{x | x ≤ 8, x ∈ ℝ}"],"k":1,"p":"Terdapat dua syarat yang harus dipenuhi bersamaan: (1) x + 1 ≥ 0 ⇒ x ≥ −1; (2) 8 − x ≥ 0 ⇒ x ≤ 8. Irisan kedua syarat adalah −1 ≤ x ≤ 8."},{"q":"Daerah asal dari fungsi g(x) = √((x − 3)/(x + 4)) adalah ...","o":["{x | −4 ≤ x ≤ 3, x ∈ ℝ}","{x | −4 < x ≤ 3, x ∈ ℝ}","{x | x < −4 atau x ≥ 3, x ∈ ℝ}","{x | x ≤ −4 atau x ≥ 3, x ∈ ℝ}","{x | x < −4 atau x > 3, x ∈ ℝ}"],"k":2,"p":"Syarat di dalam akar adalah (x − 3)/(x + 4) ≥ 0 dengan syarat penyebut x + 4 ≠ 0 ⇒ x ≠ −4. Pembuat nol pembilang adalah x = 3 (termasuk/bulat penuh) dan pembuat nol penyebut adalah x = −4 (tidak termasuk/bulat kosong). Uji titik x = 0 menghasilkan (0 − 3)/(0 + 4) = −3/4 < 0 (salah), sehingga daerah positif adalah x < −4 atau x ≥ 3."},{"q":"Domain dari fungsi f(x) = (√(x + 3))/(x − 4) adalah ...","o":["{x | x ≥ −3, x ∈ ℝ}","{x | x > −3 dan x ≠ 4, x ∈ ℝ}","{x | x ≥ −3 dan x ≠ 4, x ∈ ℝ}","{x | x ≠ −3 dan x ≠ 4, x ∈ ℝ}","{x | −3 ≤ x < 4, x ∈ ℝ}"],"k":2,"p":"Terdapat dua syarat yang harus dipenuhi: (1) Pembilang (dalam akar): x + 3 ≥ 0 ⇒ x ≥ −3; (2) Penyebut (tidak boleh nol): x − 4 ≠ 0 ⇒ x ≠ 4. Gabungan kedua syarat adalah {x | x ≥ −3 dan x ≠ 4, x ∈ ℝ}."},{"q":"Daerah asal dari fungsi f(x) = √(x² − 2x − 15) adalah ...","o":["{x | −3 ≤ x ≤ 5, x ∈ ℝ}","{x | −3 < x < 5, x ∈ ℝ}","{x | x ≤ −5 atau x ≥ 3, x ∈ ℝ}","{x | x ≤ −3 atau x ≥ 5, x ∈ ℝ}","{x | x < −3 atau x > 5, x ∈ ℝ}"],"k":3,"p":"Syarat di dalam akar: x² − 2x − 15 ≥ 0 ⇒ (x − 5)(x + 3) ≥ 0. Pembuat nol adalah x = −3 dan x = 5. Uji titik x = 0 menghasilkan −15 ≥ 0 (salah), maka daerah yang bernilai positif/nol adalah x ≤ −3 atau x ≥ 5."}]}];
+
+/* ====== UTIL: tampilkan notasi matematika (pecahan, akar) dari teks ====== */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fx(src){
+ let s=esc(src);
+ s=s.replace(/√\s*\(\(([^()<>]+)\)\s*\/\s*\(([^()<>]+)\)\)/g,function(m,a,b){return '<span class="sqrt">√<span class="frac"><span>'+a.trim()+'</span><span>'+b.trim()+'</span></span></span>';});
+ s=s.replace(/\(\s*√\s*\(([^()<>]+)\)\)\s*\/\s*\(([^()<>]+)\)/g,function(m,a,b){return '<span class="frac"><span>√('+a.trim()+')</span><span>'+b.trim()+'</span></span>';});
+ s=s.replace(/(^|[^0-9./])(\d+)\s+(\d+)\s*\/\s*(\d+)(?![0-9/])/g,function(m,pre,w,n,d){return pre+'<span class="mix">'+w+'<span class="frac"><span>'+n+'</span><span>'+d+'</span></span></span>';});
+ s=s.replace(/(\d+)\s*\/\s*√\s*\(([^()<>]+)\)/g,function(m,n,b){return '<span class="frac"><span>'+n+'</span><span>√('+b.trim()+')</span></span>';});
+ s=s.replace(/\(([^()<>]+)\)\s*\/\s*\(([^()<>]+)\)/g,function(m,a,b){return '<span class="frac"><span>'+a.trim()+'</span><span>'+b.trim()+'</span></span>';});
+ s=s.replace(/\(([^()<>]+)\)\s*\/\s*(\d+)(?![0-9])/g,function(m,num,d){return '<span class="frac"><span>'+num.trim()+'</span><span>'+d+'</span></span>';});
+ s=s.replace(/(\d+)\s*\/\s*(\d+)(?![0-9/])/g,function(m,n,d){return '<span class="frac"><span>'+n+'</span><span>'+d+'</span></span>';});
+ return s;
+}
+function fxAll(){document.querySelectorAll('.fx').forEach(function(el){el.innerHTML=fx(el.textContent);});}
+function fmtTime(ms){ms=Math.max(0,ms||0);var m=Math.floor(ms/60000),s=Math.floor((ms%60000)/1000);return m+':'+String(s).padStart(2,'0');}
+function fmtNilai(x){return Number.isInteger(x)?String(x):x.toFixed(1);}
+var L=['A','B','C','D','E'];
+
+/* ====== STATE ====== */
+var S={n:1,names:[],limitMs:0,accumMs:0,lastResume:0,running:false,timeUp:false,ended:false};
+var students=[],timerInt=null;
+function elapsedMs(){return S.running?S.accumMs+(Date.now()-S.lastResume):S.accumMs;}
+
+/* ====== COVER ====== */
+function setN(n){S.n=n;document.querySelectorAll('#nchip .chip').forEach(function(c){c.classList.toggle('on',+c.dataset.n===n);});renderNames();}
+function renderNames(){var box=document.getElementById('namebox');var old=[].map.call(box.querySelectorAll('input'),function(i){return i.value;});
+ var h='';for(var i=0;i<S.n;i++){h+='<div class="namerow"><label>Nama Siswa '+(i+1)+':</label><input id="nm'+i+'" maxlength="30" placeholder="Tulis nama siswa '+(i+1)+' (opsional)" value="'+esc(old[i]||'')+'"><span class="pbadge" style="background:'+PAKET[i].warna+'">Paket '+(i+1)+'</span></div>';}
+ box.innerHTML=h;}
+function setDur(v){document.getElementById('dur').value=v;}
+function show(id){document.querySelectorAll('.scr').forEach(function(s){s.classList.remove('show');});document.getElementById(id).classList.add('show');}
+function mulai(){
+ var names=[];for(var i=0;i<S.n;i++){var el=document.getElementById('nm'+i);var v=el?(el.value||'').trim():'';names.push(v||('Siswa '+(i+1)));}
+ var d=parseInt(document.getElementById('dur').value,10);if(!isFinite(d)||d<1)d=15;if(d>180)d=180;
+ S.names=names;S.limitMs=d*60000;S.accumMs=0;S.lastResume=Date.now();S.running=true;S.timeUp=false;S.ended=false;
+ students=names.map(function(nm,i){return {name:nm,paket:i,qs:PAKET[i].soal.map(function(){return {sel:null,saved:null,firstClick:null,savedTimeMs:null,modified:false};})};});
+ buildQuiz();show('scr-quiz');window.scrollTo(0,0);tick();timerInt=setInterval(tick,250);
+}
+
+/* ====== MEMBANGUN KUIS ====== */
+function buildQuiz(){
+ var grid=document.getElementById('qgrid');
+ grid.className='qgrid cols'+students.length;
+ grid.innerHTML=students.map(function(st,si){var pk=PAKET[st.paket];
+  return '<div style="--ac:'+pk.warna+'"><div class="colhead" style="--ac:'+pk.warna+'"><div class="nm"><span class="pk">'+pk.nama+'</span> '+esc(st.name)+'<span class="pg" id="pg-'+si+'">0/'+pk.soal.length+' tersimpan</span></div><div class="navchips" id="nav-'+si+'">'+pk.soal.map(function(s,qi){return '<button id="navb-'+si+'-'+qi+'" onclick="jump('+si+','+qi+')" title="Ke soal '+(qi+1)+'">'+(qi+1)+'</button>';}).join('')+'</div></div>'+pk.soal.map(function(s,qi){return cardHTML(si,qi,s);}).join('')+'</div>';
+ }).join('');
+}
+function cardHTML(si,qi,s){
+ return '<div class="card" id="card-'+si+'-'+qi+'"><span class="qnum">Soal '+(qi+1)+'</span><div class="qtext">'+fx(s.q)+'</div><div class="opts">'+s.o.map(function(o,oi){return '<button class="opt" id="opt-'+si+'-'+qi+'-'+oi+'" onclick="pilih('+si+','+qi+','+oi+')"><span class="letter">'+L[oi]+'</span><span>'+fx(o)+'</span></button>';}).join('')+'</div><button class="savebtn" id="sv-'+si+'-'+qi+'" disabled onclick="simpan('+si+','+qi+')">💾 Simpan Jawaban</button><div class="fstate mut" id="fs-'+si+'-'+qi+'">Pilih salah satu jawaban (A–E)</div></div>';
+}
+function jump(si,qi){var el=document.getElementById('card-'+si+'-'+qi);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
+
+/* ====== INTERAKSI JAWABAN ====== */
+function pilih(si,qi,oi){if(S.ended||S.timeUp||!S.running)return;var q=students[si].qs[qi];
+ q.sel=oi;if(q.firstClick===null)q.firstClick=elapsedMs();
+ q.modified=(q.saved!==null&&q.sel!==q.saved);updCard(si,qi);}
+function simpan(si,qi){if(S.ended||S.timeUp||!S.running)return;var q=students[si].qs[qi];if(q.sel===null)return;
+ q.saved=q.sel;q.modified=false;q.savedTimeMs=(q.firstClick!==null)?Math.max(0,elapsedMs()-q.firstClick):0;
+ updCard(si,qi);toast('✓ '+students[si].name+' — jawaban soal '+(qi+1)+' tersimpan ('+fmtTime(q.savedTimeMs)+')');}
+function updCard(si,qi){var q=students[si].qs[qi];var c=document.getElementById('card-'+si+'-'+qi);if(!c)return;
+ var olen=PAKET[students[si].paket].soal[qi].o.length;
+ for(var oi=0;oi<olen;oi++){document.getElementById('opt-'+si+'-'+qi+'-'+oi).classList.toggle('sel',q.sel===oi);}
+ c.classList.toggle('saved',q.saved!==null&&!q.modified);
+ c.classList.toggle('changed',q.modified);
+ document.getElementById('sv-'+si+'-'+qi).disabled=(q.sel===null);
+ var fs=document.getElementById('fs-'+si+'-'+qi);
+ if(q.saved===null){fs.className='fstate mut';fs.textContent=(q.sel===null)?'Pilih salah satu jawaban (A–E)':'Jawaban sementara: '+L[q.sel]+' — belum disimpan';}
+ else if(q.modified){fs.className='fstate warn';fs.textContent='⚠ Jawaban diubah ke '+L[q.sel]+' — tekan Simpan Jawaban lagi!';}
+ else{fs.className='fstate ok';fs.textContent='✓ Tersimpan: '+L[q.saved]+' · waktu pengerjaan '+fmtTime(q.savedTimeMs);}
+ var nb=document.getElementById('navb-'+si+'-'+qi);
+ if(nb){nb.classList.toggle('done',q.saved!==null&&!q.modified);nb.classList.toggle('chg',q.modified);}
+ updProgress(si);}
+function updProgress(si){var n=students[si].qs.filter(function(q){return q.saved!==null;}).length;var el=document.getElementById('pg-'+si);if(el)el.textContent=n+'/'+students[si].qs.length+' tersimpan';}
+
+/* ====== TIMER ====== */
+function tick(){if(S.ended)return;var el=elapsedMs();
+ if(S.running&&el>=S.limitMs){S.accumMs=S.limitMs;S.running=false;S.timeUp=true;}
+ var rem=Math.max(0,S.limitMs-elapsedMs());
+ var t=document.getElementById('tmin');t.textContent=fmtTime(rem);t.classList.toggle('low',rem<60000);
+ document.getElementById('timeup').classList.toggle('show',S.timeUp);
+ document.getElementById('qgrid').classList.toggle('locked',S.timeUp);}
+function plusOne(){if(S.ended)return;S.limitMs+=60000;if(!S.running){S.running=true;S.lastResume=Date.now();S.timeUp=false;}toast('⏱ Ditambah 1 menit');tick();}
+function askEnd(){document.getElementById('mask').classList.add('show');}
+function closeMask(){document.getElementById('mask').classList.remove('show');}
+function selesai(){closeMask();S.ended=true;S.running=false;if(timerInt)clearInterval(timerInt);buildResults();show('scr-hasil');window.scrollTo(0,0);}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show');},2000);}
+
+/* ====== HASIL, PEMBAHASAN, KESIMPULAN ====== */
+function buildResults(){
+ var rows=students.map(function(st,si){var benar=0,salah=0,td=0,tsum=0,tn=0;var tot=st.qs.length;
+  st.qs.forEach(function(q,qi){if(q.saved!==null){if(q.saved===PAKET[st.paket].soal[qi].k)benar++;else salah++;tsum+=q.savedTimeMs;tn++;}else td++;});
+  return {si:si,st:st,benar:benar,salah:salah,td:td,tot:tot,nilai:Math.round(benar/tot*100),avg:(tn>0)?Math.round(tsum/tn):null};});
+ var vals=rows.map(function(r){return r.nilai;}).filter(function(v,i,a){return a.indexOf(v)===i;}).sort(function(a,b){return b-a;});
+ rows.forEach(function(r){r.rank=vals.indexOf(r.nilai)+1;});
+ var medals=['🥇','🥈','🥉'];
+ var html='<div class="hero" style="padding:clamp(18px,3vw,32px)"><div class="icon">🏁</div><h1>Hasil Latihan</h1><p>Menentukan Domain Fungsi · '+S.names.length+' siswa · Paket 1: 14 soal, Paket 2–4: 15 soal · Nilai = (jumlah benar ÷ banyak soal paket) × 100</p></div>';
+ html+='<div class="scoregrid">'+rows.map(function(r){
+  var rlab=S.names.length>1?((r.rank<=3)?medals[r.rank-1]+' Juara '+r.rank:'Ke-'+r.rank):'';
+  return '<div class="scorecard" style="--ac:'+PAKET[r.st.paket].warna+'">'+(rlab?'<div class="rnk">'+rlab+'</div>':'')+'<div class="snm">'+esc(r.st.name)+'</div><div class="spk">'+PAKET[r.st.paket].nama+'</div><div class="nilai">'+r.nilai+'<small>/100</small></div><div class="srow"><span>✅ Jumlah benar</span><b class="ok">'+r.benar+'</b></div><div class="srow"><span>❌ Jumlah salah</span><b class="bad">'+r.salah+'</b></div><div class="srow"><span>➖ Tidak dijawab</span><b class="mut2">'+r.td+'</b></div><div class="srow"><span>⏱ Rata-rata waktu/soal</span><b class="mut2">'+(r.avg!==null?fmtTime(r.avg):'—')+'</b></div></div>';
+ }).join('')+'</div>';
+ var rata=rows.reduce(function(a,r){return a+r.nilai;},0)/rows.length;
+ html+='<div class="avgline">📊 Rata-rata nilai kelas: <b style="color:var(--pri2)">'+fmtNilai(rata)+'</b> · dari '+S.names.length+' siswa (banyak soal mengikuti paket masing-masing)</div>';
+ html+='<div class="mrow noPrint" style="margin-top:16px"><button class="btn ghost" onclick="window.print()">🖨️ Cetak Hasil</button><button class="btn pri" onclick="location.reload()">🔄 Ulangi Latihan</button></div>';
+ rows.forEach(function(r){var pk=PAKET[r.st.paket];
+  html+='<div class="revhead"><h2>📚 Pembahasan — '+esc(r.st.name)+'</h2><span class="pbadge" style="background:'+pk.warna+'">'+pk.nama+'</span></div><div class="hintrev">Klik nomor soal untuk melihat jawaban siswa, tanda benar/salah, waktu pengerjaan (sejak klik opsi pertama sampai tombol Simpan ditekan), dan pembahasan soal.</div><div class="qbtns">'+pk.soal.map(function(s,qi){var q=r.st.qs[qi];var cls,mark;
+   if(q.saved===null){cls='none';mark='–';}else if(q.saved===s.k){cls='ok';mark='✓';}else{cls='bad';mark='✗';}
+   return '<button class="qbtn '+cls+'" id="qb-'+r.si+'-'+qi+'" onclick="tampilDetail('+r.si+','+qi+')">'+(qi+1)+'<span style="font-size:.82em">'+mark+'</span></button>';}).join('')+'</div><div id="det-'+r.si+'"></div>';
+ });
+ html+=KESIMPULAN;
+ document.getElementById('hasilbox').innerHTML=html;fxAll();
+}
+function tampilDetail(si,qi){
+ var box=document.getElementById('det-'+si),btn=document.getElementById('qb-'+si+'-'+qi);
+ var wasOn=btn.classList.contains('on');
+ document.querySelectorAll('[id^="qb-'+si+'-"]').forEach(function(b){b.classList.remove('on');});
+ if(wasOn){box.innerHTML='';return;}
+ btn.classList.add('on');
+ var st=students[si],pk=PAKET[st.paket],s=pk.soal[qi],q=st.qs[qi];
+ var badge,tm;
+ if(q.saved===null){badge='<span class="dstate none">TIDAK DIKERJAKAN</span>';tm='—';}
+ else{var benar=(q.saved===s.k);badge=benar?'<span class="dstate ok">BENAR ✓</span>':'<span class="dstate bad">SALAH ✗</span>';tm=fmtTime(q.savedTimeMs);}
+ var opts=s.o.map(function(o,oi){var isKey=(oi===s.k),isPick=(q.saved===oi);var cls=isKey?'correct':(isPick?'wrongpick':'');var mk='';
+  if(isKey&&isPick)mk='<span class="mk c">✓ Pilihan &amp; kunci: '+L[oi]+'</span>';
+  else if(isKey)mk='<span class="mk c">Kunci: '+L[oi]+'</span>';
+  else if(isPick)mk='<span class="mk w">Pilihan siswa: '+L[oi]+'</span>';
+  return '<div class="oopt '+cls+'"><span class="letter">'+L[oi]+'</span><span>'+fx(o)+'</span>'+mk+'</div>';}).join('');
+ var jinfo=(q.saved===null)?'tidak ada jawaban tersimpan':'jawaban siswa: <b>'+L[q.saved]+'</b> ('+((q.saved===s.k)?'benar':'salah')+')';
+ box.innerHTML='<div class="detail" style="--ac:'+pk.warna+'"><div class="dtop"><span class="tt">Soal '+(qi+1)+'</span>'+badge+'<span class="tchip">⏱ Waktu pengerjaan: '+tm+'</span><span class="tchip">Jawaban tersimpan: '+(q.saved===null?'—':L[q.saved])+'</span></div><div class="dq">'+fx(s.q)+'</div>'+opts+'<div class="pem"><div class="lbl">Pembahasan — '+jinfo+'</div>'+fx(s.p)+'</div></div>';
+ box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ====== KESIMPULAN MATERI ====== */
+var KESIMPULAN='<div class="kesimpulan"><h2>📝 Kesimpulan Materi: Menentukan Domain Fungsi</h2>'
++'<p class="lead"><b>Domain (daerah asal)</b> adalah himpunan semua nilai x yang membuat fungsi <b>terdefinisi</b> atau menghasilkan nilai real. Dari 59 soal pada Paket 1–4 dapat disimpulkan bahwa menentukan domain cukup dilakukan dengan mengenali <b>jenis fungsi</b> lalu menerapkan <b>syarat dasar</b> yang sesuai, kemudian menggabungkan semua syarat jika ada lebih dari satu. Tanda ":" tidak muncul di materi ini, tetapi perhatikan perbedaan syarat "&lt;" dengan "&le;" serta kata hubung <b>dan</b> (irisan) versus <b>atau</b> (gabungan). Rangkuman aturan yang dipakai pada soal-soal di atas sebagai berikut.</p>'
++'<div class="kgrid">'
++'<div class="kcard" style="--kc:#0e7c66"><h3>1. Fungsi Polinomial</h3><p>Fungsi suku banyak (contoh: pangkat tiga dan pangkat empat) <b>selalu terdefinisi untuk semua bilangan real</b> — tidak ada pembagian dan tidak ada akar, sehingga tidak ada syarat apa pun.</p><div class="kex fx">f(x) = 3x³ − 2x² + 5x − 7 → {x | x ∈ ℝ}</div></div>'
++'<div class="kcard" style="--kc:#1d6fb8"><h3>2. Fungsi Rasional</h3><p>Bentuk pecahan dengan pembilang dan penyebut berisi x. Satu-satunya syarat: <b>penyebut ≠ 0</b>. Jika penyebutnya bentuk kuadrat, difaktorkan dulu lalu semua pembuat nol dikeluarkan.</p><div class="kex fx">(2x + 1)/(x − 4) → x ≠ 4</div></div>'
++'<div class="kcard" style="--kc:#b45309"><h3>3. Akar Genap (Bentuk √)</h3><p>Bilangan di dalam akar genap <b>tidak boleh negatif</b>, jadi syaratnya "isi akar ≥ 0". Hati-hati saat kedua ruas dibagi bilangan negatif: <b>tanda pertidaksamaan berbalik</b>.</p><div class="kex fx">√(x − 5) → x ≥ 5 &nbsp;·&nbsp; √(8 − 2x) → x ≤ 4</div></div>'
++'<div class="kcard" style="--kc:#6d28d9"><h3>4. Akar di Posisi Penyebut</h3><p>Jika bentuk akar berada di penyebut pecahan, nilainya harus <b>positif, bukan sekadar tidak negatif</b> (penyebut bernilai nol tetap terlarang). Syaratnya "isi akar &gt; 0" — batasnya <b>tidak termasuk</b>.</p><div class="kex fx">1/√(2x + 6) → 2x + 6 > 0 → x > −3</div></div>'
++'<div class="kcard" style="--kc:#be185d"><h3>5. Fungsi Logaritma</h3><p>Numerus (isi) logaritma harus <b>betul-betul positif</b>, syaratnya "numerus &gt; 0". Perhatikan bedanya dengan akar: untuk logaritma, nilai nol dan negatif sama-sama tidak boleh.</p><div class="kex fx">log(2x − 8) → 2x − 8 > 0 → x > 4</div></div>'
++'<div class="kcard" style="--kc:#0e7490"><h3>6. Syarat Gabungan &amp; Akar dari Pecahan</h3><p>Jika ada beberapa syarat sekaligus, <b>diiriskan</b> (kata "dan") atau <b>digabungkan</b> (kata "atau"). Untuk akar dari pecahan: pembuat nol <b>pembilang boleh masuk</b> (bulat penuh), pembuat nol <b>penyebut tidak boleh masuk</b> (bulat kosong); daerahnya ditentukan dengan <b>uji titik pada garis bilangan</b>. Berlaku juga untuk akar bentuk kuadrat, misalnya (x − 2)(x − 3) ≥ 0 menghasilkan x ≤ 2 atau x ≥ 3, dan untuk jumlah dua akar seperti √(x − 1) + √(5 − x) yang mengiriskan dua syarat menjadi 1 ≤ x ≤ 5.</p><div class="kex fx">√((x − 2)/(x + 3)) → x < −3 atau x ≥ 2</div></div>'
++'</div>'
++'<div class="kclose"><b>Strategi agar jawaban akurat:</b> (1) kenali dulu jenis fungsinya, lalu tulis syarat dasarnya sebelum menghitung — polinomial tanpa syarat, rasional penyebut ≠ 0, akar genap isi ≥ 0, akar di penyebut isi &gt; 0, logaritma numerus &gt; 0; (2) jika penyebut berbentuk kuadrat, <b>faktorkan</b> (misal x² − 5x + 6 = (x − 2)(x − 3)) agar semua pembuat nol ditemukan; (3) saat mengali/membagi kedua ruas pertidaksamaan dengan bilangan <b>negatif</b>, jangan lupa tanda pertidaksamaan berbalik; (4) untuk akar dari pecahan atau akar bentuk kuadrat, gambar <b>garis bilangan</b> dan uji satu titik di setiap daerah — daerah yang membuat hasilnya ≥ 0 itulah jawabannya; (5) perhatikan batas: syarat "&le;" menandakan bulat penuh (batas termasuk), "&lt;" menandakan bulat kosong (batas tidak termasuk); dan (6) jika fungsi memuat lebih dari satu bentuk (jumlah dua akar, atau akar di atas penyebut), <b>gabungkan semua syarat</b> kemudian pilih irisan atau gabungannya sesuai makna soal. Dengan membiasakan langkah yang tertib, menentukan domain fungsi akan terasa mudah dan menyenangkan.</div>'
++'</div>';
+
+/* ====== INISIALISASI ====== */
+renderNames();
+</script>
+</body>
+</html>
