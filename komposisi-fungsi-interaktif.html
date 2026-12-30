@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Presentasi interaktif materi Komposisi Fungsi untuk Matematika Kelas XI SMA: materi, latihan soal, dan kuis interaktif."/>
+<title>Komposisi Fungsi — Presentasi Interaktif Kelas XI SMA</title>
+<style>
+:root{
+  --ink:#1e293b; --muted:#64748b; --bg:#eef2f8;
+  --indigo:#6366f1; --violet:#8b5cf6; --pink:#ec4899;
+  --green:#10b981; --red:#ef4444; --amber:#f59e0b;
+  --card:#ffffff; --line:#e2e8f0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;
+  color:var(--ink); overflow:hidden;
+  background:
+    radial-gradient(900px 500px at 110% -10%, rgba(99,102,241,.16), transparent 60%),
+    radial-gradient(800px 500px at -10% 110%, rgba(236,72,153,.13), transparent 60%),
+    var(--bg);
+}
+/* ===== progress & bottom nav ===== */
+#progressBar{position:fixed;top:0;left:0;right:0;height:6px;background:#dbe2ec;z-index:60}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,var(--indigo),var(--pink));transition:width .35s ease}
+#bottomNav{position:fixed;bottom:0;left:0;right:0;display:flex;align-items:center;gap:10px;
+  padding:9px 14px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);z-index:60}
+#dots{display:flex;gap:6px;flex:1;overflow-x:auto;justify-content:center;padding:4px 0;scrollbar-width:none}
+#dots::-webkit-scrollbar{display:none}
+.dot{width:11px;height:11px;border-radius:50%;border:none;background:#cbd5e1;cursor:pointer;flex:0 0 auto;transition:.2s}
+.dot.on{background:var(--indigo);transform:scale(1.3)}
+#slideCounter{font-weight:700;color:var(--muted);min-width:66px;text-align:center;font-size:14px}
+.nav-btn{background:linear-gradient(90deg,var(--indigo),var(--violet));color:#fff;border:none;border-radius:10px;
+  padding:9px 16px;font-weight:700;cursor:pointer;font-size:14px;font-family:inherit;transition:.2s;white-space:nowrap}
+.nav-btn:hover:not(:disabled){transform:translateY(-2px)}
+.nav-btn:disabled{opacity:.4;cursor:not-allowed}
+/* ===== slides ===== */
+#deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;overflow-y:auto;display:none;padding:60px 18px 92px}
+.slide.active{display:block;animation:fadeIn .45s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.inner{max-width:1080px;margin:0 auto}
+.center{min-height:calc(100vh - 150px);display:flex}
+.center > *{margin:auto}
+/* ===== typography ===== */
+h2{font-size:clamp(24px,3.6vw,34px);margin:8px 0 6px;line-height:1.25}
+.sec-badge{display:inline-block;background:#eef2ff;color:#4f46e5;font-weight:800;font-size:12.5px;
+  letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:999px;border:1px solid #c7d2fe}
+.sec-badge.pink{background:#fdf2f8;color:#be185d;border-color:#fbcfe8}
+.sec-badge.green{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.sec-badge.amber{background:#fffbeb;color:#b45309;border-color:#fde68a}
+.subtitle{color:var(--muted);font-size:16.5px;margin-bottom:18px}
+.sec-title{font-size:19px;margin:18px 0 10px;color:#3730a3}
+.grad-text{background:linear-gradient(90deg,var(--indigo),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.center-text{text-align:center}
+.small{font-size:13.5px;color:var(--muted)}
+/* ===== cards ===== */
+.card{background:var(--card);border-radius:16px;padding:20px 22px;box-shadow:0 4px 16px rgba(15,23,42,.07);
+  margin-bottom:16px;border:1px solid #eef1f6}
+.note{border-left:5px solid var(--indigo);background:#eef2ff;padding:12px 16px;border-radius:0 12px 12px 0;margin:12px 0;font-size:15px}
+.note.warn{border-left-color:var(--amber);background:#fffbeb}
+.note.ok{border-left-color:var(--green);background:#ecfdf5}
+.note.pink{border-left-color:var(--pink);background:#fdf2f8}
+.ex-card{border:1.5px solid #c7d2fe;border-radius:16px;padding:18px 20px;margin-bottom:16px;background:#fff}
+.ex-head{display:inline-block;background:linear-gradient(90deg,var(--indigo),var(--violet));color:#fff;
+  font-weight:800;padding:6px 16px;border-radius:999px;margin-bottom:10px;font-size:14px}
+.tip{background:#f0fdf4;border:1.5px dashed #86efac;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:14.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+/* ===== chips & badges ===== */
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.chip{background:#fff;border:1.5px solid #c7d2fe;color:#4f46e5;font-weight:700;font-size:13.5px;
+  padding:6px 14px;border-radius:999px}
+.badge{display:inline-block;font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px;letter-spacing:.5px}
+.badge-pink{background:#fdf2f8;color:#be185d;border:1px solid #fbcfe8}
+.badge-indigo{background:#eef2ff;color:#4f46e5;border:1px solid #c7d2fe}
+.badge-green{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+/* ===== flow diagram ===== */
+.flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+.fbox{background:#fff;border:2px solid #c7d2fe;border-radius:12px;padding:10px 16px;font-weight:700;
+  box-shadow:0 2px 6px rgba(99,102,241,.08);font-size:15px}
+.fbox.machine{background:linear-gradient(90deg,var(--indigo),var(--violet));color:#fff;border:none}
+.fbox.result{background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff;border:none}
+.farrow{font-size:22px;color:var(--indigo);font-weight:800}
+/* ===== formula & math ===== */
+.formula{background:linear-gradient(90deg,#eef2ff,#fdf2f8);border:1.5px solid #c7d2fe;border-radius:14px;
+  padding:14px 18px;margin:12px 0;font-size:clamp(17px,2.4vw,21px);text-align:center;font-family:Georgia,'Times New Roman',serif}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.12;font-size:.9em}
+.frac>span{padding:0 6px}
+.frac>span:first-child{border-bottom:1.7px solid currentColor}
+/* ===== steps ===== */
+.steps{counter-reset:st;list-style:none;margin:10px 0}
+.steps li{counter-increment:st;position:relative;padding:7px 0 7px 44px;margin:4px 0;font-size:15px;line-height:1.55}
+.steps li::before{content:counter(st);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;display:flex;align-items:center;
+  justify-content:center;font-weight:800;font-size:14px}
+.obj-list{list-style:none;margin:8px 0}
+.obj-item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;margin:6px 0;
+  background:#f8fafc;border:1px solid #eef1f6;font-size:15.5px;line-height:1.5}
+.obj-item .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--indigo),var(--pink));
+  color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+/* ===== buttons ===== */
+.btn{border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer;
+  transition:.2s;font-family:inherit}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.04)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-primary{background:linear-gradient(90deg,var(--indigo),var(--violet));color:#fff}
+.btn-success{background:var(--green);color:#fff}
+.btn-danger{background:var(--red);color:#fff}
+.btn-amber{background:#fff7ed;color:#b45309;border:1.5px solid #fdba74}
+.btn-ghost{background:#fff;color:var(--indigo);border:1.5px solid var(--indigo)}
+.btn-sm{padding:8px 13px;font-size:13.5px}
+.btn-lg{padding:14px 28px;font-size:17px;border-radius:14px}
+.row-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+/* ===== cover ===== */
+.cover-card{background:rgba(255,255,255,.95);border-radius:24px;padding:36px 34px;max-width:680px;width:100%;
+  box-shadow:0 20px 50px rgba(79,70,229,.18);border:1px solid #e6e9f2;text-align:center}
+.cover-card h1{font-size:clamp(38px,6.5vw,62px);letter-spacing:1px;margin:6px 0}
+.count-row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.cnt-btn{width:44px;height:44px;border-radius:12px;border:2px solid #c7d2fe;background:#fff;font-weight:800;
+  font-size:17px;color:#4f46e5;cursor:pointer;transition:.2s}
+.cnt-btn:hover{border-color:var(--indigo)}
+.cnt-btn.sel{background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;border-color:transparent}
+.name-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0 20px}
+.name-input{padding:12px 14px;border-radius:12px;border:2px solid var(--line);font-size:15px;width:100%;
+  font-family:inherit;outline:none;transition:.2s}
+.name-input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(99,102,241,.15)}
+/* ===== options ===== */
+.opt{display:block;width:100%;text-align:left;padding:11px 15px;border-radius:12px;border:2px solid var(--line);
+  background:#fff;cursor:pointer;margin:7px 0;font-size:15px;font-family:inherit;transition:.15s;line-height:1.5}
+.opt:hover:not(:disabled):not(.disp){border-color:var(--indigo);background:#f5f7ff}
+.opt.sel{border-color:var(--indigo);background:#eef2ff;font-weight:600}
+.opt.correct{border-color:var(--green);background:#d1fae5;font-weight:700}
+.opt.wrong{border-color:var(--red);background:#fee2e2}
+.opt.disp{cursor:default}
+.opt:disabled{cursor:default}
+.optL{display:inline-block;min-width:22px;color:#4f46e5}
+.opt.correct .optL{color:#047857}
+.opt.wrong .optL{color:#991b1b}
+/* ===== latihan soal ===== */
+.soal-card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:16px;
+  box-shadow:0 3px 10px rgba(15,23,42,.05)}
+.soal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.soal-no{background:linear-gradient(90deg,var(--indigo),var(--violet));color:#fff;font-weight:800;
+  padding:5px 14px;border-radius:999px;font-size:13.5px}
+.soal-status{font-weight:800;font-size:14px}
+.soal-status.ok{color:#059669}
+.soal-status.bad{color:#dc2626}
+.soal-q{font-size:16px;line-height:1.6;margin-bottom:8px}
+.soal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.soal-feedback{margin-top:10px;font-weight:600;font-size:15px;display:none}
+.soal-feedback.ok{display:block;color:#059669}
+.soal-feedback.bad{display:block;color:#dc2626}
+.soal-pemb{margin-top:12px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:12px;
+  padding:13px 16px;font-size:14.5px;line-height:1.65}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* ===== quiz setup ===== */
+.stu-chip{background:linear-gradient(90deg,var(--indigo),var(--violet));color:#fff;font-weight:700;
+  padding:7px 16px;border-radius:999px;font-size:14px;margin:4px}
+.time-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#quizTime{padding:12px 14px;border-radius:12px;border:2px solid #c7d2fe;font-size:17px;font-weight:700;width:130px;
+  font-family:inherit;outline:none}
+#quizTime:focus{border-color:var(--indigo)}
+/* ===== quiz ===== */
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(90deg,#312e81,#6d28d9);color:#fff;border:none}
+.qt-left{display:flex;gap:12px;align-items:center;font-weight:800;font-size:16px}
+.qt-right{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.timer-chip{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.4);padding:8px 16px;
+  border-radius:999px;font-weight:800;font-size:16px;min-width:88px;text-align:center}
+.timer-chip.low{background:#dc2626;border-color:#fca5a5;animation:pulse 1s infinite}
+.timer-chip.bump{transform:scale(1.12);background:#059669}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.65}}
+.q-card{border-left:6px solid var(--pink)}
+.q-text{font-size:clamp(16px,2.2vw,19px);line-height:1.65;margin-bottom:10px;font-weight:500}
+.stu-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:16px}
+.stu-panel{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;box-shadow:0 3px 10px rgba(15,23,42,.05)}
+.stu1{--sc:#6366f1;border-left:6px solid var(--sc)}
+.stu2{--sc:#10b981;border-left:6px solid var(--sc)}
+.stu3{--sc:#f59e0b;border-left:6px solid var(--sc)}
+.stu4{--sc:#ec4899;border-left:6px solid var(--sc)}
+.stu-name{font-weight:800;font-size:15px;margin-bottom:9px}
+.stu-state{font-size:12.5px;color:var(--muted);font-weight:600}
+.stu-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.ans-btn{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;
+  font-size:16px;cursor:pointer;font-family:inherit;transition:.15s;color:#475569}
+.ans-btn:hover:not(:disabled){border-color:var(--sc,var(--indigo))}
+.ans-btn.sel{background:var(--sc,var(--indigo));color:#fff;border-color:var(--sc,var(--indigo))}
+.ans-btn.ok{background:var(--green);color:#fff;border-color:var(--green)}
+.ans-btn.bad{background:var(--red);color:#fff;border-color:var(--red)}
+.ans-btn:disabled{opacity:.85;cursor:default}
+.reveal-card{border:2px solid #86efac;background:#f0fdf4;border-radius:16px}
+.reveal-card h3{color:#047857;margin-bottom:10px;font-size:18px}
+.conf-correct{background:#fff;border:1.5px solid #a7f3d0;border-radius:10px;padding:9px 14px;margin-bottom:10px;font-size:15.5px}
+.conf-correct .key{color:#047857;font-size:18px;letter-spacing:1px}
+.conf-row{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-radius:10px;margin:6px 0;
+  font-size:14.5px;font-weight:600;flex-wrap:wrap}
+.conf-row.ok{background:#d1fae5;color:#065f46}
+.conf-row.bad{background:#fee2e2;color:#991b1b}
+.conf-row.miss{background:#f1f5f9;color:#64748b}
+.pemb-title{font-weight:800;color:#b45309;margin:12px 0 6px;font-size:15.5px}
+.pemb-box{background:#fffbeb;border:1.5px solid #fde68a;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.7}
+.quiz-next-row{text-align:center;margin-top:6px}
+/* ===== hasil ===== */
+.hasil-grid-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:16px}
+.hasil-card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;text-align:center}
+.hasil-card.top{border-color:#fbbf24;background:linear-gradient(180deg,#fffbeb,#fff);box-shadow:0 8px 24px rgba(245,158,11,.2)}
+.hasil-name{font-weight:800;font-size:17px;margin-bottom:12px}
+.hasil-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hg{border-radius:10px;padding:9px 6px;font-size:13px;font-weight:600}
+.hg b{font-size:21px;display:block;margin-top:2px}
+.hg.ok{background:#d1fae5;color:#065f46}
+.hg.bad{background:#fee2e2;color:#991b1b}
+.hg.miss{background:#f1f5f9;color:#64748b}
+.hg.skor{background:linear-gradient(135deg,var(--indigo),var(--pink));color:#fff}
+table.dt{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+.dt th,.dt td{border:1px solid var(--line);padding:7px 10px;text-align:center}
+.dt th{background:#eef2ff;color:#3730a3;font-size:13px}
+.dt td.ok{background:#d1fae5;color:#065f46;font-weight:800}
+.dt td.bad{background:#fee2e2;color:#991b1b;font-weight:800}
+.dt td.m{color:#94a3b8}
+.dt td.kunci{background:#fef9c3;font-weight:800}
+/* ===== toast ===== */
+#toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(20px);background:#1e293b;color:#fff;
+  padding:12px 22px;border-radius:999px;font-weight:600;font-size:14.5px;opacity:0;pointer-events:none;
+  transition:.3s;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ===== refleksi ===== */
+.ref-area{width:100%;min-height:76px;border:2px solid var(--line);border-radius:12px;padding:12px 14px;
+  font-family:inherit;font-size:14.5px;resize:vertical;outline:none;margin-top:8px}
+.ref-area:focus{border-color:var(--indigo)}
+@media(max-width:640px){
+  .slide{padding:52px 12px 92px}
+  .card{padding:16px}
+  #slideCounter{min-width:52px}
+}
+@media(max-height:640px){
+  .cover-card{padding:22px 22px}
+  .cover-card h1{font-size:clamp(30px,5vw,40px)}
+  .cover-card .subtitle{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+
+<div id="progressBar"><div id="progressFill"></div></div>
+
+<main id="deck">
+
+<!-- ============ SLIDE 1 : COVER ============ -->
+<section class="slide active" data-title="Cover">
+  <div class="inner center">
+    <div class="cover-card">
+      <div class="chip-row">
+        <span class="chip">📘 Matematika Wajib</span>
+        <span class="chip">🏫 Kelas XI SMA</span>
+        <span class="chip">🧩 Bab: Fungsi Komposisi</span>
+      </div>
+      <h1 class="grad-text">KOMPOSISI<br>FUNGSI</h1>
+      <p class="subtitle">Menggabungkan dua "mesin" fungsi menjadi satu keajaiban matematika ✨</p>
+      <div style="border-top:2px dashed #c7d2fe;margin:18px 0 8px"></div>
+      <p style="font-weight:700;font-size:16px">👤 Silakan masukkan nama siswa</p>
+      <div class="count-row">
+        <span style="font-weight:600;color:var(--muted)">Jumlah siswa:</span>
+        <button class="cnt-btn" onclick="setStuCount(1)">1</button>
+        <button class="cnt-btn" onclick="setStuCount(2)">2</button>
+        <button class="cnt-btn" onclick="setStuCount(3)">3</button>
+        <button class="cnt-btn" onclick="setStuCount(4)">4</button>
+      </div>
+      <div id="nameInputs" class="name-grid"></div>
+      <button class="btn btn-primary btn-lg" onclick="startLesson()">🚀 Mulai Presentasi</button>
+      <p class="small" style="margin-top:14px">Gunakan tombol panah ⬅️➡️ pada keyboard atau tombol di bawah untuk berpindah slide.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2 : APERSEPSI ============ -->
+<section class="slide" data-title="Apersepsi">
+  <div class="inner">
+    <span class="sec-badge amber">Apersepsi · Mari Berpikir 🤔</span>
+    <h2>Pernahkah Kamu Menggunakan <span class="grad-text">"Mesin" Berantai?</span></h2>
+    <p class="subtitle">Perhatikan dua proses sehari-hari berikut ini 👀</p>
+
+    <div class="card">
+      <h3 style="margin-bottom:4px">👕 Proses 1 — Mencuci & Menyetrika</h3>
+      <div class="flow">
+        <div class="fbox">Pakaian kotor</div><div class="farrow">→</div>
+        <div class="fbox machine">🧺 MESIN CUCI</div><div class="farrow">→</div>
+        <div class="fbox">Pakaian bersih</div><div class="farrow">→</div>
+        <div class="fbox machine">🔥 SETRIKA</div><div class="farrow">→</div>
+        <div class="fbox result">Pakaian rapi ✨</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:4px">🍹 Proses 2 — Membuat Jus</h3>
+      <div class="flow">
+        <div class="fbox">Buah utuh</div><div class="farrow">→</div>
+        <div class="fbox machine">🌀 BLENDER</div><div class="farrow">→</div>
+        <div class="fbox">Sari buah</div><div class="farrow">→</div>
+        <div class="fbox machine">🫗 SARING</div><div class="farrow">→</div>
+        <div class="fbox result">Jus siap minum 🥤</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>Pertanyaan diskusi:</b> Apa yang terjadi jika <b>hasil dari mesin pertama</b> langsung dimasukkan menjadi <b>bahan bagi mesin kedua</b>? Proses apa yang terbentuk? 🤔
+    </div>
+    <div class="note ok">
+      <b>Jembatan ke materi:</b> Dalam matematika, setiap proses tersebut adalah sebuah <b>FUNGSI</b> — mesin pengubah input menjadi output. Jika dua fungsi dijalankan <b>secara berurutan</b>, terbentuklah yang namanya <b>KOMPOSISI FUNGSI</b>. Hari ini kita akan mempelajarinya bersama! 🚀
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 3 : TUJUAN ============ -->
+<section class="slide" data-title="Tujuan Pembelajaran">
+  <div class="inner">
+    <span class="sec-badge">Tujuan Pembelajaran 🎯</span>
+    <h2>Setelah Pembelajaran Ini, <span class="grad-text">Kamu Dapat:</span></h2>
+    <p class="subtitle">Capaian pembelajaran bab Fungsi Komposisi — Matematika Kelas XI</p>
+    <div class="card">
+      <ul class="obj-list">
+        <li class="obj-item"><span class="num">1</span><span><b>Mengingat kembali</b> pengertian fungsi serta menentukan nilai suatu fungsi dengan benar.</span></li>
+        <li class="obj-item"><span class="num">2</span><span><b>Menjelaskan pengertian dan notasi</b> komposisi fungsi (f∘g)(x) beserta urutan pengerjaannya.</span></li>
+        <li class="obj-item"><span class="num">3</span><span><b>Menganalisis sifat-sifat</b> operasi komposisi fungsi (tidak komutatif, asosiatif, dan fungsi identitas).</span></li>
+        <li class="obj-item"><span class="num">4</span><span><b>Menentukan nilai</b> dari komposisi fungsi melalui beberapa metode.</span></li>
+        <li class="obj-item"><span class="num">5</span><span><b>Menentukan rumus fungsi</b> berdasarkan hasil komposisinya dengan langkah yang runtut.</span></li>
+        <li class="obj-item"><span class="num">6</span><span><b>Menyelesaikan soal</b> latihan dan kuis interaktif secara mandiri maupun berkelompok.</span></li>
+      </ul>
+    </div>
+    <div class="note pink">
+      <b>📘 Prasyarat:</b> kamu sudah mengenal konsep fungsi dan operasi aljabar (substitusi, pemfaktoran). Tenang — kita akan me-review-nya dulu di awal materi! 💪
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 4 : MATERI 1 - FUNGSI ============ -->
+<section class="slide" data-title="Reviu: Konsep Fungsi">
+  <div class="inner">
+    <span class="sec-badge">Materi 1 · Reviu Fungsi</span>
+    <h2>Mengingat Kembali: <span class="grad-text">Apa itu Fungsi?</span></h2>
+    <p class="subtitle">Sebelum menyusun dua fungsi, mari pastikan kita hafal satu fungsi dulu 🔍</p>
+
+    <div class="card">
+      <div class="note" style="margin-top:0"><b>Definisi:</b> Fungsi <b>f</b> dari himpunan A ke himpunan B adalah relasi khusus yang memasangkan <b>setiap</b> anggota A dengan <b>tepat satu</b> anggota B.</div>
+      <div class="flow">
+        <div class="fbox">x (input)</div><div class="farrow">→</div>
+        <div class="fbox machine">⚙️ MESIN f</div><div class="farrow">→</div>
+        <div class="fbox result">f(x) (output)</div>
+      </div>
+      <div class="formula">y = f(x) &nbsp;&nbsp;→&nbsp;&nbsp; dibaca "f dari x"</div>
+      <div class="grid3" style="margin-top:12px">
+        <div class="note ok" style="margin:0"><b>Domain</b><br>Himpunan semua input (asal) yang boleh dipakai.</div>
+        <div class="note warn" style="margin:0"><b>Kodomain</b><br>Himpunan tujuan seluruh hasil yang mungkin.</div>
+        <div class="note pink" style="margin:0"><b>Range</b><br>Himpunan output yang benar-benar dihasilkan.</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <span class="ex-head">Ilustrasi</span>
+      <p style="font-size:15.5px;line-height:1.6">Misalkan A = {1, 2, 3} dan fungsi <span class="fx">f(x) = 2x</span>. Setiap input "dimasukkan ke mesin" lalu menghasilkan tepat satu output:</p>
+      <div class="flow">
+        <div class="fbox">1</div><div class="farrow">→</div><div class="fbox machine">×2</div><div class="farrow">→</div><div class="fbox">2</div>
+      </div>
+      <div class="flow">
+        <div class="fbox">2</div><div class="farrow">→</div><div class="fbox machine">×2</div><div class="farrow">→</div><div class="fbox">4</div>
+      </div>
+      <div class="flow">
+        <div class="fbox">3</div><div class="farrow">→</div><div class="fbox machine">×2</div><div class="farrow">→</div><div class="fbox">6</div>
+      </div>
+      <p style="font-size:15px">Domain = {1, 2, 3} &nbsp;·&nbsp; Kodomain = {2, 4, 6} &nbsp;·&nbsp; Range = {2, 4, 6}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 5 : MATERI 1 - NILAI FUNGSI ============ -->
+<section class="slide" data-title="Reviu: Nilai Fungsi">
+  <div class="inner">
+    <span class="sec-badge">Materi 1 · Reviu Fungsi</span>
+    <h2>Bagaimana Menentukan <span class="grad-text">Nilai Fungsi?</span></h2>
+    <p class="subtitle">Caranya sederhana: <b>substitusikan</b> (ganti) x dengan nilai yang diminta 💡</p>
+
+    <div class="card">
+      <ol class="steps">
+        <li>Tulis rumus fungsi, misal <span class="fx">f(x) = 2x + 3</span>.</li>
+        <li>Ganti setiap <span class="fx">x</span> dengan nilai input yang ditanyakan, misal <span class="fx">x = 4</span>.</li>
+        <li>Hitung dengan teliti — <b>hati-hati dengan tanda negatif</b> dan operasi pangkat!</li>
+      </ol>
+    </div>
+
+    <div class="ex-card">
+      <span class="ex-head">Contoh 1 · Fungsi Linear</span>
+      <p style="font-size:15.5px">Diketahui <span class="fx">f(x) = 2x + 3</span>. Tentukan <span class="fx">f(4)</span>!</p>
+      <div class="formula">f(4) = 2(4) + 3 = 8 + 3 = <b>11</b></div>
+    </div>
+
+    <div class="ex-card">
+      <span class="ex-head">Contoh 2 · Fungsi Kuadrat</span>
+      <p style="font-size:15.5px">Diketahui <span class="fx">f(x) = x² − 5x + 6</span>. Tentukan <span class="fx">f(2)</span>!</p>
+      <div class="formula">f(2) = (2)² − 5(2) + 6 = 4 − 10 + 6 = <b>0</b></div>
+    </div>
+
+    <div class="ex-card">
+      <span class="ex-head">Contoh 3 · Fungsi Pecahan</span>
+      <p style="font-size:15.5px">Diketahui <span class="fx">f(x) =</span> <span class="frac"><span>x + 1</span><span>x − 2</span></span>, <span class="fx">x ≠ 2</span>. Tentukan <span class="fx">f(5)</span>!</p>
+      <div class="formula">f(5) = <span class="frac"><span>5 + 1</span><span>5 − 2</span></span> = <span class="frac"><span>6</span><span>3</span></span> = <b>2</b></div>
+      <div class="tip">⚠️ <b>Perhatian:</b> pada fungsi pecahan, penyebut tidak boleh 0. Itulah kenapa syaratnya <span class="fx">x ≠ 2</span>.</div>
+    </div>
+
+    <div class="note ok"><b>Siap uji pemahaman?</b> Lanjut ke slide berikutnya untuk latihan pertama! 🎯</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 6 : LATIHAN 1 ============ -->
+<section class="slide" data-title="Latihan 1">
+  <div class="inner">
+    <span class="sec-badge green">Latihan 1 · Nilai Fungsi</span>
+    <h2>Latihan Soal <span class="grad-text">Fungsi &amp; Nilai Fungsi</span></h2>
+    <p class="subtitle">Kerjakan 5 soal berikut: pilih jawabanmu, lalu tekan <b>✅ Cek Jawaban</b>. Butuh bantuan? Klik <b>💡 Pembahasan</b>.</p>
+    <div id="wrap-L1"></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 7 : MATERI 2 - KONSEP KOMPOSISI ============ -->
+<section class="slide" data-title="Materi: Pengertian Komposisi">
+  <div class="inner">
+    <span class="sec-badge pink">Materi 2 · Pengertian</span>
+    <h2>Apa itu <span class="grad-text">Komposisi Fungsi?</span></h2>
+    <p class="subtitle">Menggabungkan dua fungsi menjadi satu proses berantai 🔗</p>
+
+    <div class="card">
+      <div class="note" style="margin-top:0">
+        <b>Definisi:</b> Komposisi fungsi adalah operasi <b>menjalankan dua fungsi secara berurutan</b>, di mana <b>output fungsi pertama menjadi input bagi fungsi kedua</b>.
+      </div>
+      <div class="flow">
+        <div class="fbox">x</div><div class="farrow">→</div>
+        <div class="fbox machine">⚙️ fungsi g</div><div class="farrow">→</div>
+        <div class="fbox">g(x)</div><div class="farrow">→</div>
+        <div class="fbox machine">⚙️ fungsi f</div><div class="farrow">→</div>
+        <div class="fbox result">f(g(x)) = (f∘g)(x)</div>
+      </div>
+      <div class="formula">(f∘g)(x) = f(g(x))</div>
+      <div class="grid2">
+        <div class="note warn" style="margin:0"><b>📖 Cara membaca:</b> "(f∘g)(x)" dibaca <i>"f komposisi g dari x"</i> atau <i>"f bundaran g"</i>.</div>
+        <div class="note" style="margin:0"><b>🔑 Aturan emas:</b> kerjakan dari <b>DALAM ke LUAR</b> — pada (f∘g)(x), fungsi <b>g dikerjakan lebih dulu</b>, hasilnya menjadi input untuk f.</div>
+      </div>
+    </div>
+
+    <div class="note pink">
+      <b>👕 Kembali ke apersepsi:</b> mencuci lalu menyetrika = komposisi (Setrika ∘ Cuci). Cuci dulu, baru setrika — urutan proses menentukan hasil! Mesin cuci dikerjakan "dari dalam", setrika "di luar". 😄
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 8 : MATERI 2 - CONTOH ============ -->
+<section class="slide" data-title="Materi: Contoh Komposisi">
+  <div class="inner">
+    <span class="sec-badge pink">Materi 2 · Contoh</span>
+    <h2>Menghitung Komposisi: <span class="grad-text">Urutan Itu Penting!</span></h2>
+    <p class="subtitle">Mari buktikan bahwa (f∘g) dan (g∘f) bisa menghasilkan nilai yang berbeda ⚡</p>
+
+    <div class="ex-card">
+      <span class="ex-head">Contoh</span>
+      <p style="font-size:15.5px">Diketahui <span class="fx">f(x) = 2x + 1</span> dan <span class="fx">g(x) = x²</span>. Tentukan <span class="fx">(f∘g)(3)</span> dan <span class="fx">(g∘f)(3)</span>!</p>
+      <div class="grid2" style="margin-top:10px">
+        <div class="note" style="margin:0">
+          <b>① (f∘g)(3) = f(g(3))</b>
+          <ol class="steps">
+            <li>Dalam dulu: <span class="fx">g(3) = 3² = 9</span></li>
+            <li>Luar: <span class="fx">f(9) = 2(9) + 1 = <b>19</b></span></li>
+          </ol>
+        </div>
+        <div class="note pink" style="margin:0">
+          <b>② (g∘f)(3) = g(f(3))</b>
+          <ol class="steps">
+            <li>Dalam dulu: <span class="fx">f(3) = 2(3) + 1 = 7</span></li>
+            <li>Luar: <span class="fx">g(7) = 7² = <b>49</b></span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="note warn" style="margin-bottom:0">
+        <b>⚠️ Kesimpulan penting:</b> <span class="fx">(f∘g)(3) = 19</span> tetapi <span class="fx">(g∘f)(3) = 49</span>. Nilainya <b>berbeda</b>! Urutan fungsi pada komposisi <b>sangat memengaruhi hasil</b> — ini akan menjadi sifat pertama yang kita pelajari di materi berikutnya.
+      </div>
+    </div>
+
+    <div class="tip">💡 <b>Strategi aman:</b> tulis dulu maksudnya, misal <span class="fx">(f∘g)(3) = f(g(3))</span>, baru hitung bertahap. Jangan langsung mencampur rumus!</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 9 : LATIHAN 2 ============ -->
+<section class="slide" data-title="Latihan 2">
+  <div class="inner">
+    <span class="sec-badge green">Latihan 2 · Konsep Komposisi</span>
+    <h2>Latihan Soal <span class="grad-text">Pengertian Komposisi Fungsi</span></h2>
+    <p class="subtitle">Pilih jawabanmu, tekan <b>✅ Cek Jawaban</b>, dan pelajari <b>💡 Pembahasan</b>-nya.</p>
+    <div id="wrap-L2"></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 10 : MATERI 3 - SIFAT ============ -->
+<section class="slide" data-title="Materi: Sifat Komposisi">
+  <div class="inner">
+    <span class="sec-badge pink">Materi 3 · Sifat-Sifat</span>
+    <h2>Sifat-Sifat <span class="grad-text">Komposisi Fungsi</span></h2>
+    <p class="subtitle">Empat sifat penting yang wajib kamu pegang 🧠</p>
+
+    <div class="card" style="border-left:6px solid var(--red)">
+      <h3>1️⃣ Tidak Komutatif</h3>
+      <div class="formula">(f∘g)(x) ≠ (g∘f)(x) <span style="font-size:15px">(berlaku umum)</span></div>
+      <p style="font-size:15px;line-height:1.6">Urutan pengerjaan memengaruhi hasil. Contoh di slide sebelumnya: <span class="fx">f(x) = 2x + 1</span>, <span class="fx">g(x) = x²</span> menghasilkan 19 ≠ 49. <b>Kecuali</b> untuk pasangan fungsi tertentu, keduanya bisa kebetulan sama.</p>
+    </div>
+
+    <div class="card" style="border-left:6px solid var(--green)">
+      <h3>2️⃣ Asosiatif</h3>
+      <div class="formula">((f∘g)∘h)(x) = (f∘(g∘h))(x)</div>
+      <p style="font-size:15px;line-height:1.6">Untuk tiga fungsi atau lebih, cara <b>mengelompokkan</b> tidak mengubah hasil — yang penting <b>urutan</b> pengerjaan dari dalam ke luar tetap sama.</p>
+    </div>
+
+    <div class="card" style="border-left:6px solid var(--indigo)">
+      <h3>3️⃣ Fungsi Identitas</h3>
+      <div class="formula">Jika I(x) = x, maka (I∘f)(x) = (f∘I)(x) = f(x)</div>
+      <p style="font-size:15px;line-height:1.6">Fungsi identitas <span class="fx">I(x) = x</span> tidak mengubah apa pun — seperti cermin yang memantulkan apa adanya. 🪞</p>
+    </div>
+
+    <div class="card" style="border-left:6px solid var(--amber)">
+      <h3>4️⃣ Makna Notasi</h3>
+      <div class="formula">(f∘g)(x) = f(g(x))</div>
+      <p style="font-size:15px;line-height:1.6">Selalu ingat: <b>g di dalam, f di luar</b>. Membaca notasi dengan benar = setengah soal komposisi selesai! ✅</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 11 : LATIHAN 3 ============ -->
+<section class="slide" data-title="Latihan 3">
+  <div class="inner">
+    <span class="sec-badge green">Latihan 3 · Sifat Komposisi</span>
+    <h2>Latihan Soal <span class="grad-text">Sifat-Sifat Komposisi Fungsi</span></h2>
+    <p class="subtitle">Pilih jawabanmu, tekan <b>✅ Cek Jawaban</b>, dan pelajari <b>💡 Pembahasan</b>-nya.</p>
+    <div id="wrap-L3"></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 12 : MATERI 4 - METODE NILAI ============ -->
+<section class="slide" data-title="Materi: Nilai Komposisi">
+  <div class="inner">
+    <span class="sec-badge pink">Materi 4 · Menentukan Nilai</span>
+    <h2>Menentukan Nilai dari <span class="grad-text">Komposisi Fungsi</span></h2>
+    <p class="subtitle">Dua metode yang bisa kamu pilih sesuai kebutuhan 🛠️</p>
+
+    <div class="grid2">
+      <div class="ex-card" style="margin-bottom:0">
+        <span class="ex-head">Metode 1 · Substitusi Bertahap</span>
+        <p style="font-size:15px;line-height:1.6">Hitung fungsi <b>terdalam</b> dulu, lalu masukkan hasilnya ke fungsi berikutnya.</p>
+        <ol class="steps">
+          <li>Identifikasi fungsi dalam dan fungsi luar.</li>
+          <li>Hitung nilai fungsi dalam terlebih dahulu.</li>
+          <li>Substitusikan hasilnya ke fungsi luar.</li>
+        </ol>
+        <div class="tip" style="margin-bottom:0">👍 <b>Cocok saat</b> yang ditanya hanya <b>nilai di satu titik</b>, misal (f∘g)(2).</div>
+      </div>
+      <div class="ex-card" style="margin-bottom:0">
+        <span class="ex-head">Metode 2 · Rumus Dulu, Baru Substitusi</span>
+        <p style="font-size:15px;line-height:1.6">Susun dulu rumus <span class="fx">(f∘g)(x)</span> secara umum, lalu substitusikan nilai x.</p>
+        <ol class="steps">
+          <li>Ganti x pada fungsi luar dengan rumus fungsi dalam.</li>
+          <li>Sederhanakan rumus komposisi.</li>
+          <li>Substitusikan nilai x yang diminta.</li>
+        </ol>
+        <div class="tip" style="margin-bottom:0">👍 <b>Cocok saat</b> ditanya beberapa nilai, atau rumus (f∘g)(x) itu sendiri.</div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:16px">
+      <b>📌 Ingat arah!</b> Pada <span class="fx">(f∘g)(x)</span>: g di dalam, f di luar. Pada <span class="fx">(g∘f)(x)</span>: f di dalam, g di luar. Salah arah = salah jawaban! 🔁
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 13 : MATERI 4 - CONTOH LANGKAH ============ -->
+<section class="slide" data-title="Materi: Contoh Nilai Komposisi">
+  <div class="inner">
+    <span class="sec-badge pink">Materi 4 · Contoh &amp; Langkah</span>
+    <h2>Contoh Soal &amp; <span class="grad-text">Langkah Pengerjaan</span></h2>
+    <p class="subtitle">Ikuti setiap langkah dengan teliti, seperti detektif matematika 🕵️</p>
+
+    <div class="ex-card">
+      <span class="ex-head">Contoh 1</span>
+      <p style="font-size:15.5px">Diketahui <span class="fx">f(x) = 3x − 2</span> dan <span class="fx">g(x) = x + 5</span>. Tentukan <span class="fx">(f∘g)(2)</span>!</p>
+      <b style="font-size:14.5px">Metode 1 — substitusi bertahap:</b>
+      <ol class="steps">
+        <li>Fungsi dalam adalah g: <span class="fx">g(2) = 2 + 5 = 7</span></li>
+        <li>Substitusi ke f: <span class="fx">f(7) = 3(7) − 2 = 21 − 2 = <b>19</b></span></li>
+        <li>Jadi <span class="fx">(f∘g)(2) = <b>19</b></span> ✅</li>
+      </ol>
+      <b style="font-size:14.5px">Metode 2 — rumus dulu:</b>
+      <ol class="steps">
+        <li><span class="fx">(f∘g)(x) = f(x + 5) = 3(x + 5) − 2 = 3x + 13</span></li>
+        <li><span class="fx">(f∘g)(2) = 3(2) + 13 = <b>19</b></span> — hasilnya sama! 🎉</li>
+      </ol>
+    </div>
+
+    <div class="ex-card">
+      <span class="ex-head">Contoh 2 · Perhatikan Urutannya</span>
+      <p style="font-size:15.5px">Diketahui <span class="fx">f(x) = x² + 1</span> dan <span class="fx">g(x) = 2x − 3</span>. Tentukan <span class="fx">(g∘f)(2)</span>!</p>
+      <ol class="steps">
+        <li>Pada (g∘f), fungsi dalam adalah f: <span class="fx">f(2) = 2² + 1 = 5</span></li>
+        <li>Substitusi ke g: <span class="fx">g(5) = 2(5) − 3 = <b>7</b></span></li>
+        <li>Jadi <span class="fx">(g∘f)(2) = <b>7</b></span> ✅ &nbsp;(bandingkan: (f∘g)(2): g(2)=1, f(1)=2 → hasilnya 2. Berbeda!)</li>
+      </ol>
+    </div>
+
+    <div class="note ok" style="margin-bottom:0"><b>✨ Tips ujian:</b> tulis pembagian "dalam → luar" secara eksplisit seperti di atas. Jawaban lebih rapi, risiko salah lebih kecil!</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 14 : LATIHAN 4 ============ -->
+<section class="slide" data-title="Latihan 4">
+  <div class="inner">
+    <span class="sec-badge green">Latihan 4 · Nilai Komposisi</span>
+    <h2>Latihan Soal <span class="grad-text">Nilai Komposisi Fungsi</span></h2>
+    <p class="subtitle">Gunakan salah satu metode (atau keduanya untuk cek silang!). Pilih jawaban, tekan <b>✅ Cek Jawaban</b>.</p>
+    <div id="wrap-L4"></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 15 : MATERI 5 - KASUS A ============ -->
+<section class="slide" data-title="Materi: Fungsi dari Komposisi">
+  <div class="inner">
+    <span class="sec-badge pink">Materi 5 · Menentukan Fungsi</span>
+    <h2>Menentukan Fungsi dari <span class="grad-text">Hasil Komposisinya</span></h2>
+    <p class="subtitle">Kini arahnya dibalik: hasil komposisi diketahui, salah satu fungsi dicari 🔄</p>
+
+    <div class="card">
+      <div class="grid3" style="margin-bottom:6px">
+        <div class="note ok" style="margin:0"><b>Kasus A</b><br>Diketahui (f∘g)(x) dan g(x) → cari <b>f(x)</b></div>
+        <div class="note warn" style="margin:0"><b>Kasus B</b><br>Diketahui (f∘g)(x) dan f(x) → cari <b>g(x)</b></div>
+        <div class="note pink" style="margin:0"><b>Kunci</b><br>Tulis makna komposisi dulu: f(g(x)) = hasil, lalu "bedah" langkah demi langkah</div>
+      </div>
+    </div>
+
+    <div class="ex-card">
+      <span class="ex-head">Contoh 1 · Kasus A — mencari f(x)</span>
+      <p style="font-size:15.5px">Diketahui <span class="fx">(f∘g)(x) = 2x + 4</span> dan <span class="fx">g(x) = x + 1</span>. Tentukan <span class="fx">f(x)</span>!</p>
+      <ol class="steps">
+        <li>Tulis makna komposisi: <span class="fx">f(g(x)) = (f∘g)(x)</span> → <span class="fx">f(x + 1) = 2x + 4</span></li>
+        <li>Hasil komposisi berbentuk linear, maka misalkan <span class="fx">f(x) = ax + b</span></li>
+        <li>Substitusi: <span class="fx">f(x + 1) = a(x + 1) + b = ax + (a + b) = 2x + 4</span></li>
+        <li>Bandingkan koefisien: <span class="fx">a = 2</span> dan <span class="fx">a + b = 4</span> → <span class="fx">b = 2</span></li>
+        <li>Jadi <span class="fx">f(x) = <b>2x + 2</b></span></li>
+        <li><b>Cek:</b> f(g(x)) = 2(x + 1) + 2 = 2x + 4 ✔ sesuai!</li>
+      </ol>
+    </div>
+
+    <div class="note" style="margin-bottom:0"><b>💡 Ide besar:</b> mengganti "masukan" fungsi dengan variabel baru (misalkan u = g(x)) membuat soal terasa seperti soal substitusi biasa. Teknik ini dipakai di semua kasus berikutnya.</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 16 : MATERI 5 - KASUS B & C ============ -->
+<section class="slide" data-title="Materi: Contoh Fungsi dari Komposisi">
+  <div class="inner">
+    <span class="sec-badge pink">Materi 5 · Contoh &amp; Langkah</span>
+    <h2>Contoh Soal Kasus B: <span class="grad-text">Mencari g(x)</span></h2>
+    <p class="subtitle">Perhatikan bagaimana fungsi yang diketahui "dilepas" dari komposisi 🔓</p>
+
+    <div class="ex-card">
+      <span class="ex-head">Contoh 2 · Kasus B — f(x) diketahui, cari g(x)</span>
+      <p style="font-size:15.5px">Diketahui <span class="fx">(f∘g)(x) = x² + 8x + 16</span> dan <span class="fx">f(x) = x²</span>. Tentukan <span class="fx">g(x)</span>!</p>
+      <ol class="steps">
+        <li>Tulis maknanya: <span class="fx">f(g(x)) = (f∘g)(x)</span> → <span class="fx">[g(x)]² = x² + 8x + 16</span></li>
+        <li>Faktorkan ruas kanan: <span class="fx">x² + 8x + 16 = (x + 4)²</span></li>
+        <li>Maka <span class="fx">[g(x)]² = (x + 4)²</span> → <span class="fx">g(x) = <b>x + 4</b></span></li>
+        <li><b>Cek:</b> f(g(x)) = (x + 4)² = x² + 8x + 16 ✔ sesuai!</li>
+      </ol>
+    </div>
+
+    <div class="ex-card">
+      <span class="ex-head">Contoh 3 · Kasus A dengan teknik substitusi-balik</span>
+      <p style="font-size:15.5px">Diketahui <span class="fx">f(x) = x − 2</span> dan <span class="fx">(f∘g)(x) = x² − 4x + 5</span>. Tentukan <span class="fx">g(x)</span>!</p>
+      <ol class="steps">
+        <li>Tulis maknanya: <span class="fx">f(g(x)) = g(x) − 2 = x² − 4x + 5</span></li>
+        <li>Pindahkan −2 ke ruas kanan: <span class="fx">g(x) = x² − 4x + 5 + 2</span></li>
+        <li>Jadi <span class="fx">g(x) = <b>x² − 4x + 7</b></span></li>
+        <li><b>Cek:</b> f(g(x)) = (x² − 4x + 7) − 2 = x² − 4x + 5 ✔ sesuai!</li>
+      </ol>
+    </div>
+
+    <div class="tip">💡 <b>Ringkasan strategi:</b> ① tulis f(g(x)) = hasil komposisi → ② substitusikan fungsi yang sudah diketahui → ③ selesaikan untuk fungsi yang dicari (misalkan variabel baru bila perlu) → ④ cek kembali jawabanmu!</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 17 : LATIHAN 5 ============ -->
+<section class="slide" data-title="Latihan 5">
+  <div class="inner">
+    <span class="sec-badge green">Latihan 5 · Fungsi dari Komposisi</span>
+    <h2>Latihan Soal <span class="grad-text">Menentukan Fungsi dari Hasil Komposisi</span></h2>
+    <p class="subtitle">Materi paling menantang! Pilih jawaban, tekan <b>✅ Cek Jawaban</b>, lalu pelajari langkah di <b>💡 Pembahasan</b>.</p>
+    <div id="wrap-L5"></div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 18 : SETUP KUIS ============ -->
+<section class="slide" id="slide-setup" data-title="Persiapan Kuis">
+  <div class="inner">
+    <span class="sec-badge amber">Arena Kuis 🎮</span>
+    <h2>Kuis Interaktif: <span class="grad-text">20 Soal Pilihan Ganda</span></h2>
+    <p class="subtitle">Saatnya menguji semua yang telah dipelajari hari ini! 💪</p>
+
+    <div class="card">
+      <h3 style="margin-bottom:8px">👥 Peserta Kuis</h3>
+      <div id="setupStudents"></div>
+      <p class="small">Nama diambil dari halaman cover. Ingin mengubah? Kembali ke slide 1.</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom:10px">⏱ Pengaturan Waktu (oleh Tutor)</h3>
+      <div class="time-row">
+        <label for="quizTime" style="font-weight:700;font-size:15.5px">Waktu per soal (detik):</label>
+        <input type="number" id="quizTime" min="0" max="600" step="5" value="60"/>
+        <span class="small">Isi <b>0</b> = tanpa batas waktu (kuis lanjut saat semua siswa sudah menjawab)</span>
+      </div>
+    </div>
+
+    <div class="card" style="border-left:6px solid var(--indigo)">
+      <h3 style="margin-bottom:8px">📜 Panduan Kuis untuk Tutor</h3>
+      <ol class="steps">
+        <li>Masukkan waktu per soal, lalu tekan tombol <b>🚀 Mulai Kuis</b>.</li>
+        <li>Setiap siswa memilih jawaban <b>A–D</b> di papan jawabannya masing-masing, lalu menekan <b>💾 Simpan</b>.</li>
+        <li>Saat <b>semua siswa sudah menyimpan</b> ATAU <b>waktu habis</b>, kunci jawaban + pembahasan otomatis ditampilkan.</li>
+        <li>Butuh waktu ekstra? Gunakan tombol <b>⏱ +15 detik</b>.</li>
+        <li>Tombol <b>🏁 Akhiri Kuis</b> bisa ditekan kapan saja; hasil pengerjaan tiap siswa tampil di akhir.</li>
+      </ol>
+    </div>
+
+    <div class="row-btns">
+      <button class="btn btn-primary btn-lg" onclick="startQuiz()">🚀 Mulai Kuis</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 19 : KUIS ============ -->
+<section class="slide" id="slide-quiz" data-title="Kuis Berlangsung">
+  <div class="inner">
+    <div class="quiz-top card">
+      <div class="qt-left">
+        <span class="badge" style="background:#fbcfe8;color:#9d174d">KUIS</span>
+        <span id="quizProg">Soal 1 / 20</span>
+      </div>
+      <div class="qt-right">
+        <span class="timer-chip" id="timerChip">⏱ 1:00</span>
+        <button class="btn btn-amber btn-sm" id="plusBtn" onclick="addTime()">⏱ +15 detik</button>
+        <button class="btn btn-danger btn-sm" onclick="akhiriKuisConfirm()">🏁 Akhiri Kuis</button>
+      </div>
+    </div>
+
+    <div class="card q-card">
+      <div class="q-text" id="quizQ">Memuat soal…</div>
+      <div id="quizOpts"></div>
+    </div>
+
+    <h3 class="sec-title">🙋 Papan Jawaban Siswa</h3>
+    <div id="quizStudents" class="stu-wrap"></div>
+
+    <div class="card reveal-card" id="quizReveal" hidden>
+      <h3>✅ Konfirmasi Jawaban</h3>
+      <div class="conf-correct" id="confCorrect"></div>
+      <div id="confList"></div>
+      <div class="pemb-title">💡 Pembahasan</div>
+      <div class="pemb-box" id="quizPemb"></div>
+    </div>
+
+    <div class="quiz-next-row">
+      <button class="btn btn-primary btn-lg" id="quizNext" hidden onclick="nextQuestion()">Soal Berikutnya ▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 20 : HASIL ============ -->
+<section class="slide" id="slide-hasil" data-title="Hasil Kuis">
+  <div class="inner">
+    <span class="sec-badge amber">Hasil 📊</span>
+    <h2>Hasil Pengerjaan <span class="grad-text">Siswa</span></h2>
+    <p class="subtitle">Rekapitulasi jawaban kuis 20 soal pilihan ganda</p>
+    <div id="hasilWrap" class="hasil-grid-wrap"></div>
+    <div class="card">
+      <h3 style="margin-bottom:10px">📋 Rincian Jawaban per Soal</h3>
+      <div style="overflow-x:auto" id="hasilTable"></div>
+    </div>
+    <div class="row-btns">
+      <button class="btn btn-ghost" onclick="restartQuiz()">🔄 Ulangi Kuis</button>
+      <button class="btn btn-primary" onclick="go(idxOf('slide-kesimpulan'))">Lanjut ke Kesimpulan ▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 21 : KESIMPULAN ============ -->
+<section class="slide" id="slide-kesimpulan" data-title="Kesimpulan">
+  <div class="inner">
+    <span class="sec-badge">Kesimpulan 📝</span>
+    <h2>Inti Sari <span class="grad-text">Komposisi Fungsi</span></h2>
+    <p class="subtitle">Lima hal penting untuk dibawa pulang hari ini 🎒</p>
+    <div class="grid2">
+      <div class="card" style="margin-bottom:0">
+        <h3>1️⃣ Fungsi</h3>
+        <p style="font-size:15px;line-height:1.6">Relasi yang memasangkan setiap input dengan <b>tepat satu</b> output. Nilai fungsi dicari dengan <b>substitusi</b>: f(a) berarti mengganti semua x dengan a.</p>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <h3>2️⃣ Pengertian Komposisi</h3>
+        <p style="font-size:15px;line-height:1.6"><span class="fx">(f∘g)(x) = f(g(x))</span> — output g menjadi input f. Selalu kerjakan <b>dari dalam ke luar</b>.</p>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <h3>3️⃣ Sifat Komposisi</h3>
+        <p style="font-size:15px;line-height:1.6">Umumnya <b>tidak komutatif</b>: (f∘g) ≠ (g∘f). Asosiatif selalu berlaku: (f∘g)∘h = f∘(g∘h). Fungsi identitas tidak mengubah: (I∘f)(x) = f(x).</p>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <h3>4️⃣ Nilai Komposisi</h3>
+        <p style="font-size:15px;line-height:1.6">Dua metode: <b>substitusi bertahap</b> (dalam → luar) atau <b>susun rumus</b> (f∘g)(x) dulu lalu substitusi.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;border-left:6px solid var(--pink)">
+      <h3>5️⃣ Fungsi dari Hasil Komposisi</h3>
+      <p style="font-size:15px;line-height:1.6">Tulis f(g(x)) = hasil → substitusikan fungsi yang diketahui → misalkan variabel baru bila perlu → selesaikan → <b>selalu cek jawaban</b> kembali!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 22 : REFLEKSI ============ -->
+<section class="slide" data-title="Refleksi">
+  <div class="inner">
+    <span class="sec-badge green">Refleksi 🪞</span>
+    <h2>Refleksi <span class="grad-text">Pembelajaran Hari Ini</span></h2>
+    <p class="subtitle">Jawab dengan jujur — refleksi membuat kita tumbuh 🌱</p>
+
+    <div class="card">
+      <p style="font-weight:700;font-size:15.5px">1. Bagian materi mana yang paling menantang bagimu? Mengapa?</p>
+      <textarea class="ref-area" placeholder="Tulis refleksimu di sini…"></textarea>
+      <p style="font-weight:700;font-size:15.5px;margin-top:16px">2. Mengapa (f∘g)(x) bisa berbeda dengan (g∘f)(x)? Berikan contohmu sendiri!</p>
+      <textarea class="ref-area" placeholder="Tulis refleksimu di sini…"></textarea>
+      <p style="font-weight:700;font-size:15.5px;margin-top:16px">3. Tuliskan satu contoh proses komposisi dalam kehidupan sehari-hari (selain cuci-setrika dan blender-saring)!</p>
+      <textarea class="ref-area" placeholder="Tulis refleksimu di sini…"></textarea>
+      <div class="row-btns" style="justify-content:flex-start;margin-top:16px">
+        <button class="btn btn-success" onclick="saveRefleksi()">💾 Simpan Refleksi</button>
+      </div>
+      <div class="note ok" id="refleksiMsg" hidden style="margin-bottom:0">✅ Terima kasih! Refleksimu sudah dicatat. Kamu hebat hari ini! 🌟</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 23 : TERIMA KASIH ============ -->
+<section class="slide" data-title="Penutup">
+  <div class="inner center">
+    <div class="cover-card">
+      <div style="font-size:64px;margin-bottom:6px">🎉</div>
+      <h1 class="grad-text" style="font-size:clamp(34px,5.5vw,52px)">Terima Kasih<br>untuk Hari Ini!</h1>
+      <p class="subtitle" style="margin-top:14px">Thank you for today! Kamu kini menguasai komposisi fungsi:<br>
+      pengertian 🔗 · sifat-sifat ⚖️ · nilai komposisi 🧮 · fungsi dari hasil komposisi 🔄</p>
+      <div class="note" style="text-align:left">
+        <b>🔭 Preview pertemuan berikutnya:</b> <b>Fungsi Invers</b> — "mesin pembalik" yang bisa membatalkan efek sebuah fungsi. Komposisi hari ini akan sangat berguna: <span class="fx">(f∘f⁻¹)(x) = x</span>. Sampai jumpa! 👋
+      </div>
+      <button class="btn btn-primary btn-lg" onclick="location.reload()">🔄 Mulai Lagi dari Awal</button>
+      <p class="small" style="margin-top:14px">Media pembelajaran interaktif · Matematika Wajib Kelas XI SMA · Bab Fungsi Komposisi</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<nav id="bottomNav">
+  <button class="nav-btn" id="prevBtn">◀ Sebelumnya</button>
+  <div id="dots"></div>
+  <span id="slideCounter">1 / 23</span>
+  <button class="nav-btn" id="nextBtn">Berikutnya ▶</button>
+</nav>
+
+<script>
+'use strict';
+/* ================= NAVIGASI SLIDE ================= */
+const slideEls = Array.from(document.querySelectorAll('.slide'));
+const dotsWrap = document.getElementById('dots');
+const counterEl = document.getElementById('slideCounter');
+const progressFill = document.getElementById('progressFill');
+let cur = 0;
+
+slideEls.forEach((s, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot';
+  d.title = s.dataset.title || ('Slide ' + (i + 1));
+  d.addEventListener('click', () => go(i));
+  dotsWrap.appendChild(d);
+});
+
+function go(i) {
+  if (i < 0 || i >= slideEls.length) return;
+  slideEls[cur].classList.remove('active');
+  cur = i;
+  slideEls[cur].classList.add('active');
+  slideEls[cur].scrollTop = 0;
+  updateNav();
+}
+function updateNav() {
+  counterEl.textContent = (cur + 1) + ' / ' + slideEls.length;
+  progressFill.style.width = (100 * (cur + 1) / slideEls.length) + '%';
+  Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('on', i === cur));
+  document.getElementById('prevBtn').disabled = (cur === 0);
+  document.getElementById('nextBtn').disabled = (cur === slideEls.length - 1);
+}
+function idxOf(id) { return slideEls.findIndex(s => s.id === id); }
+document.getElementById('prevBtn').onclick = () => go(cur - 1);
+document.getElementById('nextBtn').onclick = () => go(cur + 1);
+document.addEventListener('keydown', e => {
+  const t = e.target.tagName;
+  if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') go(cur + 1);
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(cur - 1);
+});
+
+let toastT = null;
+function toast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 2300);
+}
+function flash(el) {
+  if (!el) return;
+  el.classList.add('shake');
+  setTimeout(() => el.classList.remove('shake'), 450);
+}
+
+/* ================= DATA SISWA (COVER) ================= */
+let students = [];
+function setStuCount(n) {
+  const wrap = document.getElementById('nameInputs');
+  const old = Array.from(wrap.querySelectorAll('input')).map(inp => inp.value);
+  wrap.innerHTML = '';
+  for (let i = 0; i < n; i++) {
+    const inp = document.createElement('input');
+    inp.className = 'name-input';
+    inp.placeholder = 'Nama Siswa ' + (i + 1);
+    inp.maxLength = 25;
+    inp.value = old[i] || '';
+    wrap.appendChild(inp);
+  }
+  document.querySelectorAll('.cnt-btn').forEach((b, i) => b.classList.toggle('sel', (i + 1) === n));
+}
+function collectStudents() {
+  const wrap = document.getElementById('nameInputs');
+  students = Array.from(wrap.querySelectorAll('input')).map((inp, i) => inp.value.trim() || ('Siswa ' + (i + 1)));
+  const su = document.getElementById('setupStudents');
+  su.innerHTML = '';
+  students.forEach(n => {
+    const c = document.createElement('span');
+    c.className = 'stu-chip';
+    c.textContent = '👤 ' + n;
+    su.appendChild(c);
+  });
+}
+function startLesson() { collectStudents(); go(1); }
+
+/* ================= DATA LATIHAN (5 SET x 5 SOAL) ================= */
+const LETTERS = ['A', 'B', 'C', 'D'];
+const LAT = [
+{ id: 'L1', items: [
+  { q: 'Diketahui f(x) = 3x − 5. Nilai dari f(4) adalah …',
+    o: ['5', '6', '7', '8'], a: 2,
+    p: 'f(4) = 3(4) − 5 = 12 − 5 = <b>7</b>.' },
+  { q: 'Diketahui f(x) = x² + 2x. Nilai dari f(−3) adalah …',
+    o: ['−3', '3', '9', '15'], a: 1,
+    p: 'f(−3) = (−3)² + 2(−3) = 9 − 6 = <b>3</b>. Hati-hati, (−3)² = 9 (bukan −9).' },
+  { q: 'Diketahui f(x) = <span class="frac"><span>2x + 1</span><span>x − 3</span></span>, x ≠ 3. Nilai dari f(5) adalah …',
+    o: ['<span class="frac"><span>11</span><span>2</span></span>', '<span class="frac"><span>5</span><span>2</span></span>', '<span class="frac"><span>11</span><span>3</span></span>', '6'], a: 0,
+    p: 'f(5) = <span class="frac"><span>2(5) + 1</span><span>5 − 3</span></span> = <span class="frac"><span>11</span><span>2</span></span>.' },
+  { q: 'Diketahui f(x) = 2x² − 3x + 1. Nilai dari f(−1) adalah …',
+    o: ['0', '2', '4', '6'], a: 3,
+    p: 'f(−1) = 2(−1)² − 3(−1) + 1 = 2(1) + 3 + 1 = <b>6</b>.' },
+  { q: 'Diketahui f(x) = 5x − 8. Jika f(a) = 12, nilai a adalah …',
+    o: ['2', '3', '4', '5'], a: 2,
+    p: '5a − 8 = 12 → 5a = 20 → a = <b>4</b>. Kali ini x yang dicari, nilainya yang diketahui!' }
+]},
+{ id: 'L2', items: [
+  { q: 'Diketahui f(x) = x + 3 dan g(x) = 2x. Nilai (f∘g)(2) adalah …',
+    o: ['5', '6', '7', '8'], a: 2,
+    p: '(f∘g)(2) = f(g(2)) = f(2·2) = f(4) = 4 + 3 = <b>7</b>.' },
+  { q: 'Diketahui f(x) = 2x − 1 dan g(x) = x + 2. Nilai (g∘f)(3) adalah …',
+    o: ['5', '6', '7', '9'], a: 2,
+    p: '(g∘f)(3) = g(f(3)) = g(2·3 − 1) = g(5) = 5 + 2 = <b>7</b>.' },
+  { q: 'Jika f(x) = x² dan g(x) = x − 1, rumus (f∘g)(x) adalah …',
+    o: ['x² − 1', '(x − 1)²', 'x² + 1', 'x − 1'], a: 1,
+    p: '(f∘g)(x) = f(g(x)) = f(x − 1) = <b>(x − 1)²</b>. Seluruh (x − 1) menjadi input fungsi kuadrat.' },
+  { q: 'Pada notasi (f∘g)(x) = f(g(x)), fungsi yang dikerjakan TERLEBIH DAHULU adalah …',
+    o: ['f', 'g', 'x', 'f dan g bersamaan'], a: 1,
+    p: 'Dari dalam ke luar: <b>g</b> dikerjakan dulu, hasilnya menjadi input untuk f.' },
+  { q: 'Diketahui f(x) = x + 1 dan g(x) = 2x − 3. Rumus (f∘g)(x) adalah …',
+    o: ['2x − 2', '2x − 3', '2x − 1', '2x + 1'], a: 0,
+    p: '(f∘g)(x) = f(2x − 3) = (2x − 3) + 1 = <b>2x − 2</b>.' }
+]},
+{ id: 'L3', items: [
+  { q: 'Diketahui f(x) = 2x + 1 dan g(x) = x − 3. Rumus (f∘g)(x) adalah …',
+    o: ['2x − 5', '2x − 2', '2x + 5', '2x + 7'], a: 0,
+    p: '(f∘g)(x) = f(x − 3) = 2(x − 3) + 1 = 2x − 6 + 1 = <b>2x − 5</b>.' },
+  { q: 'Masih dengan fungsi yang sama, rumus (g∘f)(x) adalah …',
+    o: ['2x − 5', '2x − 2', '2x − 3', 'x − 2'], a: 1,
+    p: '(g∘f)(x) = g(2x + 1) = (2x + 1) − 3 = <b>2x − 2</b>. Karena 2x − 5 ≠ 2x − 2, maka f∘g ≠ g∘f — komposisi tidak komutatif!' },
+  { q: 'Pernyataan yang SELALU benar untuk fungsi f, g, dan h adalah …',
+    o: ['f∘g = g∘f', '(f∘g)∘h = f∘(g∘h)', 'f∘g = f + g', '(f∘g)(x) = (g∘f)(x) untuk semua x'], a: 1,
+    p: 'Sifat <b>asosiatif</b> selalu berlaku: (f∘g)∘h = f∘(g∘h). Sedangkan komutatif (pilihan A dan D) umumnya TIDAK berlaku.' },
+  { q: 'Jika I(x) = x adalah fungsi identitas, maka (I∘f)(x) = …',
+    o: ['f(x)', 'I(x)', 'x²', 'x + f(x)'], a: 0,
+    p: '(I∘f)(x) = I(f(x)) = f(x). Fungsi identitas tidak mengubah apa pun — seperti cermin. 🪞' },
+  { q: 'Diketahui f(x) = x² dan g(x) = x + 2. Nilai (f∘g)(1) dan (g∘f)(1) berturut-turut adalah …',
+    o: ['9 dan 3', '3 dan 9', '9 dan 9', '3 dan 3'], a: 0,
+    p: '(f∘g)(1) = f(g(1)) = f(3) = 9, sedangkan (g∘f)(1) = g(f(1)) = g(1) = 3. Hasilnya berbeda → bukti komposisi tidak komutatif.' }
+]},
+{ id: 'L4', items: [
+  { q: 'Diketahui f(x) = 2x + 3 dan g(x) = x − 1. Nilai (f∘g)(4) adalah …',
+    o: ['7', '8', '9', '11'], a: 2,
+    p: 'Dalam dulu: g(4) = 4 − 1 = 3, lalu f(3) = 2(3) + 3 = <b>9</b>.' },
+  { q: 'Diketahui f(x) = x² dan g(x) = 3x + 1. Nilai (g∘f)(2) adalah …',
+    o: ['12', '14', '25', '13'], a: 3,
+    p: '(g∘f)(2) = g(f(2)) = g(4) = 3(4) + 1 = <b>13</b>.' },
+  { q: 'Diketahui f(x) = x + 5 dan g(x) = 2x². Nilai (f∘g)(−2) adalah …',
+    o: ['3', '13', '8', '17'], a: 1,
+    p: 'g(−2) = 2(−2)² = 2(4) = 8, lalu f(8) = 8 + 5 = <b>13</b>.' },
+  { q: 'Diketahui f(x) = 3x − 2 dan g(x) = x² + 1. Nilai (f∘g)(2) adalah …',
+    o: ['11', '12', '14', '13'], a: 3,
+    p: 'g(2) = 2² + 1 = 5, lalu f(5) = 3(5) − 2 = <b>13</b>. Cara lain: (f∘g)(x) = 3(x² + 1) − 2 = 3x² + 1 → (f∘g)(2) = 3(4) + 1 = 13. ✔' },
+  { q: 'Diketahui f(x) = <span class="frac"><span>x + 1</span><span>x − 2</span></span> dan g(x) = x + 3. Nilai (g∘f)(4) adalah …',
+    o: ['<span class="frac"><span>5</span><span>2</span></span>', '<span class="frac"><span>7</span><span>2</span></span>', '<span class="frac"><span>11</span><span>2</span></span>', '<span class="frac"><span>13</span><span>2</span></span>'], a: 2,
+    p: 'f(4) = <span class="frac"><span>4 + 1</span><span>4 − 2</span></span> = <span class="frac"><span>5</span><span>2</span></span>, lalu g(5/2) = <span class="frac"><span>5</span><span>2</span></span> + 3 = <span class="frac"><span>11</span><span>2</span></span>.' }
+]},
+{ id: 'L5', items: [
+  { q: 'Diketahui (f∘g)(x) = 3x + 5 dan g(x) = x + 2. Rumus f(x) adalah …',
+    o: ['3x + 1', '3x − 1', '3x + 2', 'x − 1'], a: 1,
+    p: 'f(x + 2) = 3x + 5. Misalkan f(x) = ax + b → a(x + 2) + b = ax + 2a + b = 3x + 5. Maka a = 3 dan 2a + b = 5 → b = −1. Jadi f(x) = <b>3x − 1</b>.' },
+  { q: 'Diketahui f(x) = 2x + 1 dan (f∘g)(x) = 2x² + 4x + 3. Rumus g(x) adalah …',
+    o: ['x² + 2x − 1', 'x² − 2x + 1', 'x² + 2x + 1', '2x² + 2x + 1'], a: 2,
+    p: 'f(g(x)) = 2g(x) + 1 = 2x² + 4x + 3 → 2g(x) = 2x² + 4x + 2 → g(x) = x² + 2x + 1 = <b>(x + 1)²</b>.' },
+  { q: 'Diketahui (g∘f)(x) = 4x² − 2 dan f(x) = 2x. Rumus g(x) adalah …',
+    o: ['x² + 2', 'x² − 2', '2x² − 2', '4x² − 2'], a: 1,
+    p: 'g(2x) = 4x² − 2. Misalkan u = 2x → x = u/2: g(u) = 4(u/2)² − 2 = u² − 2. Jadi g(x) = <b>x² − 2</b>.' },
+  { q: 'Diketahui (f∘g)(x) = x² − 2x + 5 dan g(x) = x − 1. Rumus f(x) adalah …',
+    o: ['x² + 2', 'x² + 5', 'x² − 4', 'x² + 4'], a: 3,
+    p: 'f(x − 1) = x² − 2x + 5. Bentuk kuadrat sempurna: x² − 2x + 5 = (x − 1)² + 4. Misalkan u = x − 1 → f(u) = u² + 4. Jadi f(x) = <b>x² + 4</b>.' },
+  { q: 'Diketahui f(x) = x − 3 dan (g∘f)(x) = x² − 6x + 8. Rumus g(x) adalah …',
+    o: ['x² + 1', 'x² − 1', 'x² − 6x + 11', 'x² + 6x − 1'], a: 1,
+    p: 'g(x − 3) = x² − 6x + 8. Misalkan u = x − 3 → x = u + 3: g(u) = (u + 3)² − 6(u + 3) + 8 = u² + 6u + 9 − 6u − 18 + 8 = u² − 1. Jadi g(x) = <b>x² − 1</b>.' }
+]}];
+
+function renderLatihanAll() {
+  LAT.forEach(set => {
+    const wrap = document.getElementById('wrap-' + set.id);
+    if (!wrap) return;
+    set.items.forEach((it, k) => {
+      const card = document.createElement('div');
+      card.className = 'soal-card';
+      card.innerHTML =
+        '<div class="soal-head"><span class="soal-no">Soal ' + (k + 1) + '</span>' +
+        '<span class="soal-status" id="st-' + set.id + '-' + k + '"></span></div>' +
+        '<div class="soal-q">' + it.q + '</div>' +
+        '<div class="soal-opts">' + it.o.map((t, j) =>
+          '<button class="opt" data-j="' + j + '"><b class="optL">' + LETTERS[j] + '.</b> ' + t + '</button>').join('') + '</div>' +
+        '<div class="soal-actions">' +
+        '<button class="btn btn-success btn-sm cek">✅ Cek Jawaban</button>' +
+        '<button class="btn btn-amber btn-sm bahas">💡 Pembahasan</button></div>' +
+        '<div class="soal-feedback" id="fb-' + set.id + '-' + k + '"></div>' +
+        '<div class="soal-pemb" id="pb-' + set.id + '-' + k + '" hidden><b>💡 Pembahasan:</b><br>' + it.p + '</div>';
+      wrap.appendChild(card);
+
+      let chosen = null, checked = false;
+      card.querySelectorAll('.opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (checked) return;
+          card.querySelectorAll('.opt').forEach(b => b.classList.remove('sel'));
+          btn.classList.add('sel');
+          chosen = +btn.dataset.j;
+        });
+      });
+      card.querySelector('.cek').addEventListener('click', () => {
+        if (checked) return;
+        if (chosen === null) { flash(card.querySelector('.soal-opts')); toast('Pilih salah satu jawaban dulu ya! 🙂'); return; }
+        checked = true;
+        card.querySelectorAll('.opt').forEach(b => {
+          b.disabled = true;
+          const j = +b.dataset.j;
+          if (j === it.a) b.classList.add('correct');
+          else if (j === chosen) b.classList.add('wrong');
+        });
+        const st = document.getElementById('st-' + set.id + '-' + k);
+        const fb = document.getElementById('fb-' + set.id + '-' + k);
+        if (chosen === it.a) {
+          st.textContent = '✅ Benar'; st.className = 'soal-status ok';
+          fb.textContent = '🎉 Hebat! Jawabanmu benar.';
+          fb.className = 'soal-feedback ok';
+        } else {
+          st.textContent = '❌ Belum tepat'; st.className = 'soal-status bad';
+          fb.innerHTML = 'Belum tepat. Jawaban yang benar: <b>' + LETTERS[it.a] + '</b>. Pelajari pembahasannya ya!';
+          fb.className = 'soal-feedback bad';
+        }
+        document.getElementById('pb-' + set.id + '-' + k).hidden = false;
+        card.querySelector('.cek').disabled = true;
+      });
+      card.querySelector('.bahas').addEventListener('click', () => {
+        const pb = document.getElementById('pb-' + set.id + '-' + k);
+        pb.hidden = !pb.hidden;
+      });
+    });
+  });
+}
+
+/* ================= DATA KUIS (20 SOAL PG) ================= */
+const QUIZ = [
+{ q: 'Diketahui f(x) = 4x − 7. Nilai dari f(5) adalah …',
+  o: ['10', '13', '20', '27'], a: 1,
+  p: 'f(5) = 4(5) − 7 = 20 − 7 = <b>13</b>.' },
+{ q: 'Diketahui f(x) = x² + 3x. Nilai dari f(−2) adalah …',
+  o: ['2', '10', '−2', '−10'], a: 2,
+  p: 'f(−2) = (−2)² + 3(−2) = 4 − 6 = <b>−2</b>. Hati-hati dengan tanda negatif!' },
+{ q: 'Jika f(x) = x + 6 dan g(x) = 3x, maka nilai (f∘g)(1) adalah …',
+  o: ['9', '7', '6', '3'], a: 0,
+  p: 'Kerjakan dari dalam: g(1) = 3(1) = 3, lalu f(3) = 3 + 6 = <b>9</b>.' },
+{ q: 'Jika f(x) = 2x − 5 dan g(x) = x + 4, maka nilai (g∘f)(2) adalah …',
+  o: ['1', '−1', '5', '3'], a: 3,
+  p: '(g∘f)(2) = g(f(2)) = g(2·2 − 5) = g(−1) = −1 + 4 = <b>3</b>.' },
+{ q: 'Jika f(x) = x² dan g(x) = x − 2, maka rumus (f∘g)(x) adalah …',
+  o: ['x² − 2', 'x² + 2', '(x − 2)²', 'x − 2'], a: 2,
+  p: '(f∘g)(x) = f(g(x)) = f(x − 2) = <b>(x − 2)²</b>.' },
+{ q: 'Jika f(x) = 3x + 2 dan g(x) = x², maka rumus (g∘f)(x) adalah …',
+  o: ['3x² + 2', '(3x + 2)²', '3x² + 2x', '9x² + 4'], a: 1,
+  p: '(g∘f)(x) = g(f(x)) = g(3x + 2) = <b>(3x + 2)²</b>. Seluruh (3x + 2) dikuadratkan.' },
+{ q: 'Diketahui f(x) = x + 1 dan g(x) = 2x. Nilai (f∘g)(x) − (g∘f)(x) adalah …',
+  o: ['−1', '0', '1', '2'], a: 0,
+  p: '(f∘g)(x) = f(2x) = 2x + 1 dan (g∘f)(x) = g(x + 1) = 2(x + 1) = 2x + 2. Selisihnya = (2x + 1) − (2x + 2) = <b>−1</b>. Ini bukti nyata f∘g ≠ g∘f.' },
+{ q: 'Sifat operasi komposisi fungsi yang SELALU benar untuk fungsi f, g, dan h adalah …',
+  o: ['f∘g = g∘f', '(f∘g)∘h = f∘(g∘h)', 'f∘g = f + g', '(f∘g)(x) = (g∘f)(x) untuk semua x'], a: 1,
+  p: 'Sifat yang selalu benar adalah <b>asosiatif</b>: (f∘g)∘h = f∘(g∘h). Komutatif umumnya tidak berlaku, dan f∘g bukan penjumlahan.' },
+{ q: 'Jika I(x) = x adalah fungsi identitas, maka (I∘f)(x) = …',
+  o: ['I(x)', 'x²', 'f(x)', 'x + f(x)'], a: 2,
+  p: 'Fungsi identitas tidak mengubah apa pun: (I∘f)(x) = I(f(x)) = <b>f(x)</b>.' },
+{ q: 'Diketahui f(x) = x² − 1 dan g(x) = 2x + 3. Nilai (f∘g)(2) adalah …',
+  o: ['15', '47', '13', '48'], a: 3,
+  p: 'g(2) = 2(2) + 3 = 7, lalu f(7) = 7² − 1 = 49 − 1 = <b>48</b>.' },
+{ q: 'Diketahui f(x) = x + 2 dan g(x) = x². Nilai (f∘g)(−3) adalah …',
+  o: ['7', '11', '1', '5'], a: 1,
+  p: 'g(−3) = (−3)² = 9, lalu f(9) = 9 + 2 = <b>11</b>.' },
+{ q: 'Diketahui f(x) = 5x dan g(x) = x + 3. Nilai (f∘g)(−2) adalah …',
+  o: ['5', '−10', '−5', '15'], a: 0,
+  p: '(f∘g)(x) = 5(x + 3) = 5x + 15. Substitusi x = −2: 5(−2) + 15 = −10 + 15 = <b>5</b>.' },
+{ q: 'Diketahui f(x) = 3x − 4 dan g(x) = x + 2. Nilai (f∘g)(1) adalah …',
+  o: ['1', '3', '5', '7'], a: 2,
+  p: 'g(1) = 1 + 2 = 3, lalu f(3) = 3(3) − 4 = 9 − 4 = <b>5</b>.' },
+{ q: 'Diketahui (f∘g)(x) = 6x + 7 dan g(x) = 2x + 1. Rumus f(x) adalah …',
+  o: ['6x + 4', '2x + 5', '3x + 7', '3x + 4'], a: 3,
+  p: 'f(2x + 1) = 6x + 7. Misalkan f(x) = ax + b: a(2x + 1) + b = 2ax + (a + b) = 6x + 7. Maka 2a = 6 → a = 3, dan a + b = 7 → b = 4. Jadi f(x) = <b>3x + 4</b>.' },
+{ q: 'Diketahui f(x) = 2x + 3 dan (f∘g)(x) = 2x² + 6x − 1. Rumus g(x) adalah …',
+  o: ['x² + 3x + 2', 'x² + 3x − 2', 'x² − 3x − 2', '2x² + 3x − 1'], a: 1,
+  p: '2g(x) + 3 = 2x² + 6x − 1 → 2g(x) = 2x² + 6x − 4 → g(x) = <b>x² + 3x − 2</b>.' },
+{ q: 'Diketahui g(x) = x² + 1 dan (g∘f)(x) = x² + 6x + 10. Rumus f(x) adalah …',
+  o: ['x + 3', 'x − 3', '3x + 1', 'x² + 3'], a: 0,
+  p: '(g∘f)(x) = [f(x)]² + 1 = x² + 6x + 10 → [f(x)]² = x² + 6x + 9 = (x + 3)² → f(x) = <b>x + 3</b>.' },
+{ q: 'Diketahui f(x) = <span class="frac"><span>x</span><span>2</span></span> dan g(x) = 2x + 4. Nilai (f∘g)(6) adalah …',
+  o: ['10', '16', '8', '4'], a: 2,
+  p: 'g(6) = 2(6) + 4 = 16, lalu f(16) = 16/2 = <b>8</b>.' },
+{ q: 'Diketahui f(x) = x² − 2x dan g(x) = x + 1. Nilai (g∘f)(3) adalah …',
+  o: ['3', '7', '10', '4'], a: 3,
+  p: 'f(3) = 3² − 2(3) = 9 − 6 = 3, lalu g(3) = 3 + 1 = <b>4</b>.' },
+{ q: 'Jika (f∘g)(x) = x untuk setiap x pada domainnya, maka g adalah …',
+  o: ['invers dari f', 'sama dengan f', 'fungsi konstan', 'fungsi identitas'], a: 0,
+  p: 'Jika (f∘g)(x) = x, f "membatalkan" efek g. Artinya g dan f saling menjadi <b>invers</b> satu sama lain.' },
+{ q: 'Diketahui f(x) = 3x + 1 dan g(x) = x² − 2. Nilai (f∘g)(−1) adalah …',
+  o: ['2', '4', '−5', '−2'], a: 3,
+  p: 'g(−1) = (−1)² − 2 = −1, lalu f(−1) = 3(−1) + 1 = −3 + 1 = <b>−2</b>.' }
+];
+
+/* ================= MESIN KUIS ================= */
+let quizIdx = 0, perSec = 60, left = 60, timerId = null;
+let selCur = [], savedCur = new Set(), revealed = false;
+let answers = [];
+
+function startQuiz() {
+  const v = parseInt(document.getElementById('quizTime').value, 10);
+  perSec = (isNaN(v) || v < 0) ? 60 : Math.min(600, v);
+  answers = students.map(() => new Array(QUIZ.length).fill(null));
+  showQuestion(0);
+  go(idxOf('slide-quiz'));
+}
+function showQuestion(i) {
+  quizIdx = i;
+  selCur = students.map(() => null);
+  savedCur = new Set();
+  revealed = false;
+  const q = QUIZ[i];
+  document.getElementById('quizProg').textContent = 'Soal ' + (i + 1) + ' / ' + QUIZ.length;
+  document.getElementById('quizQ').innerHTML = q.q;
+  document.getElementById('quizOpts').innerHTML = q.o.map((t, j) =>
+    '<button class="opt disp" data-j="' + j + '"><b class="optL">' + LETTERS[j] + '.</b> <span>' + t + '</span></button>').join('');
+  renderQuizStudents();
+  document.getElementById('quizReveal').hidden = true;
+  document.getElementById('quizNext').hidden = true;
+  left = perSec;
+  startTimer();
+}
+function renderQuizStudents() {
+  const wrap = document.getElementById('quizStudents');
+  wrap.innerHTML = '';
+  students.forEach((name, s) => {
+    const div = document.createElement('div');
+    div.className = 'stu-panel stu' + (s + 1);
+    div.innerHTML =
+      '<div class="stu-name">👤 ' + name + ' <span class="stu-state" id="qstate-' + s + '"></span></div>' +
+      '<div class="stu-row">' +
+      LETTERS.map((L, j) => '<button class="ans-btn" data-s="' + s + '" data-j="' + j + '">' + L + '</button>').join('') +
+      '<button class="btn btn-success btn-sm save-btn" data-s="' + s + '">💾 Simpan</button></div>';
+    wrap.appendChild(div);
+  });
+  wrap.querySelectorAll('.ans-btn').forEach(b => b.addEventListener('click', () => pickAns(+b.dataset.s, +b.dataset.j)));
+  wrap.querySelectorAll('.save-btn').forEach(b => b.addEventListener('click', () => saveAns(+b.dataset.s)));
+}
+function pickAns(s, j) {
+  if (revealed || savedCur.has(s)) return;
+  selCur[s] = j;
+  document.querySelectorAll('.ans-btn[data-s="' + s + '"]').forEach(b => {
+    b.classList.toggle('sel', (+b.dataset.j === j));
+  });
+}
+function saveAns(s) {
+  if (revealed || savedCur.has(s)) return;
+  if (selCur[s] === null) { toast('Pilih salah satu jawaban (A–D) dulu sebelum menyimpan!'); return; }
+  savedCur.add(s);
+  document.getElementById('qstate-' + s).textContent = '✔ tersimpan: ' + LETTERS[selCur[s]];
+  document.querySelectorAll('.ans-btn[data-s="' + s + '"]').forEach(b => b.disabled = true);
+  const sb = document.querySelector('.save-btn[data-s="' + s + '"]');
+  if (sb) { sb.disabled = true; sb.textContent = '✅ Tersimpan'; }
+  if (savedCur.size === students.length) revealCurrent();
+}
+function startTimer() {
+  stopTimer();
+  const chip = document.getElementById('timerChip');
+  const plus = document.getElementById('plusBtn');
+  if (perSec <= 0) {
+    chip.textContent = '⏱ Tanpa batas';
+    chip.classList.remove('low');
+    plus.disabled = true;
+    return;
+  }
+  plus.disabled = false;
+  updateTimerChip();
+  timerId = setInterval(() => {
+    left--;
+    updateTimerChip();
+    if (left <= 0) revealCurrent();
+  }, 1000);
+}
+function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+function updateTimerChip() {
+  if (perSec <= 0) return;
+  const chip = document.getElementById('timerChip');
+  const m = Math.floor(left / 60), s = Math.max(0, left % 60);
+  chip.textContent = '⏱ ' + m + ':' + String(s).padStart(2, '0');
+  chip.classList.toggle('low', left <= 10);
+}
+function addTime() {
+  if (revealed || perSec <= 0) return;
+  left += 15;
+  updateTimerChip();
+  const chip = document.getElementById('timerChip');
+  chip.classList.add('bump');
+  setTimeout(() => chip.classList.remove('bump'), 400);
+  toast('⏱ Waktu ditambah 15 detik!');
+}
+function revealCurrent() {
+  if (revealed) return;
+  revealed = true;
+  stopTimer();
+  const q = QUIZ[quizIdx];
+  students.forEach((_, s) => { answers[s][quizIdx] = selCur[s]; });
+  document.querySelectorAll('#quizOpts .opt').forEach(b => {
+    const j = +b.dataset.j;
+    b.disabled = true;
+    if (j === q.a) b.classList.add('correct');
+  });
+  document.getElementById('confCorrect').innerHTML = 'Kunci jawaban: <b class="key">' + LETTERS[q.a] + '</b>';
+  document.getElementById('confList').innerHTML = students.map((name, s) => {
+    const a = answers[s][quizIdx];
+    const cls = (a === null) ? 'miss' : (a === q.a ? 'ok' : 'bad');
+    const txt = (a === null) ? '— tidak menjawab' : ('jawaban ' + LETTERS[a] + (a === q.a ? ' ✔ benar' : ' ✗ salah'));
+    return '<div class="conf-row ' + cls + '"><b>' + name + '</b><span>' + txt + '</span></div>';
+  }).join('');
+  document.getElementById('quizPemb').innerHTML = q.p;
+  document.getElementById('quizReveal').hidden = false;
+  const nb = document.getElementById('quizNext');
+  nb.textContent = (quizIdx < QUIZ.length - 1) ? 'Soal Berikutnya ▶' : '🏁 Akhiri Kuis & Lihat Hasil';
+  nb.hidden = false;
+  students.forEach((_, s) => {
+    const a = answers[s][quizIdx];
+    document.querySelectorAll('.ans-btn[data-s="' + s + '"]').forEach(b => {
+      b.disabled = true;
+      const j = +b.dataset.j;
+      if (a !== null && j === a) b.classList.add(a === q.a ? 'ok' : 'bad');
+    });
+    const sb = document.querySelector('.save-btn[data-s="' + s + '"]');
+    if (sb) sb.disabled = true;
+    const st = document.getElementById('qstate-' + s);
+    if (st) st.textContent = (a === null) ? '— tidak menjawab' : (a === q.a ? '✔ benar' : '✗ salah');
+  });
+}
+function nextQuestion() {
+  if (!revealed) return;
+  if (quizIdx < QUIZ.length - 1) showQuestion(quizIdx + 1);
+  else showResults();
+}
+function akhiriKuisConfirm() {
+  if (confirm('Akhiri kuis sekarang dan tampilkan hasil pengerjaan siswa?')) endQuizNow();
+}
+function endQuizNow() {
+  stopTimer();
+  if (!revealed) {
+    students.forEach((_, s) => { answers[s][quizIdx] = (selCur[s] === undefined ? null : selCur[s]); });
+  }
+  showResults();
+}
+function showResults() {
+  stopTimer();
+  const total = QUIZ.length;
+  let bestVal = -1;
+  const stats = students.map((name, s) => {
+    let benar = 0, salah = 0, kosong = 0;
+    answers[s].forEach((a, qi) => {
+      if (a === null) kosong++;
+      else if (a === QUIZ[qi].a) benar++;
+      else salah++;
+    });
+    const skor = Math.round(100 * benar / total);
+    if (skor > bestVal) bestVal = skor;
+    return { name, benar, salah, kosong, skor };
+  });
+  document.getElementById('hasilWrap').innerHTML = stats.map(st => {
+    const top = (st.skor === bestVal && bestVal > 0);
+    return '<div class="hasil-card' + (top ? ' top' : '') + '">' +
+      '<div class="hasil-name">' + (top ? '🏆 ' : '') + '👤 ' + st.name + '</div>' +
+      '<div class="hasil-grid">' +
+      '<div class="hg ok">✅ Benar<b>' + st.benar + '</b></div>' +
+      '<div class="hg bad">❌ Salah<b>' + st.salah + '</b></div>' +
+      '<div class="hg miss">➖ Kosong<b>' + st.kosong + '</b></div>' +
+      '<div class="hg skor">🎯 Skor<b>' + st.skor + '</b></div>' +
+      '</div></div>';
+  }).join('');
+  const head = '<tr><th>No</th><th>Kunci</th>' + students.map(n => '<th>' + n + '</th>').join('') + '</tr>';
+  const rows = QUIZ.map((q, qi) => {
+    const cells = students.map((_, s) => {
+      const a = answers[s][qi];
+      const cls = (a === null) ? 'm' : (a === q.a ? 'ok' : 'bad');
+      const t = (a === null) ? '–' : LETTERS[a];
+      return '<td class="' + cls + '">' + t + '</td>';
+    }).join('');
+    return '<tr><td>' + (qi + 1) + '</td><td class="kunci">' + LETTERS[q.a] + '</td>' + cells + '</tr>';
+  }).join('');
+  document.getElementById('hasilTable').innerHTML = '<table class="dt">' + head + rows + '</table>';
+  go(idxOf('slide-hasil'));
+}
+function restartQuiz() { go(idxOf('slide-setup')); }
+
+/* ================= REFLEKSI ================= */
+function saveRefleksi() {
+  const areas = Array.from(document.querySelectorAll('.ref-area'));
+  const kosong = areas.some(a => a.value.trim() === '');
+  const msg = document.getElementById('refleksiMsg');
+  msg.hidden = false;
+  msg.textContent = kosong
+    ? '⚠️ Refleksi tersimpan, tapi masih ada kolom yang kosong. Semangat, tuliskan pikiranmu!'
+    : '✅ Terima kasih! Refleksimu sudah dicatat. Kamu hebat hari ini! 🌟';
+}
+
+/* ================= INISIALISASI ================= */
+renderLatihanAll();
+setStuCount(2);
+updateNav();
+</script>
+</body>
+</html>
